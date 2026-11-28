@@ -13,11 +13,13 @@
     "weekend": "tsx scripts/weekend.ts",
     "textures": "tsx scripts/generate-textures.ts",
     "preview": "tsx scripts/preview.ts",
-    "local": "tsx scripts/local.ts"
+    "local": "tsx scripts/local.ts",
+    "check-bundle": "tsx scripts/check-bundle.ts"
   },
   "dependencies": {
     "@jsquash/jpeg": "^1.6.0",
     "@resvg/resvg-wasm": "^2.6.2",
+    "aws4fetch": "^1.0.20",
     "hono": "^4.13.23",
     "luxon": "^3.7.2",
     "react": "^19.3.1",
@@ -26,9 +28,12 @@
   },
   "devDependencies": {
     "@hono/node-server": "^2.1.11",
+    "@neon/config": "^1.14.8",
     "@types/luxon": "^3.7.6",
     "@types/node": "^26.6.11",
     "@types/react": "^19.3.3",
+    "esbuild": "^0.28.2",
+    "neon": "^9.10.0",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2",
     "vitest": "^5.1.2"

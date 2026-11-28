@@ -207,6 +207,24 @@ Umsetzung (Schritt 1 von Phase 4/5, 28.11.2026):
 - Sommerzeit-Workaround: Sonntagabend stündlich triggern und im Code prüfen, ob es in Europe/Zurich 20 Uhr ist
   (oder bewusst eine Stunde Abweichung akzeptieren).
 
+## Neon (Stand 28.11.2026)
+
+- Projekt „Unihockey Resultat Service“ (`square-bonus-08057251`), Region **aws-eu-central-1 (Frankfurt)**, Postgres 18,
+  Branch `production`. Verzeichnis per `neon link --project-id square-bonus-08057251` verknüpft (`.neon`, lokal, nicht im Repo). Free-Plan reicht.
+- Functions, Object Storage und Trigger gibt es nur in aws-us-east-2, aws-us-east-1, aws-eu-central-1, aws-ap-southeast-1.
+- CLI: npm-Paket `neon` (Dev-Dependency, `npx neon …`), Konfiguration `neon.ts` mit `@neon/config/v1`.
+  `npx neon config plan` (Trockenlauf), `npx neon deploy --no-env-pull`.
+- **Runtime-Test bestanden** (Function `spike`): Node 24, Satori + resvg-wasm + jsquash laufen, JPEG identisch zu lokal.
+  Rendern pro Slide ca. 8–9 s (lokal 0.8 s) → ein Karussell mit 6 Slides ≈ 1 min, Limit 15 min.
+- Bundling: eigener Bundler `scripts/bundle-function.ts` (esbuild + `assets/` + WASM unter `wasm/`), weil Neons Standard
+  nur Code bündelt. `src/assets.ts`/`src/render.ts` finden Dateien neben dem Bundle oder lokal. Prüfen ohne Deploy:
+  `npm run check-bundle -- functions/<name>.ts` (läuft in leerem Verzeichnis ohne node_modules).
+- Bucket `slides` mit `access: "public_read"`: anonymer GET liefert das Bild → direkt als `image_url` für Instagram nutzbar.
+  URL-Schema: `https://<branch-id>.storage.c-10.eu-central-1.aws.neon.tech/slides/<key>` (= `AWS_ENDPOINT_URL_S3`/slides/key).
+  Upload per S3 PUT mit `aws4fetch` (SigV4), Credentials kommen als `AWS_*`-Env in die Function.
+- Schedule-Trigger: Cron nur UTC, ruft POST auf den Function-Pfad, ohne Authentifizierung, Zustellung kann sich
+  wiederholen (bis 72 h) → Handler idempotent (ist er: ein Run pro Wochenende).
+
 ## Regeln und Entscheidungen
 
 - **Freigabeschritt in der Anfangsphase:** Vorschau per Mail/Slack mit „Veröffentlichen“-Link,
@@ -238,9 +256,6 @@ Jede Phase mit Plan beginnen, nach jeder Phase committen.
 
 ## Offene Punkte
 
-- Bietet Neon Object Storage öffentliche oder presigned URLs? Sonst Bilder über eigenen Function-Endpunkt ausliefern
-- Laufen Satori/resvg-wasm/jsquash problemlos in der Neon-Function-Runtime?
 - Endgültige Schrift (aktuell Bebas Neue) und exakte Vereinsfarben
 - Absender-Domain für Resend (z. B. Vereinsdomain) und Empfänger der Vorschau-Mail
-- Assets in der Neon-Function: werden lokal per `fs` gelesen, für den Deploy evtl. bündeln
 

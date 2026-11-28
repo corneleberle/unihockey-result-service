@@ -1,17 +1,27 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 
 /**
  * Statische Assets aus assets/. Werden einmal gelesen und als Data-URI an Satori übergeben.
- * Für die Neon-Function später ggf. durch gebündelte Assets ersetzen (siehe Offene Punkte).
+ *
+ * Lokal liegt dieses Modul in src/ → ../assets/. In der Neon-Function liegt das Bundle (index.mjs)
+ * im Archiv-Root und assets/ daneben (siehe scripts/bundle-function.ts) → ./assets/.
  */
-const root = new URL("../assets/", import.meta.url);
+export function resolveBesideBundle(...candidates: URL[]): URL {
+  const found = candidates.find((u) => existsSync(fileURLToPath(u)));
+  if (!found) throw new Error(`Nicht gefunden: ${candidates.map((u) => fileURLToPath(u)).join(" | ")}`);
+  return found;
+}
+
+let rootUrl: URL | undefined;
+const root = () => (rootUrl ??= resolveBesideBundle(new URL("./assets/", import.meta.url), new URL("../assets/", import.meta.url)));
 
 const cache = new Map<string, Buffer>();
 
 export function assetBytes(path: string): Buffer {
   let b = cache.get(path);
   if (!b) {
-    b = readFileSync(new URL(path, root));
+    b = readFileSync(new URL(path, root()));
     cache.set(path, b);
   }
   return b;

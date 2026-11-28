@@ -1,5 +1,6 @@
 import { createRequire } from "node:module";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import type { ReactNode } from "react";
 import satori from "satori";
 import { initWasm, Resvg } from "@resvg/resvg-wasm";
@@ -10,11 +11,17 @@ import { FONTS, SIZE } from "./templates/theme.js";
 const require = createRequire(import.meta.url);
 let ready: Promise<void> | undefined;
 
+/** WASM-Datei: im Function-Archiv unter ./wasm/ (scripts/bundle-function.ts), lokal aus node_modules. */
+function wasmPath(bundled: string, packagePath: string): string {
+  const beside = new URL(`./wasm/${bundled}`, import.meta.url);
+  return existsSync(beside) ? fileURLToPath(beside) : require.resolve(packagePath);
+}
+
 /** WASM-Module (resvg, mozjpeg) einmal initialisieren. */
 export function initRenderer(): Promise<void> {
   ready ??= (async () => {
-    await initWasm(readFileSync(require.resolve("@resvg/resvg-wasm/index_bg.wasm")));
-    const jpegWasm = await WebAssembly.compile(readFileSync(require.resolve("@jsquash/jpeg/codec/enc/mozjpeg_enc.wasm")));
+    await initWasm(readFileSync(wasmPath("resvg.wasm", "@resvg/resvg-wasm/index_bg.wasm")));
+    const jpegWasm = await WebAssembly.compile(readFileSync(wasmPath("mozjpeg_enc.wasm", "@jsquash/jpeg/codec/enc/mozjpeg_enc.wasm")));
     await initJpeg(jpegWasm);
   })();
   return ready;
