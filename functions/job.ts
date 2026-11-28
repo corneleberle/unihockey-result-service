@@ -1,0 +1,112 @@
+/**
+ * Neon Function „job“: Sonntagsjob, Freigabe-Seiten und Admin-Endpunkte.
+ *
+ * POST /                    Schedule-Trigger (Sonntag 18/19 Uhr UTC, Code prüft 20 Uhr Zürich)
+ * GET  /runs/:id?token=…    Freigabe-Seite (siehe src/app.ts), POST …/publish bzw. …/reject
+ * POST /admin/run?date=…    Job für ein bestimmtes Wochenende auslösen (Bearer ADMIN_TOKEN), zum Testen
+ * GET  /health              Lebenszeichen
+ */
+import { timingSafeEqual } from "node:crypto";
+import { DateTime } from "luxon";
+import type { Context } from "hono";
+import { createApp } from "../src/app.js";
+import { toDataUri } from "../src/assets.js";
+import { ZONE } from "../src/config.js";
+import { mailEnv } from "../src/env.js";
+import { InstagramClient, refreshToken } from "../src/instagram.js";
+import { runScheduled, type JobDeps } from "../src/job.js";
+import { MailNotifier, ResendSender } from "../src/mail.js";
+import { PgStore } from "../src/pg-store.js";
+import { ConsoleNotifier } from "../src/ports.js";
+import { renderJpeg } from "../src/render.js";
+import { S3ImageStorage } from "../src/s3-storage.js";
+import { SwissUnihockeyClient } from "../src/swissunihockey.js";
+import { slideElement } from "../src/templates/index.js";
+
+const SLUG = "job";
+const BUCKET = "slides";
+const env = process.env;
+
+/** Öffentliche URL dieser Function (für den Freigabe-Link). */
+function functionBaseUrl(): string {
+  if (env["BASE_URL"]) return env["BASE_URL"];
+  const branch = env["NEON_BRANCH_ID"];
+  const suffix = env["NEON_FUNCTION_HOST_SUFFIX"];
+  if (!branch || !suffix) throw new Error("BASE_URL oder NEON_BRANCH_ID/NEON_FUNCTION_HOST_SUFFIX fehlen");
+  return `https://${branch}-${SLUG}${suffix.startsWith(".") ? suffix : `.${suffix}`}`;
+}
+
+const logoCache = new Map<string, string | null>();
+
+function buildDeps(): JobDeps {
+  if (!env["DATABASE_URL"]) throw new Error("DATABASE_URL fehlt (Postgres im Branch aktiv?)");
+  const mail = mailEnv(env);
+  const instagramUserId = env["INSTAGRAM_USER_ID"];
+  return {
+    swiss: new SwissUnihockeyClient(),
+    store: new PgStore(env["DATABASE_URL"]),
+    storage: S3ImageStorage.fromEnv(BUCKET, env),
+    notifier: mail ? new MailNotifier(new ResendSender(mail.RESEND_API_KEY, mail.MAIL_FROM), mail.MAIL_TO) : new ConsoleNotifier(),
+    render: (slide) => renderJpeg(slideElement(slide)),
+    loadLogo: async (url) => {
+      if (!url) return null;
+      if (!logoCache.has(url)) {
+        const res = await fetch(url).catch(() => undefined);
+        const type = res?.headers.get("content-type") ?? "image/png";
+        logoCache.set(url, res?.ok ? toDataUri(new Uint8Array(await res.arrayBuffer()), type) : null);
+      }
+      return logoCache.get(url) ?? null;
+    },
+    instagram: (accessToken) => {
+      if (!instagramUserId) throw new Error("INSTAGRAM_USER_ID ist nicht gesetzt (Phase 4)");
+      return new InstagramClient({ userId: instagramUserId, accessToken });
+    },
+    refreshToken: (token, now) => refreshToken(token, now),
+    now: () => DateTime.now().setZone(ZONE),
+    config: {
+      baseUrl: functionBaseUrl(),
+      // Freigabe ist Pflicht, bis REQUIRE_APPROVAL ausdrücklich auf "false" gesetzt wird
+      requireApproval: env["REQUIRE_APPROVAL"] !== "false",
+      publishHour: 20,
+    },
+  };
+}
+
+const deps = buildDeps();
+const app = createApp(deps);
+
+function isAdmin(c: Context): boolean {
+  const expected = env["ADMIN_TOKEN"];
+  const given = c.req.header("authorization")?.replace(/^Bearer\s+/i, "") ?? "";
+  if (!expected || expected.length < 24) return false;
+  const a = Buffer.from(expected);
+  const b = Buffer.from(given);
+  return a.length === b.length && timingSafeEqual(a, b);
+}
+
+app.get("/health", (c) => c.json({ ok: true }));
+
+// Schedule-Trigger. Ohne Authentifizierung (Neon schickt keine Credentials), aber harmlos:
+// läuft nur zur Publikationsstunde, max. ein Run pro Wochenende, Zustellungen dürfen sich wiederholen.
+app.post("/", async (c) => {
+  if (!c.req.header("x-neon-trigger-invocation-id")) return c.json({ error: "Nur für den Schedule-Trigger" }, 400);
+  const result = await runScheduled(deps);
+  console.log(`Trigger: ${result.status}`);
+  return c.json({ status: result.status, ...("run" in result ? { runId: result.run.id } : {}) });
+});
+
+app.post("/admin/run", async (c) => {
+  if (!isAdmin(c)) return c.json({ error: "Nicht berechtigt" }, 401);
+  const date = c.req.query("date");
+  if (date && !/^\d{4}-\d{2}-\d{2}$/.test(date)) return c.json({ error: "date=yyyy-MM-dd" }, 400);
+  const ref = date ? DateTime.fromISO(date, { zone: ZONE }).set({ hour: 20, minute: 5 }) : DateTime.now().setZone(ZONE);
+  // Abrufzeitpunkt für relative Daten der API bleibt „jetzt“
+  const result = await runScheduled({ ...deps, now: () => ref, fetchedAt: () => DateTime.now().setZone(ZONE) }, { force: true });
+  if ("run" in result) {
+    const { run } = result;
+    return c.json({ status: result.status, runId: run.id, images: run.imageUrls, warnings: run.warnings, dropped: run.dropped });
+  }
+  return c.json(result);
+});
+
+export default app;

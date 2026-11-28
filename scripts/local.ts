@@ -11,7 +11,7 @@ import { serve } from "@hono/node-server";
 import { DateTime } from "luxon";
 import { createApp } from "../src/app.js";
 import { ZONE } from "../src/config.js";
-import { runScheduled, type JobDeps } from "../src/job.js";
+import { approveUrl, runScheduled, type JobDeps } from "../src/job.js";
 import { ConsoleNotifier, MemoryImageStorage, MemoryStore } from "../src/ports.js";
 import { renderJpeg } from "../src/render.js";
 import { slideElement } from "../src/templates/index.js";
@@ -72,4 +72,4 @@ if (result.status !== "pending") {
   console.log(`Ergebnis: ${JSON.stringify(result)}`);
   process.exit(0);
 }
-console.log("\nLink oben im Browser öffnen. Beenden mit Ctrl+C.");
+console.log(`\nFreigabe-Seite: ${approveUrl(deps.config, result.run)}\nBeenden mit Ctrl+C.`);

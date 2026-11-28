@@ -214,7 +214,18 @@ Umsetzung (Schritt 1 von Phase 4/5, 28.11.2026):
 - Functions, Object Storage und Trigger gibt es nur in aws-us-east-2, aws-us-east-1, aws-eu-central-1, aws-ap-southeast-1.
 - CLI: npm-Paket `neon` (Dev-Dependency, `npx neon …`), Konfiguration `neon.ts` mit `@neon/config/v1`.
   `npx neon config plan` (Trockenlauf), `npx neon deploy --no-env-pull`.
-- **Runtime-Test bestanden** (Function `spike`): Node 24, Satori + resvg-wasm + jsquash laufen, JPEG identisch zu lokal.
+- **Function `job`** (`functions/job.ts`): https://br-royal-leaf-bh1g53ec-job.compute.c-10.eu-central-1.aws.neon.tech/
+  - `POST /` Schedule-Trigger (nur mit Header `x-neon-trigger-invocation-id`), Freigabe-Seiten aus `src/app.ts`,
+    `POST /admin/run?date=yyyy-MM-dd` (Bearer `ADMIN_TOKEN`) löst den Job für ein Wochenende aus, `GET /health`.
+  - Store: `PgStore` (`src/pg-store.ts`, Tabellen `runs`, `posted_games`, `instagram_token`, Schema wird beim ersten
+    Zugriff angelegt). Bilder: `S3ImageStorage` (`src/s3-storage.ts`) im Bucket `slides`.
+  - Env aus `.env` beim Deploy (`npx neon deploy --env .env --no-env-pull`): `RESEND_API_KEY`, `MAIL_FROM`, `MAIL_TO`,
+    `ADMIN_TOKEN`, optional `INSTAGRAM_USER_ID`, `REQUIRE_APPROVAL` (Freigabe bleibt an, ausser explizit `false`).
+    Neon setzt selbst `DATABASE_URL`, `AWS_*`, `NEON_BRANCH_ID`, `NEON_FUNCTION_HOST_SUFFIX` (→ eigene URL).
+  - Trigger `sunday`: `0 18,19 * * 0` (UTC), `isPublishHour` wählt die Stunde, die 20 Uhr Zürich ist. Aktiv seit 28.11.2026.
+  - End-to-End-Test 28.11.2026 für 07./08.11.: 5 Bilder im Bucket, Run in Postgres, Vorschau-Mail verschickt,
+    zweiter Lauf → `already-handled`.
+- **Runtime-Test bestanden** (Function `spike`, danach gelöscht): Node 24, Satori + resvg-wasm + jsquash laufen, JPEG identisch zu lokal.
   Rendern pro Slide ca. 8–9 s (lokal 0.8 s) → ein Karussell mit 6 Slides ≈ 1 min, Limit 15 min.
 - Bundling: eigener Bundler `scripts/bundle-function.ts` (esbuild + `assets/` + WASM unter `wasm/`), weil Neons Standard
   nur Code bündelt. `src/assets.ts`/`src/render.ts` finden Dateien neben dem Bundle oder lokal. Prüfen ohne Deploy:
