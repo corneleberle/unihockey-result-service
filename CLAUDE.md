@@ -213,6 +213,9 @@ Entscheid (28.11.2026): **Alle Teams werden gepostet, aber abgestuft.**
   `graph.facebook.com` antwortet, `graph.instagram.com` lehnt es ab („Cannot parse access token“). Meta meldet
   API-Version **v27.0** (Default in `instagram.ts`). Dem Token fehlt `business_management` → Konten lassen sich
   nicht auflisten, die numerische IG_ID muss von Hand gesetzt werden (nicht der Benutzername).
+- **Erster echter Post 28.11.2026** auf `@uhcflyingpenguins_test` (Resultate 14./15.11., Media 18150509722579895):
+  ganzer Ablauf Neon → Vorschau-Mail → Klick → Instagram → Erfolgsmail funktioniert. Danach Sponsor-Zähler auf 0
+  zurückgesetzt und alte Test-Runs verworfen. Neon-Secrets zeigen aktuell auf das **Test-Konto**.
 - Test-Konto: `@uhcflyingpenguins_test`. Vereins-Token existiert, gehört **nicht** in `.env` (sonst landet es beim
   `neon deploy` in den Secrets und ein Klick auf „Veröffentlichen“ postet auf dem Vereinskonto).
 
@@ -297,7 +300,7 @@ Umsetzung (Schritt 1 von Phase 4/5, 28.11.2026):
    prüfen, ob Torschützen kommen. Antworten als Fixtures unter `fixtures/` speichern.
 2. **Datenmodell + Wochenend-Logik:** Mapping mit Zod, Filter in Europe/Zurich, Vitest-Tests auf Fixtures.
 3. **Templates:** `npm run preview` rendert alle Slides nach `out/`; iterativ am Referenzbild ausrichten.
-4. **Instagram:** Integration zuerst mit privatem Test-Konto, nicht mit dem Vereinskonto.
+4. **Instagram:** Integration zuerst mit privatem Test-Konto, nicht mit dem Vereinskonto. ✅ Testpost 28.11.2026
 5. **Neon:** Function, Schedule-Trigger, Postgres-Tabelle, Object Storage, Secrets. Testlauf mit minütlichem Cron,
    danach auf Sonntagabend umstellen.
 
