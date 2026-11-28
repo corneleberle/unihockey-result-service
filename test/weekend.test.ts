@@ -1,7 +1,7 @@
 import { DateTime } from "luxon";
 import { describe, expect, it } from "vitest";
 import { mapGameListPage } from "../src/swissunihockey.js";
-import { isPublishHour, lastWeekend, selectWeekendGames } from "../src/weekend.js";
+import { isPublishHour, lastWeekend, scheduledPost, selectWeekendGames, upcomingWeekend } from "../src/weekend.js";
 import { FETCHED_AT, fixture, zurich } from "./helpers.js";
 
 const allGames = (fixture("games-club-35311-2026-all-pages.json") as unknown[]).flatMap(
@@ -63,5 +63,32 @@ describe("isPublishHour", () => {
 
   it("feuert nur am Sonntag", () => {
     expect(isPublishHour(zurich("2026-11-28T20:00"))).toBe(false);
+  });
+});
+
+describe("upcomingWeekend", () => {
+  it("nimmt am Samstag und Sonntag das laufende Wochenende", () => {
+    expect(upcomingWeekend(zurich("2026-11-28T08:00"))).toEqual({ saturday: "2026-11-28", sunday: "2026-11-29" });
+    expect(upcomingWeekend(zurich("2026-11-29T08:00"))).toEqual({ saturday: "2026-11-28", sunday: "2026-11-29" });
+  });
+  it("nimmt unter der Woche das nächste Wochenende", () => {
+    expect(upcomingWeekend(zurich("2026-11-30T10:00"))).toEqual({ saturday: "2026-12-05", sunday: "2026-12-06" });
+    expect(upcomingWeekend(zurich("2026-12-04T23:00"))).toEqual({ saturday: "2026-12-05", sunday: "2026-12-06" });
+  });
+});
+
+describe("scheduledPost", () => {
+  const utc = (iso: string) => DateTime.fromISO(iso, { zone: "UTC" });
+  it("Samstag 08:00 Zürich → Vorschau (Winter 07 UTC, Sommer 06 UTC)", () => {
+    expect(scheduledPost(utc("2026-11-28T07:05"))).toBe("preview");
+    expect(scheduledPost(utc("2026-11-28T06:05"))).toBeNull();
+    expect(scheduledPost(utc("2027-04-03T06:05"))).toBe("preview");
+  });
+  it("Sonntag 20:00 Zürich → Resultate", () => {
+    expect(scheduledPost(utc("2026-11-29T19:05"))).toBe("results");
+    expect(scheduledPost(utc("2026-11-29T18:05"))).toBeNull();
+  });
+  it("sonst nichts", () => {
+    expect(scheduledPost(zurich("2026-11-25T08:00"))).toBeNull();
   });
 });

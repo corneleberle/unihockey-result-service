@@ -49,3 +49,33 @@ export function isPublishHour(now: DateTime, hour = 20): boolean {
   const local = now.setZone(ZONE);
   return local.weekday === 7 && local.hour === hour;
 }
+
+/**
+ * Das kommende bzw. laufende Wochenende (für die Weekend-Vorschau).
+ * Samstag: heute + morgen. Sonntag: gestern + heute. Montag–Freitag: das nächste Wochenende.
+ */
+export function upcomingWeekend(now: DateTime): Weekend {
+  const local = now.setZone(ZONE).startOf("day");
+  const saturday = local.weekday === 7 ? local.minus({ days: 1 }) : local.plus({ days: (6 - local.weekday + 7) % 7 });
+  return { saturday: saturday.toISODate()!, sunday: saturday.plus({ days: 1 }).toISODate()! };
+}
+
+export type ScheduledPost = "preview" | "results";
+
+/** Uhrzeiten in Europe/Zurich (Entscheid 28.11.2026). */
+export const SCHEDULE: Record<ScheduledPost, { weekday: number; hour: number }> = {
+  preview: { weekday: 6, hour: 8 }, // Samstag 08:00
+  results: { weekday: 7, hour: 20 }, // Sonntag 20:00
+};
+
+/**
+ * Welcher Beitrag ist zu diesem Zeitpunkt fällig? Der Neon-Trigger feuert in beiden möglichen UTC-Stunden
+ * (Sommer-/Winterzeit), nur eine davon trifft die Zürcher Uhrzeit.
+ */
+export function scheduledPost(now: DateTime): ScheduledPost | null {
+  const local = now.setZone(ZONE);
+  for (const [post, at] of Object.entries(SCHEDULE) as [ScheduledPost, { weekday: number; hour: number }][]) {
+    if (local.weekday === at.weekday && local.hour === at.hour) return post;
+  }
+  return null;
+}

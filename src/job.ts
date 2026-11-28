@@ -2,19 +2,23 @@ import { randomBytes, timingSafeEqual } from "node:crypto";
 import type { DateTime } from "luxon";
 import { buildCaption } from "./caption.js";
 import { collectCarousel, type LogoLoader } from "./collect.js";
+import type { PostMode } from "./config.js";
 import { needsRefresh, type InstagramClient } from "./instagram.js";
-import type { ImageStorage, Notifier, Run, Store } from "./ports.js";
-import { formatWeekend, type Slide } from "./slides.js";
+import { POST_KIND_LABEL, type ImageStorage, type Notifier, type PostKind, type Run, type Store } from "./ports.js";
+import { formatWeekend } from "./slides.js";
+import { sponsorAt } from "./sponsors.js";
 import type { SwissUnihockeyClient } from "./swissunihockey.js";
-import { isPublishHour, lastWeekend } from "./weekend.js";
+import type { AnySlide } from "./templates/index.js";
+import { lastWeekend, scheduledPost, upcomingWeekend, type Weekend } from "./weekend.js";
+import { collectWeekendGames, previewCaption, previewSlides, resultsCaption, resultsSlides } from "./weekend-posts.js";
 
 export interface JobConfig {
   /** Öffentliche Basis-URL der Function, für den Freigabe-Link, z. B. „https://….neon.tech“ */
   baseUrl: string;
   /** Anfangsphase: true → Vorschau + Freigabe-Link statt direkt posten (CLAUDE.md, Regeln) */
   requireApproval: boolean;
-  /** Stunde in Europe/Zurich, zu der der Sonntagsjob läuft */
-  publishHour: number;
+  /** "simple": Sa Vorschau + So Resultate; "detailed": So ausführliches Karussell (config.ts POST_MODE) */
+  mode: PostMode;
 }
 
 export interface JobDeps {
@@ -22,7 +26,7 @@ export interface JobDeps {
   store: Store;
   storage: ImageStorage;
   notifier: Notifier;
-  render: (slide: Slide) => Promise<Uint8Array>;
+  render: (slide: AnySlide) => Promise<Uint8Array>;
   loadLogo: LogoLoader;
   /** Instagram-Client für ein Access-Token */
   instagram: (accessToken: string) => Pick<InstagramClient, "publishImages">;
@@ -33,6 +37,9 @@ export interface JobDeps {
   newId?: () => string;
   config: JobConfig;
 }
+
+/** Zähler für die Sponsoren-Rotation auf der Resultat-Slide */
+export const SPONSOR_COUNTER = "sponsor";
 
 export type ScheduledResult =
   | { status: "not-publish-hour" }
@@ -71,34 +78,73 @@ export function approveUrl(config: JobConfig, run: Run): string {
   return url.toString();
 }
 
-/**
- * Sonntagsjob (Trigger stündlich, siehe CLAUDE.md Zeitsteuerung):
- * Wochenende bestimmen → Daten laden → rendern → ablegen → Vorschau senden bzw. direkt posten.
- * Pro Wochenende höchstens ein aktiver Run, gepostete Spiele werden nie erneut aufgenommen.
- */
-export async function runScheduled(deps: JobDeps, { force = false } = {}): Promise<ScheduledResult> {
-  const now = deps.now();
-  if (!force && !isPublishHour(now, deps.config.publishHour)) return { status: "not-publish-hour" };
+interface Plan {
+  slides: AnySlide[];
+  gameIds: number[];
+  warnings: string[];
+  dropped: string[];
+  caption: string;
+  sponsorIndex?: number;
+}
 
-  const weekend = lastWeekend(now);
-  const existing = await deps.store.activeRunForWeekend(weekend.saturday);
+/** Welche Beitragsart ist jetzt fällig? Explizite Art (Admin/Test) geht vor, `force` ohne Art = Sonntagsbeitrag. */
+export function dueKind(now: DateTime, mode: PostMode, opts: { force?: boolean; kind?: PostKind } = {}): PostKind | null {
+  if (opts.kind) return opts.kind;
+  const scheduled = opts.force ? "results" : scheduledPost(now);
+  if (!scheduled) return null;
+  if (mode === "detailed") return scheduled === "results" ? "detailed" : null;
+  return scheduled;
+}
+
+export function weekendFor(kind: PostKind, now: DateTime): Weekend {
+  return kind === "preview" ? upcomingWeekend(now) : lastWeekend(now);
+}
+
+async function buildPlan(deps: JobDeps, kind: PostKind, now: DateTime, weekend: Weekend): Promise<Plan> {
+  const fetchedAt = deps.fetchedAt ?? deps.now;
+  const isPosted = (ids: number[]) => deps.store.postedGameIds(ids);
+  if (kind === "detailed") {
+    const c = await collectCarousel(deps.swiss, now, deps.loadLogo, { fetchedAt, isPosted });
+    return { ...c, caption: buildCaption(c.slides, formatWeekend(weekend.saturday, weekend.sunday)) };
+  }
+  if (kind === "preview") {
+    const c = await collectWeekendGames(deps.swiss, weekend, { onlyFinal: false, fetchedAt });
+    const slides = previewSlides(c.games, weekend);
+    return { slides, gameIds: c.games.map((g) => g.detail.id), warnings: c.warnings, dropped: [], caption: previewCaption(slides) };
+  }
+  const c = await collectWeekendGames(deps.swiss, weekend, { onlyFinal: true, fetchedAt, isPosted });
+  const sponsorIndex = await deps.store.getCounter(SPONSOR_COUNTER);
+  const slides = resultsSlides(c.games, weekend, sponsorAt(sponsorIndex));
+  return { slides, gameIds: c.games.map((g) => g.detail.id), warnings: c.warnings, dropped: [], caption: resultsCaption(slides), sponsorIndex };
+}
+
+/**
+ * Geplanter Job (Neon-Trigger Sa 06/07 und So 18/19 UTC, siehe CLAUDE.md Zeitsteuerung):
+ * fällige Beitragsart bestimmen → Daten laden → rendern → ablegen → Vorschau-Mail bzw. direkt posten.
+ * Pro Wochenende und Beitragsart höchstens ein aktiver Run; Resultate posten jedes Spiel nur einmal.
+ */
+export async function runScheduled(deps: JobDeps, opts: { force?: boolean; kind?: PostKind } = {}): Promise<ScheduledResult> {
+  const now = deps.now();
+  const kind = dueKind(now, deps.config.mode, opts);
+  if (!kind) return { status: "not-publish-hour" };
+
+  const weekend = weekendFor(kind, now);
+  const label = `${POST_KIND_LABEL[kind]} ${weekend.saturday}`;
+  const existing = await deps.store.activeRunForWeekend(weekend.saturday, kind);
   if (existing) return { status: "already-handled", run: existing };
 
-  let plan;
+  let plan: Plan;
   try {
-    plan = await collectCarousel(deps.swiss, now, deps.loadLogo, {
-      fetchedAt: deps.fetchedAt ?? deps.now,
-      isPosted: (ids) => deps.store.postedGameIds(ids),
-    });
+    plan = await buildPlan(deps, kind, now, weekend);
   } catch (e) {
     // z. B. Swiss Unihockey hat Endpunkte gesperrt oder das Format geändert: nichts posten, Mensch informieren
-    await notifySafely(() => deps.notifier.error(`Wochenende ${weekend.saturday}: Daten konnten nicht geladen werden`, e));
+    await notifySafely(() => deps.notifier.error(`${label}: Daten konnten nicht geladen werden`, e));
     return { status: "failed", error: errorText(e) };
   }
 
   if (plan.slides.length === 0) {
     if (plan.warnings.length) {
-      await notifySafely(() => deps.notifier.error(`Wochenende ${weekend.saturday}: keine Slides, aber Auffälligkeiten`, plan.warnings));
+      await notifySafely(() => deps.notifier.error(`${label}: keine Spiele, aber Auffälligkeiten`, plan.warnings));
     }
     return { status: "no-games", warnings: plan.warnings };
   }
@@ -115,21 +161,23 @@ export async function runScheduled(deps: JobDeps, { force = false } = {}): Promi
       imageUrls.push(await deps.storage.put(key, bytes, "image/jpeg"));
     }
   } catch (e) {
-    await notifySafely(() => deps.notifier.error(`Wochenende ${weekend.saturday}: Rendern/Ablegen fehlgeschlagen`, e));
+    await notifySafely(() => deps.notifier.error(`${label}: Rendern/Ablegen fehlgeschlagen`, e));
     return { status: "failed", error: errorText(e) };
   }
 
   const run: Run = {
     id,
+    kind,
     weekend: weekend.saturday,
     gameIds: plan.gameIds,
     imageUrls,
-    caption: buildCaption(plan.slides, formatWeekend(weekend.saturday, weekend.sunday)),
+    caption: plan.caption,
     warnings: plan.warnings,
     dropped: plan.dropped,
     status: "pending",
     approvalToken: newToken(),
     createdAt: now.toUTC().toISO()!,
+    ...(plan.sponsorIndex !== undefined ? { sponsorIndex: plan.sponsorIndex } : {}),
   };
   await deps.store.saveRun(run);
 
@@ -181,13 +229,16 @@ export async function publishRun(deps: JobDeps, runId: string, token: string): P
 
   const fail = async (message: string, cause?: unknown) => {
     await deps.store.transitionRun(run.id, "publishing", { status: "failed", error: message });
-    await notifySafely(() => deps.notifier.error(`Wochenende ${run.weekend}: Veröffentlichen fehlgeschlagen – ${message}`, cause));
+    await notifySafely(() => deps.notifier.error(`${POST_KIND_LABEL[run.kind]} ${run.weekend}: Veröffentlichen fehlgeschlagen – ${message}`, cause));
     return { status: "failed" as const, error: message };
   };
 
-  // Ein anderer Run könnte die Spiele inzwischen gepostet haben
-  const alreadyPosted = await deps.store.postedGameIds(run.gameIds);
-  if (alreadyPosted.size > 0) return fail(`Spiele bereits gepostet: ${[...alreadyPosted].join(", ")}`);
+  // Resultate: ein anderer Run könnte die Spiele inzwischen gepostet haben (die Vorschau „verbraucht“ keine Spiele)
+  const postsGames = run.kind !== "preview";
+  if (postsGames) {
+    const alreadyPosted = await deps.store.postedGameIds(run.gameIds);
+    if (alreadyPosted.size > 0) return fail(`Spiele bereits gepostet: ${[...alreadyPosted].join(", ")}`);
+  }
 
   let mediaId: string;
   try {
@@ -201,7 +252,9 @@ export async function publishRun(deps: JobDeps, runId: string, token: string): P
   // dann die Spiele markieren.
   const publishedAt = deps.now().toUTC().toISO()!;
   await deps.store.transitionRun(run.id, "publishing", { status: "published", mediaId, publishedAt });
-  await deps.store.markPosted(run.gameIds, run.id, mediaId);
+  if (postsGames) await deps.store.markPosted(run.gameIds, run.id, mediaId);
+  // Nächster Resultatbeitrag bekommt den nächsten Sponsor (verworfene/fehlgeschlagene zählen nicht)
+  if (run.kind === "results" && run.sponsorIndex !== undefined) await deps.store.setCounter(SPONSOR_COUNTER, run.sponsorIndex + 1);
   const published = { ...run, status: "published" as const, mediaId, publishedAt };
   await notifySafely(() => deps.notifier.published(published));
   return { status: "published", run: published };

@@ -29,7 +29,10 @@ export default defineConfig({
     },
   },
   triggers: {
-    // Sonntag 18:00 und 19:00 UTC: eine davon ist 20 Uhr Zürich (Sommer-/Winterzeit), isPublishHour wählt sie aus
+    // Cron nur in UTC: je zwei Stunden, eine davon trifft die Zürcher Zeit (Sommer-/Winterzeit), scheduledPost wählt sie aus
+    // Samstag 06:00/07:00 UTC → 08:00 Zürich: Weekend-Vorschau
+    saturday: { type: "schedule", function: "job", cron: "0 6,7 * * 6" },
+    // Sonntag 18:00/19:00 UTC → 20:00 Zürich: Resultate
     sunday: { type: "schedule", function: "job", cron: "0 18,19 * * 0" },
   },
 });

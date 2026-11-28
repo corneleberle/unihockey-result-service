@@ -4,6 +4,7 @@ import type { Run } from "../src/ports.js";
 
 const run: Run = {
   id: "run1",
+  kind: "results",
   weekend: "2026-11-07",
   gameIds: [1104022],
   imageUrls: ["https://img.example/1.jpg", "https://img.example/2.jpg", "https://img.example/3.jpg", "https://img.example/4.jpg"],
@@ -19,7 +20,7 @@ describe("previewMail", () => {
   const mail = previewMail(run, "https://job.example/runs/run1?token=TOKEN");
 
   it("hat Betreff mit Warnhinweis, Datum und Anzahl Bilder", () => {
-    expect(mail.subject).toBe("⚠️ Vorschau Instagram: Wochenende 07.11.2026 (4 Bilder)");
+    expect(mail.subject).toBe("⚠️ Vorschau Instagram: Resultate 07.11.2026 (4 Bilder)");
   });
 
   it("enthält Link zur Freigabe-Seite, Vorschaubilder, Warnungen und Caption", () => {
@@ -39,7 +40,7 @@ describe("previewMail", () => {
   });
 
   it("verzichtet ohne Warnungen auf das Warnsymbol", () => {
-    expect(previewMail({ ...run, warnings: [] }, "https://x").subject).toBe("Vorschau Instagram: Wochenende 07.11.2026 (4 Bilder)");
+    expect(previewMail({ ...run, warnings: [] }, "https://x").subject).toBe("Vorschau Instagram: Resultate 07.11.2026 (4 Bilder)");
   });
 });
 
@@ -89,7 +90,7 @@ describe("MailNotifier", () => {
     await n.published({ ...run, status: "published", mediaId: "m1" });
     await n.error("Kaputt");
     expect(sent.map((m) => m.to)).toEqual([["a@example.ch", "b@example.ch"], ["a@example.ch", "b@example.ch"], ["a@example.ch", "b@example.ch"]]);
-    expect(sent[1]!.subject).toBe("✅ Veröffentlicht: Wochenende 07.11.2026");
+    expect(sent[1]!.subject).toBe("✅ Veröffentlicht: Resultate 07.11.2026");
   });
 
   it("verlangt mindestens einen Empfänger", () => {

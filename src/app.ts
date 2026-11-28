@@ -1,7 +1,7 @@
 import { Hono } from "hono";
 import { html, raw } from "hono/html";
 import { publishRun, rejectRun, tokenMatches, type JobDeps } from "./job.js";
-import type { Run } from "./ports.js";
+import { POST_KIND_LABEL, type Run } from "./ports.js";
 
 /**
  * HTTP-Endpunkte für den Freigabeschritt.
@@ -66,7 +66,7 @@ export function createApp(deps: JobDeps) {
     return c.html(
       page(
         `Vorschau ${run.weekend}`,
-        html`<h1>Wochenende ${run.weekend}: ${run.imageUrls.length} Bilder</h1>
+        html`<h1>${POST_KIND_LABEL[run.kind]} ${run.weekend}: ${run.imageUrls.length} Bilder</h1>
           ${run.warnings.length || run.dropped.length
             ? html`<div class="warn">
                 ${raw(run.warnings.map((w) => `<div>⚠️ ${escapeHtml(w)}</div>`).join(""))}

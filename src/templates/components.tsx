@@ -15,12 +15,17 @@ export function fitFontSize(text: string, maxWidth: number, maxSize: number, em 
 export function wrapLines(text: string, maxWidth: number, size: number, em = 0.4): string[] {
   const lines: string[] = [];
   let line = "";
-  // Römische Ziffern („II“) nie allein auf eine Zeile: an das vorherige Wort binden
-  const words = text.split(/\s+/).reduce<string[]>((acc, w) => {
-    if (acc.length && /^(I|II|III|IV|V|VI)$/i.test(w)) acc[acc.length - 1] += ` ${w}`;
-    else acc.push(w);
-    return acc;
-  }, []);
+  // Kurze Wörter nie allein auf eine Zeile: römische Ziffern („II“) und Einzelbuchstaben („B“) ans vorherige Wort,
+  // kurze Vorsätze („4.“) ans nächste Wort binden
+  const raw = text.split(/\s+/);
+  const words: string[] = [];
+  for (let i = 0; i < raw.length; i++) {
+    const w = raw[i]!;
+    const isSuffix = /^(I|II|III|IV|V|VI|[A-Z])$/i.test(w);
+    if (words.length && isSuffix) words[words.length - 1] += ` ${w}`;
+    else if (w.replace(/\W/g, "").length <= 2 && i < raw.length - 1) raw[i + 1] = `${w} ${raw[i + 1]}`;
+    else words.push(w);
+  }
   for (const word of words) {
     const candidate = line ? `${line} ${word}` : word;
     if (line && candidate.length * em * size > maxWidth) {
@@ -78,13 +83,13 @@ export function Stripes({ width = STRIPES_WIDTH, height = SIZE }: { width?: numb
 }
 
 /** Roter Hintergrund mit fleckiger Grunge-Textur. */
-export function RedBackground() {
+export function RedBackground({ height = SIZE }: { height?: number }) {
   return (
     <img
       src={ASSETS.backgroundRed()}
       width={SIZE}
-      height={SIZE}
-      style={{ position: "absolute", left: 0, top: 0 }}
+      height={height}
+      style={{ position: "absolute", left: 0, top: 0, objectFit: "cover" }}
     />
   );
 }
@@ -197,21 +202,21 @@ export function LogoTile({ src, size, label }: { src: string | null; size: numbe
 }
 
 /** Grundrahmen: rot, Textur, Streifen links. */
-export function Frame({ children }: { children: ReactNode }) {
+export function Frame({ children, height = SIZE }: { children: ReactNode; height?: number }) {
   return (
     <div
       style={{
         display: "flex",
         position: "relative",
         width: SIZE,
-        height: SIZE,
+        height,
         background: COLORS.red,
         fontFamily: FONTS.text,
         color: COLORS.white,
       }}
     >
-      <RedBackground />
-      <Stripes />
+      <RedBackground height={height} />
+      <Stripes height={height} />
       {children}
     </div>
   );

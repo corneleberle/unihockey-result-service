@@ -54,7 +54,8 @@ export function fakeDeps(overrides: Partial<JobDeps> = {}) {
     now: () => SUNDAY_EVENING,
     fetchedAt: () => FETCHED_AT,
     newId: () => `run${++ids}`,
-    config: { baseUrl: "https://job.example", requireApproval: true, publishHour: 20 },
+    // Bestehende Job-Tests prüfen den ausführlichen Ablauf; einfacher Modus siehe test/weekend-posts.test.ts
+    config: { baseUrl: "https://job.example", requireApproval: true, mode: "detailed" },
     ...overrides,
   };
   return { deps, store, storage, notifier, instagram };

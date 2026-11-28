@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
 /**
@@ -45,3 +45,20 @@ export const ASSETS = {
   backgroundRed: () => assetDataUri("textures/background-red.png"),
   brush: () => assetDataUri("textures/brush.png"),
 };
+
+/** Dateien eines Asset-Ordners, alphabetisch (z. B. „sponsors/“). */
+export function listAssets(dir: string): string[] {
+  const base = new URL(dir.endsWith("/") ? dir : `${dir}/`, root());
+  return readdirSync(base)
+    .filter((f) => !f.startsWith("."))
+    .sort()
+    .map((f) => `${dir.replace(/\/$/, "")}/${f}`);
+}
+
+/** Breite/Höhe eines PNG aus dem IHDR-Header (für Seitenverhältnisse von Logos). */
+export function pngSize(bytes: Uint8Array): { width: number; height: number } {
+  const sig = [0x89, 0x50, 0x4e, 0x47];
+  if (!sig.every((b, i) => bytes[i] === b)) throw new Error("Kein PNG");
+  const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  return { width: view.getUint32(16), height: view.getUint32(20) };
+}

@@ -2,7 +2,8 @@
  * Lokaler Probelauf des ganzen Jobs inkl. Freigabe-Seite. Instagram wird nur simuliert (Dry-Run), es wird nichts gepostet.
  *
  * npm run local                       → Wochenende vor jetzt
- * npm run local -- 2026-11-08         → Wochenende dieses Datums
+ * npm run local -- 2026-11-08         → Wochenende dieses Datums (Resultate bzw. ausführlich je nach POST_MODE)
+ * npm run local -- 2026-11-14 --kind=preview → Weekend-Vorschau für das Wochenende ab diesem Datum
  *
  * Danach den ausgegebenen „Veröffentlichen“-Link im Browser öffnen.
  * Mit RESEND_API_KEY/MAIL_FROM/MAIL_TO in .env geht die Vorschau als echte Mail raus.
@@ -10,11 +11,10 @@
 import { serve } from "@hono/node-server";
 import { DateTime } from "luxon";
 import { createApp } from "../src/app.js";
-import { ZONE } from "../src/config.js";
+import { POST_MODE, ZONE } from "../src/config.js";
 import { approveUrl, runScheduled, type JobDeps } from "../src/job.js";
-import { ConsoleNotifier, MemoryImageStorage, MemoryStore } from "../src/ports.js";
-import { renderJpeg } from "../src/render.js";
-import { slideElement } from "../src/templates/index.js";
+import { ConsoleNotifier, MemoryImageStorage, MemoryStore, type PostKind } from "../src/ports.js";
+import { renderSlide } from "../src/templates/index.js";
 import { SwissUnihockeyClient } from "../src/swissunihockey.js";
 import { toDataUri } from "../src/assets.js";
 import { loadDotEnv, mailEnv } from "../src/env.js";
@@ -40,7 +40,7 @@ const deps: JobDeps = {
   store,
   storage,
   notifier,
-  render: (slide) => renderJpeg(slideElement(slide)),
+  render: (slide) => renderSlide(slide),
   loadLogo: async (url) => {
     if (!url) return null;
     const res = await fetch(url);
@@ -55,7 +55,7 @@ const deps: JobDeps = {
   refreshToken: async (accessToken) => ({ accessToken, expiresAt: DateTime.now().plus({ days: 60 }).toISO()! }),
   now: () => ref,
   fetchedAt: () => DateTime.now().setZone(ZONE),
-  config: { baseUrl, requireApproval: true, publishHour: 20 },
+  config: { baseUrl, requireApproval: true, mode: POST_MODE },
 };
 
 const app = createApp(deps);
@@ -67,7 +67,8 @@ app.get("/images/*", (c) => {
 });
 
 serve({ fetch: app.fetch, port: PORT }, () => console.log(`Server: ${baseUrl}\n`));
-const result = await runScheduled(deps, { force: true });
+const kindArg = process.argv.slice(2).find((a) => a.startsWith("--kind="))?.slice(7) as PostKind | undefined;
+const result = await runScheduled(deps, kindArg ? { kind: kindArg } : { force: true });
 if (result.status !== "pending") {
   console.log(`Ergebnis: ${JSON.stringify(result)}`);
   process.exit(0);

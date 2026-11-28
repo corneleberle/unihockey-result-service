@@ -35,23 +35,29 @@ function fonts() {
   ];
 }
 
-export async function toSvg(element: ReactNode, size = SIZE): Promise<string> {
-  return satori(element, { width: size, height: size, fonts: fonts() });
+export interface RenderSize {
+  width: number;
+  height: number;
+}
+const SQUARE: RenderSize = { width: SIZE, height: SIZE };
+
+export async function toSvg(element: ReactNode, size: RenderSize = SQUARE): Promise<string> {
+  return satori(element, { width: size.width, height: size.height, fonts: fonts() });
 }
 
 export function svgToPng(svg: string): Uint8Array {
   return new Resvg(svg, { fitTo: { mode: "original" } }).render().asPng();
 }
 
-export async function renderPng(element: ReactNode): Promise<Uint8Array> {
+export async function renderPng(element: ReactNode, size: RenderSize = SQUARE): Promise<Uint8Array> {
   await initRenderer();
-  return svgToPng(await toSvg(element));
+  return svgToPng(await toSvg(element, size));
 }
 
 /** Slide als JPEG (Instagram verlangt JPEG). */
-export async function renderJpeg(element: ReactNode, quality = 90): Promise<Uint8Array> {
+export async function renderJpeg(element: ReactNode, size: RenderSize = SQUARE, quality = 90): Promise<Uint8Array> {
   await initRenderer();
-  const img = new Resvg(await toSvg(element), { fitTo: { mode: "original" } }).render();
+  const img = new Resvg(await toSvg(element, size), { fitTo: { mode: "original" } }).render();
   const data = { data: new Uint8ClampedArray(img.pixels), width: img.width, height: img.height } as ImageData;
   return new Uint8Array(await encodeJpeg(data, { quality }));
 }

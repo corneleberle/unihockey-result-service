@@ -3,6 +3,7 @@
  * npm run preview                     → Beispiel-Slides aus fixtures/ (Logos werden geladen und in out/.cache gecacht)
  * npm run preview -- --live           → ganzes Karussell für das letzte Wochenende aus der Live-API
  * npm run preview -- --live 2026-11-15 → ganzes Karussell für das Wochenende dieses Datums
+ * npm run preview -- --simple [yyyy-MM-dd] → Weekend-Vorschau + Resultate (einfacher Modus) eines Wochenendes, Live-API
  * Option --png rendert PNG statt JPEG (schneller beim Iterieren).
  */
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -11,7 +12,10 @@ import { DateTime } from "luxon";
 import { TEAMS, ZONE } from "../src/config.js";
 import { collectCarousel, type LogoLoader } from "../src/collect.js";
 import { renderJpeg, renderPng } from "../src/render.js";
-import { slideElement } from "../src/templates/index.js";
+import { slideElement, slideSize, type AnySlide } from "../src/templates/index.js";
+import { collectWeekendGames, previewSlides, resultsSlides } from "../src/weekend-posts.js";
+import { sponsorAt } from "../src/sponsors.js";
+import { lastWeekend } from "../src/weekend.js";
 import {
   finalScoreSlide,
   goalsSlide,
@@ -26,6 +30,7 @@ import { ASSETS, toDataUri } from "../src/assets.js";
 const args = process.argv.slice(2);
 const png = args.includes("--png");
 const live = args.includes("--live");
+const simple = args.includes("--simple");
 const dateArg = args.find((a) => /^\d{4}-\d{2}-\d{2}$/.test(a));
 
 const outDir = new URL("../out/", import.meta.url);
@@ -103,14 +108,26 @@ async function liveSlides(): Promise<Slide[]> {
   return plan.slides;
 }
 
-const slides = live ? await liveSlides() : await fixtureSlides();
+/** Einfacher Modus: Vorschau (alle Spiele) und Resultate (nur Schlussresultate) desselben Wochenendes. */
+async function simpleSlides(): Promise<AnySlide[]> {
+  const ref = dateArg ? DateTime.fromISO(dateArg, { zone: ZONE }).set({ hour: 21 }) : DateTime.now().setZone(ZONE);
+  const weekend = lastWeekend(ref);
+  const client = new SwissUnihockeyClient();
+  const fetchedAt = () => DateTime.now().setZone(ZONE);
+  const all = await collectWeekendGames(client, weekend, { onlyFinal: false, fetchedAt });
+  const finals = await collectWeekendGames(client, weekend, { onlyFinal: true, fetchedAt });
+  for (const w of finals.warnings) console.warn(`Warnung: ${w}`);
+  return [...previewSlides(all.games, weekend), ...resultsSlides(finals.games, weekend, sponsorAt(0))];
+}
+
+const slides: AnySlide[] = simple ? await simpleSlides() : live ? await liveSlides() : await fixtureSlides();
 for (const f of readdirSync(outDir)) if (/^\d{2}-/.test(f)) rmSync(new URL(f, outDir));
 let i = 0;
 for (const slide of slides) {
   i++;
   const name = `${String(i).padStart(2, "0")}-${slide.kind}${"gameId" in slide ? `-${slide.gameId}` : ""}.${png ? "png" : "jpg"}`;
   const t = performance.now();
-  const bytes = png ? await renderPng(slideElement(slide)) : await renderJpeg(slideElement(slide));
+  const bytes = png ? await renderPng(slideElement(slide), slideSize(slide)) : await renderJpeg(slideElement(slide), slideSize(slide));
   writeFileSync(new URL(name, outDir), bytes);
   console.log(`out/${name}  ${(bytes.length / 1024).toFixed(0)} KB  ${(performance.now() - t).toFixed(0)} ms`);
 }

@@ -77,7 +77,7 @@ describe("runScheduled", () => {
     };
     const result = await runScheduled(deps);
     expect(result).toEqual({ status: "failed", error: "Vorschau nicht versendet: Mailversand fehlgeschlagen: 403" });
-    expect(await store.activeRunForWeekend("2026-11-07")).toBeUndefined();
+    expect(await store.activeRunForWeekend("2026-11-07", "detailed")).toBeUndefined();
   });
 
   it("postet direkt, wenn die Freigabe abgeschaltet ist (Vollautomatik)", async () => {
@@ -131,7 +131,7 @@ describe("publishRun", () => {
     expect(store.posted.size).toBe(0);
     expect(notifier.sent.at(-1)?.type).toBe("error");
     // fehlgeschlagener Run blockiert das Wochenende nicht
-    expect(await store.activeRunForWeekend(run.weekend)).toBeUndefined();
+    expect(await store.activeRunForWeekend(run.weekend, "detailed")).toBeUndefined();
   });
 
   it("veröffentlicht nicht, wenn die Spiele inzwischen anderweitig gepostet wurden", async () => {

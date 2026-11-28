@@ -1,0 +1,191 @@
+import type { ReactNode } from "react";
+import { ASSETS } from "../assets.js";
+import { PORTRAIT, type PreviewRow, type ResultRow, type ResultsSlide, type WeekendPreviewSlide } from "../weekend-posts.js";
+import { Distressed, fitFontSize, fitLines, Frame, STRIPES_WIDTH } from "./components.js";
+import { COLORS, FONTS } from "./theme.js";
+
+/**
+ * Weekend-Vorschau und Resultate (4:5): eine Zeile pro Spiel, in Penguins-CI mit schrägen Kanten
+ * (wie Diagonalstreifen, Sponsorenband und Vereinslogo), keine Rundungen. Rot mit Textur, Anthrazit, Bebas Neue.
+ */
+
+const H = PORTRAIT.height;
+const W = PORTRAIT.width;
+const LEFT = STRIPES_WIDTH + 30;
+const RIGHT = 40;
+const ROW_W = W - LEFT - RIGHT;
+const CENTER_W = 380;
+const SIDE_W = (ROW_W - CENTER_W) / 2;
+const ROWS_TOP = 405;
+/** Platz unter den Zeilen (Vereinslogo bzw. Sponsorenband) */
+const FOOTER = 260;
+
+function Title({ lines, size }: { lines: string[]; size: number }) {
+  return (
+    <Distressed offset={[140, 60]} style={{ position: "absolute", left: LEFT, width: ROW_W, top: 70, justifyContent: "center" }}>
+      <div style={{ display: "flex", flexDirection: "column", alignItems: "center", width: ROW_W, fontFamily: FONTS.display, fontSize: size, lineHeight: 0.85, paddingTop: size * 0.1, color: COLORS.white }}>
+        {lines.map((l, i) => (
+          <div key={i}>{l}</div>
+        ))}
+      </div>
+    </Distressed>
+  );
+}
+
+function Subtitle({ text, top }: { text: string; top: number }) {
+  return (
+    <div style={{ position: "absolute", left: LEFT, width: ROW_W, top, display: "flex", justifyContent: "center", fontFamily: FONTS.display, fontSize: 46, color: COLORS.white, letterSpacing: 3 }}>
+      {text}
+    </div>
+  );
+}
+
+function PageBadge({ page, pages }: { page: number; pages: number }) {
+  if (pages < 2) return null;
+  return (
+    <div style={{ position: "absolute", right: RIGHT, top: 40, display: "flex", padding: "6px 18px 2px", background: COLORS.dark, transform: "skewX(-12deg)", fontFamily: FONTS.display, fontSize: 34, color: COLORS.white }}>
+      {`${page}/${pages}`}
+    </div>
+  );
+}
+
+/** Text in einer Seitenspalte: Grossbuchstaben, gesperrt, bis zwei Zeilen. */
+function SideText({ text, height, inset, side }: { text: string; height: number; inset: number; side: "left" | "right" }) {
+  const max = Math.min(44, height * 0.36);
+  // Abstand zu den schrägen Kanten; Teambezeichnung links möglichst einzeilig
+  const fit = fitLines(text.toUpperCase(), SIDE_W - inset - 40, max, {
+    maxLines: 2,
+    maxLineSize: Math.floor(height * 0.33),
+    minSize: 22,
+    minRatio: side === "left" ? 0.7 : 0.85,
+    em: 0.42,
+  });
+  // rechte Spalte: beide Kanten schräg (Mittelstück und Zeilenende) → beidseitig Abstand
+  const padding = side === "left" ? `0 ${inset / 3}px 0 ${inset}px` : `0 ${inset * 0.8}px`;
+  return (
+    <div style={{ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", width: SIDE_W, height, padding, fontFamily: FONTS.display, color: COLORS.white, letterSpacing: 3 }}>
+      {fit.lines.map((l, i) => (
+        <div key={i} style={{ fontSize: fit.size, lineHeight: 1, whiteSpace: "nowrap", paddingTop: 3 }}>
+          {l}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/** Parallelogramm als SVG-Hintergrund (schräge Kanten wie Streifen und Sponsorenband, keine Rundungen). */
+function Slant({ x, width, height, slant, color }: { x: number; width: number; height: number; slant: number; color: string }) {
+  return (
+    <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`} style={{ position: "absolute", left: x, top: 0 }}>
+      <polygon points={`${slant},0 ${width},0 ${width - slant},${height} 0,${height}`} fill={color} />
+    </svg>
+  );
+}
+
+/** Zeile: anthrazitfarbenes Parallelogramm, roter Akzent links, weisses Mittelstück mit dunkler Schrift. */
+function Row({ left, center, right, height }: { left: string; center: ReactNode; right: string; height: number }) {
+  const slant = Math.round(height * 0.32);
+  const centerX = SIDE_W;
+  return (
+    <div style={{ display: "flex", position: "relative", width: ROW_W, height }}>
+      <Slant x={0} width={ROW_W} height={height} slant={slant} color={COLORS.dark} />
+      <Slant x={8} width={slant + 12} height={height} slant={slant} color={COLORS.white} />
+      <Slant x={16} width={slant + 12} height={height} slant={slant} color={COLORS.dark} />
+      <Slant x={centerX - slant / 2} width={CENTER_W + slant} height={height} slant={slant} color={COLORS.white} />
+      <div style={{ position: "absolute", left: 0, top: 0, display: "flex", width: ROW_W, height }}>
+        <SideText text={left} height={height} inset={slant} side="left" />
+        <div style={{ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", width: CENTER_W, height }}>
+          {center}
+        </div>
+        <SideText text={right} height={height} inset={slant} side="right" />
+      </div>
+    </div>
+  );
+}
+
+function rowHeight(n: number): number {
+  const area = H - ROWS_TOP - FOOTER;
+  return Math.min(140, Math.floor((area - (n - 1) * 20) / Math.max(n, 1)));
+}
+
+function Rows({ children, n }: { children: ReactNode; n: number }) {
+  return (
+    <div style={{ position: "absolute", left: LEFT, top: ROWS_TOP, width: ROW_W, height: H - ROWS_TOP - FOOTER, display: "flex", flexDirection: "column", justifyContent: "center", gap: 20 }}>
+      {n > 0 ? children : null}
+    </div>
+  );
+}
+
+function PreviewCenter({ row, height }: { row: PreviewRow; height: number }) {
+  const place = [row.venue, row.city].filter(Boolean).join(", ").toUpperCase();
+  return (
+    <>
+      <div style={{ fontFamily: FONTS.text, fontWeight: 600, fontSize: fitFontSize(place, CENTER_W - 90, 24, 0.5), letterSpacing: 1.5, color: COLORS.dark, whiteSpace: "nowrap" }}>
+        {place}
+      </div>
+      <div style={{ fontFamily: FONTS.display, fontSize: height * 0.36, lineHeight: 1, color: COLORS.red, paddingTop: 4 }}>{row.home ? "VS" : "@"}</div>
+      <div style={{ fontFamily: FONTS.display, fontSize: 34, letterSpacing: 2, color: COLORS.dark }}>{`${row.day} ${row.time ?? ""}`.trim()}</div>
+    </>
+  );
+}
+
+function ResultCenter({ row, height }: { row: ResultRow; height: number }) {
+  const size = Math.min(92, height * 0.72);
+  return (
+    <div style={{ display: "flex", alignItems: "center", gap: 18, fontFamily: FONTS.display, color: COLORS.dark, paddingTop: 6 }}>
+      <div style={{ fontSize: size, lineHeight: 1 }}>{String(row.ownScore)}</div>
+      <div style={{ display: "flex", flexDirection: "column", alignItems: "center" }}>
+        <div style={{ fontSize: size * 0.38, color: COLORS.red, lineHeight: 1 }}>VS</div>
+        {row.decision ? <div style={{ fontSize: size * 0.26, color: COLORS.dark, opacity: 0.6, lineHeight: 1 }}>{row.decision.toUpperCase()}</div> : null}
+      </div>
+      <div style={{ fontSize: size, lineHeight: 1 }}>{String(row.opponentScore)}</div>
+    </div>
+  );
+}
+
+export function WeekendPreview({ slide }: { slide: WeekendPreviewSlide }) {
+  const h = rowHeight(slide.rows.length);
+  return (
+    <Frame height={H}>
+      <Title lines={["WEEKEND", "VORSCHAU"]} size={150} />
+      <Subtitle text={slide.weekend} top={328} />
+      <PageBadge page={slide.page} pages={slide.pages} />
+      <Rows n={slide.rows.length}>
+        {slide.rows.map((r, i) => (
+          <Row key={i} left={r.category} center={<PreviewCenter row={r} height={h} />} right={r.opponent} height={h} />
+        ))}
+      </Rows>
+      {/* Vereinslogo unten */}
+      <div style={{ position: "absolute", left: STRIPES_WIDTH, width: W - STRIPES_WIDTH, bottom: 36, display: "flex", justifyContent: "center" }}>
+        <div style={{ display: "flex", background: COLORS.white, padding: 10 }}>
+          <img src={ASSETS.penguinsLogo()} width={190} height={143} />
+        </div>
+      </div>
+    </Frame>
+  );
+}
+
+export function Results({ slide }: { slide: ResultsSlide }) {
+  const h = rowHeight(slide.rows.length);
+  const logoH = 120;
+  return (
+    <Frame height={H}>
+      <Title lines={["RESULTATE"]} size={190} />
+      <Subtitle text={slide.weekend} top={268} />
+      {/* Vereinslogo klein oben links (nach dem Titel, damit die Textur des Titels nicht darüber liegt), Sponsor unten */}
+      <div style={{ position: "absolute", left: LEFT, top: 36, display: "flex", background: COLORS.white, padding: 6 }}>
+        <img src={ASSETS.penguinsLogo()} width={120} height={90} />
+      </div>
+      <PageBadge page={slide.page} pages={slide.pages} />
+      <Rows n={slide.rows.length}>
+        {slide.rows.map((r, i) => (
+          <Row key={i} left={r.category} center={<ResultCenter row={r} height={h} />} right={r.opponent} height={h} />
+        ))}
+      </Rows>
+      <div style={{ position: "absolute", left: STRIPES_WIDTH, bottom: 0, width: W - STRIPES_WIDTH, height: 220, background: COLORS.white, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 10 }}>
+        <div style={{ fontFamily: FONTS.text, fontWeight: 600, fontSize: 24, letterSpacing: 4, color: COLORS.dark }}>PRÄSENTIERT VON</div>
+        <img src={slide.sponsor.logo} height={logoH} width={Math.min(620, logoH * slide.sponsor.ratio)} style={{ objectFit: "contain" }} />
+      </div>
+    </Frame>
+  );
+}

@@ -5,9 +5,19 @@
 
 export type RunStatus = "pending" | "publishing" | "published" | "failed" | "rejected";
 
+/** Beitragsart: Weekend-Vorschau (Sa), Resultate (So), ausführliches Karussell (So, derzeit deaktiviert). */
+export type PostKind = "preview" | "results" | "detailed";
+
+export const POST_KIND_LABEL: Record<PostKind, string> = {
+  preview: "Weekend-Vorschau",
+  results: "Resultate",
+  detailed: "Resultate (ausführlich)",
+};
+
 /** Ein vorbereitetes Karussell, das auf Freigabe wartet bzw. veröffentlicht wurde. */
 export interface Run {
   id: string;
+  kind: PostKind;
   /** ISO-Datum des Samstags, z. B. „2026-11-07“ */
   weekend: string;
   gameIds: number[];
@@ -22,6 +32,8 @@ export interface Run {
   publishedAt?: string;
   mediaId?: string;
   error?: string;
+  /** Resultate: verwendeter Sponsor (Zählerstand), Zähler rückt erst nach dem Veröffentlichen weiter */
+  sponsorIndex?: number;
 }
 
 export interface InstagramToken {
@@ -34,8 +46,8 @@ export interface Store {
   /** Welche der Spiele wurden schon gepostet? */
   postedGameIds(ids: number[]): Promise<Set<number>>;
   markPosted(gameIds: number[], runId: string, mediaId: string): Promise<void>;
-  /** Letzter Run für ein Wochenende (ohne abgelehnte/fehlgeschlagene), für die Idempotenz. */
-  activeRunForWeekend(weekend: string): Promise<Run | undefined>;
+  /** Letzter Run einer Beitragsart für ein Wochenende (ohne abgelehnte/fehlgeschlagene), für die Idempotenz. */
+  activeRunForWeekend(weekend: string, kind: PostKind): Promise<Run | undefined>;
   saveRun(run: Run): Promise<void>;
   getRun(id: string): Promise<Run | undefined>;
   /**
@@ -43,6 +55,9 @@ export interface Store {
    * Gibt false zurück, wenn der Run nicht (mehr) im Status `from` ist.
    */
   transitionRun(id: string, from: RunStatus, patch: Partial<Run> & { status: RunStatus }): Promise<boolean>;
+  /** Einfache Zähler, z. B. „sponsor“ für die Rotation (Default 0). */
+  getCounter(name: string): Promise<number>;
+  setCounter(name: string, value: number): Promise<void>;
   getInstagramToken(): Promise<InstagramToken | undefined>;
   saveInstagramToken(token: InstagramToken): Promise<void>;
 }
@@ -69,6 +84,7 @@ export class MemoryStore implements Store {
   readonly runs = new Map<string, Run>();
   readonly posted = new Map<number, { runId: string; mediaId: string }>();
   token: InstagramToken | undefined;
+  readonly counters = new Map<string, number>();
 
   async postedGameIds(ids: number[]) {
     return new Set(ids.filter((id) => this.posted.has(id)));
@@ -76,9 +92,9 @@ export class MemoryStore implements Store {
   async markPosted(gameIds: number[], runId: string, mediaId: string) {
     for (const id of gameIds) this.posted.set(id, { runId, mediaId });
   }
-  async activeRunForWeekend(weekend: string) {
+  async activeRunForWeekend(weekend: string, kind: PostKind) {
     return [...this.runs.values()]
-      .filter((r) => r.weekend === weekend && r.status !== "rejected" && r.status !== "failed")
+      .filter((r) => r.weekend === weekend && r.kind === kind && r.status !== "rejected" && r.status !== "failed")
       .sort((a, b) => b.createdAt.localeCompare(a.createdAt))[0];
   }
   async saveRun(run: Run) {
@@ -93,6 +109,12 @@ export class MemoryStore implements Store {
     if (!r || r.status !== from) return false;
     this.runs.set(id, { ...r, ...patch });
     return true;
+  }
+  async getCounter(name: string) {
+    return this.counters.get(name) ?? 0;
+  }
+  async setCounter(name: string, value: number) {
+    this.counters.set(name, value);
   }
   async getInstagramToken() {
     return this.token;
@@ -117,7 +139,7 @@ export class ConsoleNotifier implements Notifier {
   constructor(private readonly log: (s: string) => void = console.log) {}
   async preview(run: Run, approveUrl: string) {
     const text = [
-      `Vorschau Wochenende ${run.weekend}: ${run.imageUrls.length} Bilder`,
+      `Vorschau ${POST_KIND_LABEL[run.kind]} ${run.weekend}: ${run.imageUrls.length} Bilder`,
       ...run.imageUrls.map((u) => `  ${u}`),
       ...run.warnings.map((w) => `  Warnung: ${w}`),
       ...run.dropped.map((d) => `  Weggelassen: ${d}`),

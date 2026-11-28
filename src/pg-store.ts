@@ -1,5 +1,5 @@
 import { neon } from "@neondatabase/serverless";
-import type { InstagramToken, Run, RunStatus, Store } from "./ports.js";
+import type { InstagramToken, PostKind, Run, RunStatus, Store } from "./ports.js";
 
 /**
  * Store in Neon Postgres (HTTP-Treiber, eine Abfrage pro Request – passt zur Function).
@@ -22,6 +22,10 @@ const SCHEMA = [
      error text
    )`,
   `create index if not exists runs_weekend_idx on runs (weekend)`,
+  // seit 28.11.2026: Beitragsart und Sponsor (bestehende Runs waren ausführliche Karussells)
+  `alter table runs add column if not exists kind text not null default 'detailed'`,
+  `alter table runs add column if not exists sponsor_index integer`,
+  `create table if not exists counters (name text primary key, value integer not null)`,
   `create table if not exists posted_games (
      game_id integer primary key,
      run_id text not null references runs (id),
@@ -43,6 +47,7 @@ const iso = (v: unknown): string | undefined =>
 function toRun(r: Row): Run {
   const run: Run = {
     id: String(r["id"]),
+    kind: r["kind"] as Run["kind"],
     weekend: String(r["weekend"]),
     gameIds: (r["game_ids"] as number[]).map(Number),
     imageUrls: r["image_urls"] as string[],
@@ -57,6 +62,7 @@ function toRun(r: Row): Run {
   if (publishedAt) run.publishedAt = publishedAt;
   if (r["media_id"]) run.mediaId = String(r["media_id"]);
   if (r["error"]) run.error = String(r["error"]);
+  if (r["sponsor_index"] !== null && r["sponsor_index"] !== undefined) run.sponsorIndex = Number(r["sponsor_index"]);
   return run;
 }
 
@@ -92,10 +98,10 @@ export class PgStore implements Store {
     );
   }
 
-  async activeRunForWeekend(weekend: string) {
+  async activeRunForWeekend(weekend: string, kind: PostKind) {
     const rows = await this.q(
-      `select * from runs where weekend = $1 and status not in ('rejected', 'failed') order by created_at desc limit 1`,
-      [weekend],
+      `select * from runs where weekend = $1 and kind = $2 and status not in ('rejected', 'failed') order by created_at desc limit 1`,
+      [weekend, kind],
     );
     return rows[0] ? toRun(rows[0]) : undefined;
   }
@@ -103,9 +109,10 @@ export class PgStore implements Store {
   async saveRun(run: Run) {
     await this.q(
       `insert into runs (id, weekend, game_ids, image_urls, caption, warnings, dropped, status, approval_token,
-                         created_at, published_at, media_id, error)
-       values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13)
+                         created_at, published_at, media_id, error, kind, sponsor_index)
+       values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15)
        on conflict (id) do update set
+         kind = excluded.kind, sponsor_index = excluded.sponsor_index,
          weekend = excluded.weekend, game_ids = excluded.game_ids, image_urls = excluded.image_urls,
          caption = excluded.caption, warnings = excluded.warnings, dropped = excluded.dropped,
          status = excluded.status, approval_token = excluded.approval_token, created_at = excluded.created_at,
@@ -113,6 +120,7 @@ export class PgStore implements Store {
       [
         run.id, run.weekend, run.gameIds, run.imageUrls, run.caption, run.warnings, run.dropped, run.status,
         run.approvalToken, run.createdAt, run.publishedAt ?? null, run.mediaId ?? null, run.error ?? null,
+        run.kind, run.sponsorIndex ?? null,
       ],
     );
   }
@@ -135,6 +143,18 @@ export class PgStore implements Store {
       [id, from, patch.status, patch.publishedAt ?? null, patch.mediaId ?? null, patch.error ?? null],
     );
     return rows.length === 1;
+  }
+
+  async getCounter(name: string) {
+    const rows = await this.q(`select value from counters where name = $1`, [name]);
+    return rows[0] ? Number(rows[0]["value"]) : 0;
+  }
+
+  async setCounter(name: string, value: number) {
+    await this.q(
+      `insert into counters (name, value) values ($1, $2) on conflict (name) do update set value = excluded.value`,
+      [name, value],
+    );
   }
 
   async getInstagramToken() {

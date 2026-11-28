@@ -1,9 +1,9 @@
 /**
  * Neon Function „job“: Sonntagsjob, Freigabe-Seiten und Admin-Endpunkte.
  *
- * POST /                    Schedule-Trigger (Sonntag 18/19 Uhr UTC, Code prüft 20 Uhr Zürich)
+ * POST /                    Schedule-Trigger (Sa 06/07 und So 18/19 Uhr UTC, Code prüft Sa 08:00 / So 20:00 Zürich)
  * GET  /runs/:id?token=…    Freigabe-Seite (siehe src/app.ts), POST …/publish bzw. …/reject
- * POST /admin/run?date=…    Job für ein bestimmtes Wochenende auslösen (Bearer ADMIN_TOKEN), zum Testen
+ * POST /admin/run?kind=…&date=…  Beitrag (preview|results|detailed) für das Wochenende von date auslösen (Bearer ADMIN_TOKEN)
  * GET  /health              Lebenszeichen
  */
 import { timingSafeEqual } from "node:crypto";
@@ -11,17 +11,16 @@ import { DateTime } from "luxon";
 import type { Context } from "hono";
 import { createApp } from "../src/app.js";
 import { toDataUri } from "../src/assets.js";
-import { ZONE } from "../src/config.js";
+import { POST_MODE, ZONE } from "../src/config.js";
 import { mailEnv } from "../src/env.js";
 import { InstagramClient, refreshToken } from "../src/instagram.js";
 import { runScheduled, type JobDeps } from "../src/job.js";
 import { MailNotifier, ResendSender } from "../src/mail.js";
 import { PgStore } from "../src/pg-store.js";
-import { ConsoleNotifier } from "../src/ports.js";
-import { renderJpeg } from "../src/render.js";
+import { ConsoleNotifier, type PostKind } from "../src/ports.js";
 import { S3ImageStorage } from "../src/s3-storage.js";
 import { SwissUnihockeyClient } from "../src/swissunihockey.js";
-import { slideElement } from "../src/templates/index.js";
+import { renderSlide } from "../src/templates/index.js";
 
 const SLUG = "job";
 const BUCKET = "slides";
@@ -47,7 +46,7 @@ function buildDeps(): JobDeps {
     store: new PgStore(env["DATABASE_URL"]),
     storage: S3ImageStorage.fromEnv(BUCKET, env),
     notifier: mail ? new MailNotifier(new ResendSender(mail.RESEND_API_KEY, mail.MAIL_FROM), mail.MAIL_TO) : new ConsoleNotifier(),
-    render: (slide) => renderJpeg(slideElement(slide)),
+    render: (slide) => renderSlide(slide),
     loadLogo: async (url) => {
       if (!url) return null;
       if (!logoCache.has(url)) {
@@ -67,7 +66,7 @@ function buildDeps(): JobDeps {
       baseUrl: functionBaseUrl(),
       // Freigabe ist Pflicht, bis REQUIRE_APPROVAL ausdrücklich auf "false" gesetzt wird
       requireApproval: env["REQUIRE_APPROVAL"] !== "false",
-      publishHour: 20,
+      mode: POST_MODE,
     },
   };
 }
@@ -99,9 +98,12 @@ app.post("/admin/run", async (c) => {
   if (!isAdmin(c)) return c.json({ error: "Nicht berechtigt" }, 401);
   const date = c.req.query("date");
   if (date && !/^\d{4}-\d{2}-\d{2}$/.test(date)) return c.json({ error: "date=yyyy-MM-dd" }, 400);
+  const kindParam = c.req.query("kind");
+  if (kindParam && !["preview", "results", "detailed"].includes(kindParam)) return c.json({ error: "kind=preview|results|detailed" }, 400);
+  const kind = (kindParam ?? (POST_MODE === "simple" ? "results" : "detailed")) as PostKind;
   const ref = date ? DateTime.fromISO(date, { zone: ZONE }).set({ hour: 20, minute: 5 }) : DateTime.now().setZone(ZONE);
   // Abrufzeitpunkt für relative Daten der API bleibt „jetzt“
-  const result = await runScheduled({ ...deps, now: () => ref, fetchedAt: () => DateTime.now().setZone(ZONE) }, { force: true });
+  const result = await runScheduled({ ...deps, now: () => ref, fetchedAt: () => DateTime.now().setZone(ZONE) }, { kind });
   if ("run" in result) {
     const { run } = result;
     return c.json({ status: result.status, runId: run.id, images: run.imageUrls, warnings: run.warnings, dropped: run.dropped });

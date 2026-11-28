@@ -1,5 +1,5 @@
 import { z } from "zod";
-import type { Notifier, Run } from "./ports.js";
+import { POST_KIND_LABEL, type Notifier, type Run } from "./ports.js";
 
 /**
  * Benachrichtigung per Mail (Entscheid: Freigabe-Vorschau per Mail).
@@ -76,7 +76,7 @@ function weekendLabel(run: Run): string {
 
 export function previewMail(run: Run, approveUrl: string): Omit<MailMessage, "to"> {
   const notes = [...run.warnings.map((w) => `⚠️ ${w}`), ...run.dropped.map((d) => `✂️ Weggelassen: ${d}`)];
-  const subject = `${notes.length ? "⚠️ " : ""}Vorschau Instagram: Wochenende ${weekendLabel(run)} (${run.imageUrls.length} Bilder)`;
+  const subject = `${notes.length ? "⚠️ " : ""}Vorschau Instagram: ${POST_KIND_LABEL[run.kind]} ${weekendLabel(run)} (${run.imageUrls.length} ${run.imageUrls.length === 1 ? "Bild" : "Bilder"})`;
   const thumbs = run.imageUrls
     .map(
       (u, i) =>
@@ -91,8 +91,8 @@ export function previewMail(run: Run, approveUrl: string): Omit<MailMessage, "to
     .join("");
   const button = `<a href="${esc(approveUrl)}" style="display:inline-block;background:${RED};color:#ffffff;text-decoration:none;font-weight:bold;padding:12px 20px;border-radius:6px">Vorschau öffnen &amp; freigeben</a>`;
   const html = layout(
-    `Vorschau Wochenende ${weekendLabel(run)}`,
-    `<p>Das Karussell ist bereit (${run.imageUrls.length} Bilder). Bitte prüfen und auf der Vorschauseite veröffentlichen oder verwerfen.</p>
+    `${POST_KIND_LABEL[run.kind]} ${weekendLabel(run)}`,
+    `<p>Der Beitrag ist bereit (${run.imageUrls.length} Bilder). Bitte prüfen und auf der Vorschauseite veröffentlichen oder verwerfen.</p>
 ${notes.length ? `<div style="background:#fff4d6;padding:10px 12px;border-radius:4px;margin:12px 0">${notes.map((n) => `<div>${esc(n)}</div>`).join("")}</div>` : ""}
 <p style="margin:20px 0">${button}</p>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0">${thumbs}</table>
@@ -101,7 +101,7 @@ ${notes.length ? `<div style="background:#fff4d6;padding:10px 12px;border-radius
 <p style="font-size:13px;color:#888">Instagram kennt keine Entwürfe: Nach dem Veröffentlichen ist der Post sofort live.</p>`,
   );
   const text = [
-    `Vorschau Wochenende ${weekendLabel(run)}: ${run.imageUrls.length} Bilder`,
+    `Vorschau ${POST_KIND_LABEL[run.kind]} ${weekendLabel(run)}: ${run.imageUrls.length} Bilder`,
     ...notes,
     "",
     `Vorschau öffnen & freigeben: ${approveUrl}`,
@@ -116,8 +116,8 @@ ${notes.length ? `<div style="background:#fff4d6;padding:10px 12px;border-radius
 }
 
 export function publishedMail(run: Run): Omit<MailMessage, "to"> {
-  const subject = `✅ Veröffentlicht: Wochenende ${weekendLabel(run)}`;
-  const html = layout(subject, `<p>Das Karussell mit ${run.imageUrls.length} Bildern ist auf Instagram live.</p><p style="font-size:13px;color:#888">Media-ID ${esc(run.mediaId ?? "")}</p>`);
+  const subject = `✅ Veröffentlicht: ${POST_KIND_LABEL[run.kind]} ${weekendLabel(run)}`;
+  const html = layout(subject, `<p>Der Beitrag (${run.imageUrls.length} ${run.imageUrls.length === 1 ? "Bild" : "Bilder"}) ist auf Instagram live.</p><p style="font-size:13px;color:#888">Media-ID ${esc(run.mediaId ?? "")}</p>`);
   return { subject, html, text: `${subject}\n${run.imageUrls.length} Bilder, Media-ID ${run.mediaId ?? ""}`, idempotencyKey: `published-${run.id}` };
 }
 

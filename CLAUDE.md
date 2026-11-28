@@ -4,7 +4,30 @@ Privates Projekt (kein Bezug zu ineexa). Jeden Sonntagabend werden die Wochenend
 UHC Flying Penguins Niederwil von Swiss Unihockey abgerufen, als Instagram-Karussell gerendert
 und auf dem Vereinskonto veröffentlicht.
 
-## Ziel und Ablauf
+## Aktueller Modus: einfach (Entscheid 28.11.2026)
+
+`POST_MODE = "simple"` in `src/config.ts`. Die ausführlichen Slides (Final Score, Tore, Tabelle, Junioren, 1:1)
+sind **deaktiviert, nicht gelöscht** (`"detailed"` schaltet sie wieder ein, Code und Tests bleiben gepflegt).
+
+| Zeit (Europe/Zurich) | Beitrag | Inhalt |
+|---|---|---|
+| Samstag 08:00 | **Weekend-Vorschau** | alle Spiele Sa+So (ohne abgesagte): Team · Halle, Ort / VS bzw. @ / Tag + Zeit · Gegner, Vereinslogo unten |
+| Sonntag 20:00 | **Resultate** | alle Spiele mit Schlussresultat: Team · Resultat aus Penguins-Sicht · Gegner, Sponsor unten |
+
+- Format **4:5 (1080×1350)**, max. 6 Spiele pro Slide, mehr → gleichmässig auf mehrere Slides („1/2“) verteilt.
+- Gestaltung in Penguins-CI (Rot, Textur, Diagonalstreifen, Anthrazit, Bebas Neue). Aufbau „eine Zeile pro Spiel“,
+  aber bewusst **ohne Rundungen**: Zeilen als Parallelogramme mit schrägen Kanten, weisses Mittelstück
+  (nicht wie das Design von UHCevi Gossau, das als Inspiration diente).
+- **Sponsoren-Rotation** auf der Resultat-Slide: alle PNGs in `assets/sponsors/` alphabetisch, pro veröffentlichtem
+  Resultatbeitrag das nächste (Zähler `sponsor` in Postgres-Tabelle `counters`, rückt erst nach dem Publish weiter;
+  verworfene Vorschauen verbrauchen keinen Sponsor). Name für die Caption in `SPONSOR_NAMES` (`config.ts`).
+  Neuer Sponsor = PNG in `assets/sponsors/` + Eintrag in `SPONSOR_NAMES`.
+- Freigabe per Mail für **beide** Beiträge. Idempotenz pro Wochenende **und Beitragsart** (`runs.kind`).
+  Nur Resultate markieren Spiele als gepostet; die Vorschau „verbraucht“ keine Spiele.
+- Code: `src/weekend-posts.ts` (Daten, View-Modelle, Captions), `src/templates/WeekendPosts.tsx`, `src/sponsors.ts`.
+  Vorschau lokal: `npm run preview -- --simple [yyyy-MM-dd]`.
+
+## Ziel und Ablauf (ursprünglich, Modus „detailed“)
 
 1. Sonntagabend (Europe/Zurich) startet der Job.
 2. Alle Spiele des Clubs der aktuellen Saison laden und auf das vergangene Wochenende (Sa/So) filtern,
@@ -222,7 +245,11 @@ Umsetzung (Schritt 1 von Phase 4/5, 28.11.2026):
   - Env aus `.env` beim Deploy (`npx neon deploy --env .env --no-env-pull`): `RESEND_API_KEY`, `MAIL_FROM`, `MAIL_TO`,
     `ADMIN_TOKEN`, optional `INSTAGRAM_USER_ID`, `REQUIRE_APPROVAL` (Freigabe bleibt an, ausser explizit `false`).
     Neon setzt selbst `DATABASE_URL`, `AWS_*`, `NEON_BRANCH_ID`, `NEON_FUNCTION_HOST_SUFFIX` (→ eigene URL).
-  - Trigger `sunday`: `0 18,19 * * 0` (UTC), `isPublishHour` wählt die Stunde, die 20 Uhr Zürich ist. Aktiv seit 28.11.2026.
+  - Trigger `saturday`: `0 6,7 * * 6` und `sunday`: `0 18,19 * * 0` (UTC); `scheduledPost` wählt die Stunde, die
+    Sa 08:00 bzw. So 20:00 in Zürich ist. Aktiv seit 28.11.2026.
+  - Admin: `POST /admin/run?kind=preview|results|detailed&date=yyyy-MM-dd` (Vorschau: Wochenende ab date,
+    Resultate: Wochenende vor/an date). Achtung: ein Test-Run für das laufende Wochenende blockiert den echten Trigger
+    (Idempotenz) → zum Testen vergangene Wochenenden nehmen oder den Run verwerfen.
   - End-to-End-Test 28.11.2026 für 07./08.11.: 5 Bilder im Bucket, Run in Postgres, Vorschau-Mail verschickt,
     zweiter Lauf → `already-handled`.
 - **Runtime-Test bestanden** (Function `spike`, danach gelöscht): Node 24, Satori + resvg-wasm + jsquash laufen, JPEG identisch zu lokal.

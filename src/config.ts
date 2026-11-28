@@ -4,6 +4,20 @@ export const API_BASE = "https://wc.swissunihockey.ch";
 
 export const CLUB_ID = 35311;
 
+/**
+ * Was produziert wird (Entscheid 28.11.2026: einfach starten).
+ * - "simple":   Samstag 08:00 Weekend-Vorschau, Sonntag 20:00 Resultate (je eine Übersicht aller Spiele, 4:5)
+ * - "detailed": Sonntag 20:00 Karussell mit Final Score, Tore, Tabelle, Junioren (1:1) – deaktiviert, Code bleibt erhalten
+ */
+export type PostMode = "simple" | "detailed";
+export const POST_MODE: PostMode = "simple";
+
+/** Anzeigenamen für die Caption („Resultate präsentiert von …“), Schlüssel = Dateiname ohne Endung in assets/sponsors/ */
+export const SPONSOR_NAMES: Record<string, string> = {
+  raiffeisen: "Raiffeisenbank Regio Uzwil",
+  hilpertshauser: "Hilpertshauser",
+};
+
 /** Kategorie bestimmt die Darstellung im Karussell (siehe CLAUDE.md, Karussell-Struktur). */
 export type TeamCategory = "herren" | "junioren";
 
