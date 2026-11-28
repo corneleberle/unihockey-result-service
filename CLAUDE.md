@@ -11,8 +11,8 @@ sind **deaktiviert, nicht gelöscht** (`"detailed"` schaltet sie wieder ein, Cod
 
 | Zeit (Europe/Zurich) | Beitrag | Inhalt |
 |---|---|---|
-| Samstag 08:00 | **Weekend-Vorschau** | alle Spiele Sa+So (ohne abgesagte): Team · Halle, Ort / VS bzw. @ / Tag + Zeit · Gegner, Vereinslogo unten |
-| Sonntag 20:00 | **Resultate** | alle Spiele mit Schlussresultat: Team · Resultat aus Penguins-Sicht · Gegner, Sponsor unten |
+| Samstag 08:00 | **Weekend-Vorschau** | alle Spiele Sa+So (ohne abgesagte): Team · Halle, Ort / VS bzw. @ / Tag + Zeit · Gegner; Vereinslogo oben links, **alle Sponsoren** im Band unten |
+| Sonntag 20:00 | **Resultate** | alle Spiele mit Schlussresultat: Team · Resultat aus Penguins-Sicht · Gegner; Vereinslogo oben links, **ein** Sponsor (Rotation) unten |
 
 - Format **4:5 (1080×1350)**, **je eine Slide** für Vorschau und Resultate (Entscheid 28.11.2026). Ab 7 Spielen
   kompaktes Layout (einzeiliger Titel, kleinere Fusszeile, Ort/Zeit/VS zweizeilig). Getestet bis 11 Spiele
@@ -23,7 +23,9 @@ sind **deaktiviert, nicht gelöscht** (`"detailed"` schaltet sie wieder ein, Cod
 - **Sponsoren-Rotation** auf der Resultat-Slide: alle PNGs in `assets/sponsors/` alphabetisch, pro veröffentlichtem
   Resultatbeitrag das nächste (Zähler `sponsor` in Postgres-Tabelle `counters`, rückt erst nach dem Publish weiter;
   verworfene Vorschauen verbrauchen keinen Sponsor). Name für die Caption in `SPONSOR_NAMES` (`config.ts`).
-  Neuer Sponsor = PNG in `assets/sponsors/` + Eintrag in `SPONSOR_NAMES`.
+  Neuer Sponsor = PNG in `assets/sponsors/` (weisse Ränder wegschneiden) + Eintrag in `SPONSOR_NAMES`; Original nach
+  `docs/sponsor/`. Stand 28.11.2026: Heinz Kaiser AG, Hilpertshauser AG, Raiffeisenbank Regio Uzwil, Züger Frischkäse AG
+  (Rotation alphabetisch nach Dateiname: heinz-kaiser, hilpertshauser, raiffeisen, zueger).
 - Freigabe per Mail für **beide** Beiträge. Idempotenz pro Wochenende **und Beitragsart** (`runs.kind`).
   Nur Resultate markieren Spiele als gepostet; die Vorschau „verbraucht“ keine Spiele.
 - Code: `src/weekend-posts.ts` (Daten, View-Modelle, Captions), `src/templates/WeekendPosts.tsx`, `src/sponsors.ts`.

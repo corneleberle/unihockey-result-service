@@ -16,6 +16,8 @@ export const POST_MODE: PostMode = "simple";
 export const SPONSOR_NAMES: Record<string, string> = {
   raiffeisen: "Raiffeisenbank Regio Uzwil",
   hilpertshauser: "Hilpertshauser AG",
+  "heinz-kaiser": "Heinz Kaiser AG",
+  zueger: "Züger Frischkäse AG",
 };
 
 /** Kategorie bestimmt die Darstellung im Karussell (siehe CLAUDE.md, Karussell-Struktur). */

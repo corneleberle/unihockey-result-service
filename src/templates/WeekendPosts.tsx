@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { ASSETS } from "../assets.js";
+import type { Sponsor } from "../sponsors.js";
 import { PORTRAIT, type PreviewRow, type ResultRow, type ResultsSlide, type WeekendPreviewSlide } from "../weekend-posts.js";
 import { Distressed, fitFontSize, fitLines, Frame, STRIPES_WIDTH } from "./components.js";
 import { COLORS, FONTS } from "./theme.js";
@@ -36,19 +37,21 @@ interface Layout {
 function layout(n: number, kind: "preview" | "results"): Layout {
   const dense = n > 6;
   const base = dense
-    ? { titleSize: 120, titleTop: 50, subtitleTop: kind === "preview" ? 168 : 168, rowsTop: 235, footer: kind === "preview" ? 150 : 165, gap: 12 }
+    ? { titleSize: 120, titleTop: 50, subtitleTop: kind === "preview" ? 168 : 168, rowsTop: 235, footer: 165, gap: 12 }
     : kind === "preview"
-      ? { titleSize: 150, titleTop: 70, subtitleTop: 328, rowsTop: 405, footer: 260, gap: 20 }
+      ? { titleSize: 150, titleTop: 70, subtitleTop: 328, rowsTop: 405, footer: 230, gap: 20 }
       : { titleSize: 190, titleTop: 70, subtitleTop: 268, rowsTop: 405, footer: 260, gap: 20 };
   const area = H - base.rowsTop - base.footer;
   const rowHeight = Math.min(140, Math.floor((area - (n - 1) * base.gap) / Math.max(n, 1)));
   return { dense, ...base, rowHeight };
 }
 
-function Title({ lines, size, top }: { lines: string[]; size: number; top: number }) {
+/** Titel zentriert; `inset` hält links Platz frei (Vereinslogo oben links). */
+function Title({ lines, size, top, inset = 0 }: { lines: string[]; size: number; top: number; inset?: number }) {
+  const width = ROW_W - 2 * inset;
   return (
-    <Distressed offset={[140, 60]} style={{ position: "absolute", left: LEFT, width: ROW_W, top, justifyContent: "center" }}>
-      <div style={{ display: "flex", flexDirection: "column", alignItems: "center", width: ROW_W, fontFamily: FONTS.display, fontSize: size, lineHeight: 0.85, paddingTop: size * 0.1, color: COLORS.white }}>
+    <Distressed offset={[140, 60]} style={{ position: "absolute", left: LEFT + inset, width, top, justifyContent: "center" }}>
+      <div style={{ display: "flex", flexDirection: "column", alignItems: "center", width, fontFamily: FONTS.display, fontSize: size, lineHeight: 0.85, paddingTop: size * 0.1, color: COLORS.white }}>
         {lines.map((l, i) => (
           <div key={i}>{l}</div>
         ))}
@@ -180,41 +183,68 @@ function ResultCenter({ row, height }: { row: ResultRow; height: number }) {
   );
 }
 
+/** Vereinslogo klein oben links (nach dem Titel rendern, damit die Titel-Textur nicht darüber liegt). */
+function ClubLogo({ dense }: { dense: boolean }) {
+  return (
+    <div style={{ position: "absolute", left: LEFT, top: dense ? 30 : 36, display: "flex", background: COLORS.white, padding: 6 }}>
+      <img src={ASSETS.penguinsLogo()} width={dense ? 100 : 120} height={dense ? 75 : 90} />
+    </div>
+  );
+}
+
+/** Weisses Band unten mit allen Sponsoren nebeneinander, jedes Logo in eine gleich grosse Box eingepasst. */
+function SponsorStrip({ sponsors, height }: { sponsors: Sponsor[]; height: number }) {
+  const width = W - STRIPES_WIDTH;
+  const gap = 36;
+  const labelH = 34;
+  const boxW = (width - 80 - gap * (sponsors.length - 1)) / Math.max(sponsors.length, 1);
+  const boxH = height - labelH - 44;
+  return (
+    <div style={{ position: "absolute", left: STRIPES_WIDTH, bottom: 0, width, height, background: COLORS.white, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 10 }}>
+      <div style={{ fontFamily: FONTS.text, fontWeight: 600, fontSize: 22, letterSpacing: 4, color: COLORS.dark }}>UNSERE SPONSOREN</div>
+      <div style={{ display: "flex", alignItems: "center", gap }}>
+        {sponsors.map((sp) => {
+          const h = Math.min(boxH, boxW / sp.ratio);
+          return (
+            <div key={sp.id} style={{ display: "flex", alignItems: "center", justifyContent: "center", width: boxW, height: boxH }}>
+              <img src={sp.logo} height={h} width={h * sp.ratio} />
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
 export function WeekendPreview({ slide }: { slide: WeekendPreviewSlide }) {
   const l = layout(slide.rows.length, "preview");
-  const logo = l.dense ? { w: 120, h: 90 } : { w: 190, h: 143 };
   return (
     <Frame height={H}>
-      <Title lines={l.dense ? ["WEEKEND VORSCHAU"] : ["WEEKEND", "VORSCHAU"]} size={l.titleSize} top={l.titleTop} />
+      <Title lines={l.dense ? ["WEEKEND VORSCHAU"] : ["WEEKEND", "VORSCHAU"]} size={l.dense ? 104 : l.titleSize} top={l.titleTop} inset={l.dense ? 120 : 0} />
       <Subtitle text={slide.weekend} top={l.subtitleTop} size={l.dense ? 40 : 46} />
+      <ClubLogo dense={l.dense} />
       <PageBadge page={slide.page} pages={slide.pages} />
       <Rows l={l}>
         {slide.rows.map((r, i) => (
           <Row key={i} left={r.category} center={<PreviewCenter row={r} height={l.rowHeight} />} right={r.opponent} height={l.rowHeight} />
         ))}
       </Rows>
-      {/* Vereinslogo unten */}
-      <div style={{ position: "absolute", left: STRIPES_WIDTH, width: W - STRIPES_WIDTH, bottom: l.dense ? 24 : 36, display: "flex", justifyContent: "center" }}>
-        <div style={{ display: "flex", background: COLORS.white, padding: l.dense ? 6 : 10 }}>
-          <img src={ASSETS.penguinsLogo()} width={logo.w} height={logo.h} />
-        </div>
-      </div>
+      <SponsorStrip sponsors={slide.sponsors} height={l.dense ? 150 : 200} />
     </Frame>
   );
 }
 
 export function Results({ slide }: { slide: ResultsSlide }) {
   const l = layout(slide.rows.length, "results");
-  const logoH = l.dense ? 80 : 120;
+  // Logo in eine Box einpassen: breite Logos füllen die Breite, eher quadratische (z. B. Züger) die Höhe
+  const box = l.dense ? { w: 420, h: 95 } : { w: 560, h: 140 };
+  const logoH = Math.min(box.h, box.w / slide.sponsor.ratio);
   const band = l.dense ? 150 : 220;
   return (
     <Frame height={H}>
       <Title lines={["RESULTATE"]} size={l.titleSize} top={l.titleTop} />
       <Subtitle text={slide.weekend} top={l.subtitleTop} size={l.dense ? 40 : 46} />
-      {/* Vereinslogo klein oben links (nach dem Titel, damit die Textur des Titels nicht darüber liegt), Sponsor unten */}
-      <div style={{ position: "absolute", left: LEFT, top: l.dense ? 30 : 36, display: "flex", background: COLORS.white, padding: 6 }}>
-        <img src={ASSETS.penguinsLogo()} width={l.dense ? 100 : 120} height={l.dense ? 75 : 90} />
-      </div>
+      <ClubLogo dense={l.dense} />
       <PageBadge page={slide.page} pages={slide.pages} />
       <Rows l={l}>
         {slide.rows.map((r, i) => (
@@ -223,7 +253,7 @@ export function Results({ slide }: { slide: ResultsSlide }) {
       </Rows>
       <div style={{ position: "absolute", left: STRIPES_WIDTH, bottom: 0, width: W - STRIPES_WIDTH, height: band, background: COLORS.white, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: l.dense ? 6 : 10 }}>
         <div style={{ fontFamily: FONTS.text, fontWeight: 600, fontSize: l.dense ? 20 : 24, letterSpacing: 4, color: COLORS.dark }}>PRÄSENTIERT VON</div>
-        <img src={slide.sponsor.logo} height={logoH} width={Math.min(620, logoH * slide.sponsor.ratio)} style={{ objectFit: "contain" }} />
+        <img src={slide.sponsor.logo} height={logoH} width={logoH * slide.sponsor.ratio} style={{ objectFit: "contain" }} />
       </div>
     </Frame>
   );

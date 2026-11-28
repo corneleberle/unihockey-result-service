@@ -60,7 +60,7 @@ describe("Resultate", () => {
   });
 
   it("nennt den Sponsor in Slide und Caption", async () => {
-    const slides = resultsSlides((await collect(true)).games, WEEKEND, sponsorAt(1));
+    const slides = resultsSlides((await collect(true)).games, WEEKEND, sponsorAt(2));
     expect(slides[0]!.sponsor.id).toBe("raiffeisen");
     expect(resultsCaption(slides)).toContain("Präsentiert von Raiffeisenbank Regio Uzwil");
     expect(resultsCaption(slides)).toContain("✅ 7:6 gegen UHC Löwen Bürglen");
@@ -80,9 +80,10 @@ describe("paginate", () => {
 
 describe("Sponsoren", () => {
   it("liest die Logos aus assets/sponsors alphabetisch und rotiert", () => {
-    expect(sponsorIds()).toEqual(["hilpertshauser", "raiffeisen"]);
-    expect([0, 1, 2, 3].map((i) => sponsorAt(i).id)).toEqual(["hilpertshauser", "raiffeisen", "hilpertshauser", "raiffeisen"]);
-    expect(sponsorAt(0).ratio).toBeCloseTo(1200 / 350, 1);
+    expect(sponsorIds()).toEqual(["heinz-kaiser", "hilpertshauser", "raiffeisen", "zueger"]);
+    expect([0, 1, 2, 3, 4].map((i) => sponsorAt(i).id)).toEqual(["heinz-kaiser", "hilpertshauser", "raiffeisen", "zueger", "heinz-kaiser"]);
+    expect(sponsorAt(1).ratio).toBeCloseTo(1200 / 350, 1);
+    expect(sponsorAt(3).name).toBe("Züger Frischkäse AG");
   });
 });
 
@@ -104,10 +105,10 @@ describe("Job im einfachen Modus", () => {
 
   it("erstellt Sonntag 20:00 die Resultate mit dem aktuellen Sponsor", async () => {
     const { deps, store } = simple(SUNDAY_EVENING);
-    await store.setCounter(SPONSOR_COUNTER, 1);
+    await store.setCounter(SPONSOR_COUNTER, 2);
     const r = await runScheduled(deps);
     if (r.status !== "pending") throw new Error(r.status);
-    expect(r.run).toMatchObject({ kind: "results", weekend: "2026-11-07", sponsorIndex: 1 });
+    expect(r.run).toMatchObject({ kind: "results", weekend: "2026-11-07", sponsorIndex: 2 });
     expect(r.run.imageUrls).toEqual(["https://img.example/2026-11-07/run1/01-results.jpg"]);
     expect(r.run.caption).toContain("Präsentiert von Raiffeisenbank Regio Uzwil");
   });

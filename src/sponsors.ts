@@ -28,3 +28,8 @@ export function sponsorAt(index: number): Sponsor {
   const { width, height } = pngSize(assetBytes(file));
   return { id, name: SPONSOR_NAMES[id] ?? id, logo: assetDataUri(file), ratio: width / height };
 }
+
+/** Alle Sponsoren in fester (alphabetischer) Reihenfolge, z. B. für das Sponsorenband der Weekend-Vorschau. */
+export function allSponsors(): Sponsor[] {
+  return sponsorIds().map((_, i) => sponsorAt(i));
+}

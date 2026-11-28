@@ -2,7 +2,7 @@ import { DateTime } from "luxon";
 import { CLUB_ID, ZONE, type TeamConfig } from "./config.js";
 import { seasonFor } from "./dates.js";
 import { displayName, formatWeekend, ownSide, ownTeam } from "./slides.js";
-import type { Sponsor } from "./sponsors.js";
+import { allSponsors, type Sponsor } from "./sponsors.js";
 import type { Decision, GameDetail, GameListItem, Side, SwissUnihockeyClient } from "./swissunihockey.js";
 import { selectWeekendGames, type Weekend } from "./weekend.js";
 
@@ -46,6 +46,8 @@ export interface WeekendPreviewSlide {
   rows: PreviewRow[];
   page: number;
   pages: number;
+  /** Alle Sponsoren gleichzeitig im Band unten (Entscheid 28.11.2026) */
+  sponsors: Sponsor[];
 }
 
 export interface ResultsSlide {
@@ -128,7 +130,7 @@ export function paginate<T>(rows: T[], perSlide = ROWS_PER_SLIDE): T[][] {
   return Array.from({ length: pages }, (_, i) => rows.slice(i * size, (i + 1) * size));
 }
 
-export function previewSlides(games: WeekendGame[], weekend: Weekend): WeekendPreviewSlide[] {
+export function previewSlides(games: WeekendGame[], weekend: Weekend, sponsors: Sponsor[] = allSponsors()): WeekendPreviewSlide[] {
   const rows: PreviewRow[] = games.map((g) => ({
     category: g.team.label.toUpperCase(),
     opponent: opponentOf(g),
@@ -139,7 +141,14 @@ export function previewSlides(games: WeekendGame[], weekend: Weekend): WeekendPr
     time: g.listItem.time,
   }));
   const pages = paginate(rows);
-  return pages.map((r, i) => ({ kind: "weekend-preview", weekend: formatWeekend(weekend.saturday, weekend.sunday), rows: r, page: i + 1, pages: pages.length }));
+  return pages.map((r, i) => ({
+    kind: "weekend-preview",
+    weekend: formatWeekend(weekend.saturday, weekend.sunday),
+    rows: r,
+    page: i + 1,
+    pages: pages.length,
+    sponsors,
+  }));
 }
 
 export function resultRows(games: WeekendGame[]): ResultRow[] {
