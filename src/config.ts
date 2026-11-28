@@ -15,7 +15,7 @@ export const POST_MODE: PostMode = "simple";
 /** Anzeigenamen für die Caption („Resultate präsentiert von …“), Schlüssel = Dateiname ohne Endung in assets/sponsors/ */
 export const SPONSOR_NAMES: Record<string, string> = {
   raiffeisen: "Raiffeisenbank Regio Uzwil",
-  hilpertshauser: "Hilpertshauser",
+  hilpertshauser: "Hilpertshauser AG",
 };
 
 /** Kategorie bestimmt die Darstellung im Karussell (siehe CLAUDE.md, Karussell-Struktur). */
