@@ -53,6 +53,18 @@ const defaultId = () => randomBytes(8).toString("hex");
 const newToken = () => randomBytes(24).toString("base64url");
 const errorText = (e: unknown) => (e instanceof Error ? e.message : String(e));
 
+/**
+ * Fehler- und Erfolgsmeldungen dürfen das Ergebnis nie ändern (z. B. Post ist live, Mail scheitert):
+ * Versandfehler nur loggen.
+ */
+async function notifySafely(send: () => Promise<void>): Promise<void> {
+  try {
+    await send();
+  } catch (e) {
+    console.error(`Benachrichtigung fehlgeschlagen: ${errorText(e)}`);
+  }
+}
+
 export function approveUrl(config: JobConfig, run: Run): string {
   const url = new URL(`/runs/${run.id}`, config.baseUrl);
   url.searchParams.set("token", run.approvalToken);
@@ -80,13 +92,13 @@ export async function runScheduled(deps: JobDeps, { force = false } = {}): Promi
     });
   } catch (e) {
     // z. B. Swiss Unihockey hat Endpunkte gesperrt oder das Format geändert: nichts posten, Mensch informieren
-    await deps.notifier.error(`Wochenende ${weekend.saturday}: Daten konnten nicht geladen werden`, e);
+    await notifySafely(() => deps.notifier.error(`Wochenende ${weekend.saturday}: Daten konnten nicht geladen werden`, e));
     return { status: "failed", error: errorText(e) };
   }
 
   if (plan.slides.length === 0) {
     if (plan.warnings.length) {
-      await deps.notifier.error(`Wochenende ${weekend.saturday}: keine Slides, aber Auffälligkeiten`, plan.warnings);
+      await notifySafely(() => deps.notifier.error(`Wochenende ${weekend.saturday}: keine Slides, aber Auffälligkeiten`, plan.warnings));
     }
     return { status: "no-games", warnings: plan.warnings };
   }
@@ -103,7 +115,7 @@ export async function runScheduled(deps: JobDeps, { force = false } = {}): Promi
       imageUrls.push(await deps.storage.put(key, bytes, "image/jpeg"));
     }
   } catch (e) {
-    await deps.notifier.error(`Wochenende ${weekend.saturday}: Rendern/Ablegen fehlgeschlagen`, e);
+    await notifySafely(() => deps.notifier.error(`Wochenende ${weekend.saturday}: Rendern/Ablegen fehlgeschlagen`, e));
     return { status: "failed", error: errorText(e) };
   }
 
@@ -122,7 +134,13 @@ export async function runScheduled(deps: JobDeps, { force = false } = {}): Promi
   await deps.store.saveRun(run);
 
   if (deps.config.requireApproval) {
-    await deps.notifier.preview(run, approveUrl(deps.config, run));
+    try {
+      await deps.notifier.preview(run, approveUrl(deps.config, run));
+    } catch (e) {
+      // Ohne Vorschau kann niemand freigeben: Run als fehlgeschlagen markieren, damit ein neuer Lauf möglich ist
+      await deps.store.transitionRun(run.id, "pending", { status: "failed", error: `Vorschau nicht versendet: ${errorText(e)}` });
+      return { status: "failed", error: `Vorschau nicht versendet: ${errorText(e)}` };
+    }
     return { status: "pending", run };
   }
   const result = await publishRun(deps, run.id, run.approvalToken);
@@ -163,7 +181,7 @@ export async function publishRun(deps: JobDeps, runId: string, token: string): P
 
   const fail = async (message: string, cause?: unknown) => {
     await deps.store.transitionRun(run.id, "publishing", { status: "failed", error: message });
-    await deps.notifier.error(`Wochenende ${run.weekend}: Veröffentlichen fehlgeschlagen – ${message}`, cause);
+    await notifySafely(() => deps.notifier.error(`Wochenende ${run.weekend}: Veröffentlichen fehlgeschlagen – ${message}`, cause));
     return { status: "failed" as const, error: message };
   };
 
@@ -185,7 +203,7 @@ export async function publishRun(deps: JobDeps, runId: string, token: string): P
   await deps.store.transitionRun(run.id, "publishing", { status: "published", mediaId, publishedAt });
   await deps.store.markPosted(run.gameIds, run.id, mediaId);
   const published = { ...run, status: "published" as const, mediaId, publishedAt };
-  await deps.notifier.published(published);
+  await notifySafely(() => deps.notifier.published(published));
   return { status: "published", run: published };
 }
 

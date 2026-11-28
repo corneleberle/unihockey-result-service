@@ -195,6 +195,10 @@ Umsetzung (Schritt 1 von Phase 4/5, 28.11.2026):
   zuerst Run als published speichern, dann Spiele markieren. Instagram-Fehler → Run `failed` + Meldung, Wochenende wieder frei.
 - Token: aus dem Store, Erneuerung wenn < 14 Tage gültig; abgelaufen/fehlend → Abbruch mit Meldung.
 - 1 Bild → normaler Bild-Post, 2–10 → Karussell. API-Version `v23.0` in `instagram.ts`, vor dem ersten echten Test prüfen.
+- **Freigabe-Vorschau per Mail** (Entscheid 28.11.2026), Versand über **Resend** (HTTP-API, `src/mail.ts`):
+  Vorschau (Vorschaubilder, Warnungen, Caption, Button zur Freigabe-Seite), Erfolgs- und Fehlermails.
+  Idempotency-Key pro Run gegen Doppelversand. Vorschau-Mail scheitert → Run `failed` (neuer Lauf möglich);
+  Erfolgs-/Fehlermails scheitern → nur loggen, Ergebnis bleibt. Konfiguration: `RESEND_API_KEY`, `MAIL_FROM`, `MAIL_TO` (`.env.example`).
 - Caption: „Resultate vom Wochenende …“, pro Team ✅/❌/➖ + Resultat aus Penguins-Sicht + Gegner, Hashtags (`caption.ts`).
 
 ## Zeitsteuerung
@@ -229,6 +233,7 @@ Jede Phase mit Plan beginnen, nach jeder Phase committen.
 
 - Meta-App einrichten, Instagram-Login und Berechtigungen, Vereinskonto verbinden (Adminrechte nötig)
 - Neon-Konto und Projekt in einer Region mit Functions-Support
+- Resend-Konto, Absender-Domain verifizieren (DNS-Einträge), API-Key in `.env` bzw. Neon-Secrets
 - Assets beschaffen: Vereinslogo, Sponsorenlogos, Schrift, Grunge-Textur, Vereinsfarben (CI)
 
 ## Offene Punkte
@@ -236,6 +241,6 @@ Jede Phase mit Plan beginnen, nach jeder Phase committen.
 - Bietet Neon Object Storage öffentliche oder presigned URLs? Sonst Bilder über eigenen Function-Endpunkt ausliefern
 - Laufen Satori/resvg-wasm/jsquash problemlos in der Neon-Function-Runtime?
 - Endgültige Schrift (aktuell Bebas Neue) und exakte Vereinsfarben
-- Kanal für die Freigabe-Vorschau: Mail (Versanddienst) oder Slack (Webhook)? `Notifier` ist vorbereitet, Umsetzung offen
+- Absender-Domain für Resend (z. B. Vereinsdomain) und Empfänger der Vorschau-Mail
 - Assets in der Neon-Function: werden lokal per `fs` gelesen, für den Deploy evtl. bündeln
 

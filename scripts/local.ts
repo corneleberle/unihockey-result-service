@@ -5,6 +5,7 @@
  * npm run local -- 2026-11-08         → Wochenende dieses Datums
  *
  * Danach den ausgegebenen „Veröffentlichen“-Link im Browser öffnen.
+ * Mit RESEND_API_KEY/MAIL_FROM/MAIL_TO in .env geht die Vorschau als echte Mail raus.
  */
 import { serve } from "@hono/node-server";
 import { DateTime } from "luxon";
@@ -16,11 +17,19 @@ import { renderJpeg } from "../src/render.js";
 import { slideElement } from "../src/templates/index.js";
 import { SwissUnihockeyClient } from "../src/swissunihockey.js";
 import { toDataUri } from "../src/assets.js";
+import { loadDotEnv, mailEnv } from "../src/env.js";
+import { MailNotifier, ResendSender } from "../src/mail.js";
 
 const PORT = 8787;
 const baseUrl = `http://localhost:${PORT}`;
 const dateArg = process.argv.slice(2).find((a) => /^\d{4}-\d{2}-\d{2}$/.test(a));
 const ref = dateArg ? DateTime.fromISO(dateArg, { zone: ZONE }).set({ hour: 20, minute: 5 }) : DateTime.now().setZone(ZONE);
+
+loadDotEnv();
+const mail = mailEnv();
+// Achtung: Bilder liegen unter localhost → in der Mail nur sichtbar, wenn sie auf diesem Rechner geöffnet wird.
+const notifier = mail ? new MailNotifier(new ResendSender(mail.RESEND_API_KEY, mail.MAIL_FROM), mail.MAIL_TO) : new ConsoleNotifier();
+console.log(mail ? `Vorschau per Mail an ${mail.MAIL_TO.join(", ")}` : "Keine Mail-Konfiguration (.env): Vorschau auf der Konsole");
 
 const store = new MemoryStore();
 store.token = { accessToken: "DRY-RUN", expiresAt: DateTime.now().plus({ days: 50 }).toISO()! };
@@ -30,7 +39,7 @@ const deps: JobDeps = {
   swiss: new SwissUnihockeyClient(),
   store,
   storage,
-  notifier: new ConsoleNotifier(),
+  notifier,
   render: (slide) => renderJpeg(slideElement(slide)),
   loadLogo: async (url) => {
     if (!url) return null;

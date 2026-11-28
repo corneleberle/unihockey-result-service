@@ -70,6 +70,16 @@ describe("runScheduled", () => {
     expect(instagram.posts).toEqual([]);
   });
 
+  it("markiert den Run als fehlgeschlagen, wenn die Vorschau-Mail nicht rausgeht (neuer Lauf möglich)", async () => {
+    const { deps, store } = fakeDeps();
+    deps.notifier.preview = async () => {
+      throw new Error("Mailversand fehlgeschlagen: 403");
+    };
+    const result = await runScheduled(deps);
+    expect(result).toEqual({ status: "failed", error: "Vorschau nicht versendet: Mailversand fehlgeschlagen: 403" });
+    expect(await store.activeRunForWeekend("2026-11-07")).toBeUndefined();
+  });
+
   it("postet direkt, wenn die Freigabe abgeschaltet ist (Vollautomatik)", async () => {
     const { deps, instagram, store } = fakeDeps();
     deps.config = { ...deps.config, requireApproval: false };
@@ -129,6 +139,20 @@ describe("publishRun", () => {
     await store.markPosted([run.gameIds[0]!], "anderer", "media-x");
     expect((await publishRun(deps, run.id, run.approvalToken)).status).toBe("failed");
     expect(instagram.posts).toEqual([]);
+  });
+});
+
+describe("publishRun – Benachrichtigung", () => {
+  it("bleibt veröffentlicht, auch wenn die Erfolgs-Mail scheitert", async () => {
+    const { deps, store } = fakeDeps();
+    const r = await runScheduled(deps);
+    if (r.status !== "pending") throw new Error(r.status);
+    deps.notifier.published = async () => {
+      throw new Error("Mail down");
+    };
+    expect((await publishRun(deps, r.run.id, r.run.approvalToken)).status).toBe("published");
+    expect((await store.getRun(r.run.id))?.status).toBe("published");
+    expect(store.posted.size).toBe(5);
   });
 });
 
