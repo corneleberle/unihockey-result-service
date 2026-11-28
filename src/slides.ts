@@ -69,20 +69,29 @@ export interface TableSlide {
   rows: TableRowView[];
 }
 
-export interface JuniorResultView {
-  category: string;
-  opponent: string;
-  ownScore: number;
-  opponentScore: number;
+/** Ein Junioren-Spiel, wie es stattgefunden hat: Heim zuerst, Resultat Heim:Gast. */
+export interface JuniorGameView {
+  home: string;
+  away: string;
+  homeScore: number;
+  awayScore: number;
   decision: Decision;
-  home: boolean;
+  /** Seite der Penguins, für Hervorhebung und Sieg/Niederlage */
+  ownSide: Side;
+}
+
+/** Ein Junioren-Team mit seinen Spielen des Wochenendes. */
+export interface JuniorSection {
+  /** z. B. „JUNIOREN E“ */
+  category: string;
+  games: JuniorGameView[];
 }
 
 export interface JuniorsSlide {
   kind: "juniors";
   /** z. B. „14./15.11.2026“ */
   weekend: string;
-  results: JuniorResultView[];
+  sections: JuniorSection[];
   page: number;
   pages: number;
 }
@@ -251,37 +260,73 @@ export function tableSlide(
   };
 }
 
-export const JUNIORS_PER_SLIDE = 8;
+/** Platzbudget pro Slide in „Zeilen“: ein Spiel = 1, ein Section-Titel = 0.6. */
+export const JUNIORS_SLIDE_UNITS = 9;
+const SECTION_TITLE_UNITS = 0.6;
 
+const sectionUnits = (games: number) => SECTION_TITLE_UNITS + games;
+
+/**
+ * Junioren-Slides: pro Team eine Section (Reihenfolge aus config.ts), darin die Spiele chronologisch.
+ * Sections werden nicht getrennt, solange sie auf eine Slide passen; sonst auf mehrere Slides verteilt
+ * (Titel wird wiederholt).
+ */
 export function juniorsSlides(games: GameData[], weekend: { saturday: string; sunday: string }): JuniorsSlide[] {
-  const results = games
-    .map((g) => {
-      const side = ownSide(g.detail, g.listItem);
-      const team = ownTeam(g.detail, side);
-      const final = finalScoreSlide(g);
-      return {
-        order: team?.order ?? 99,
-        view: {
-          category: (team?.label ?? g.listItem.league).toUpperCase(),
-          opponent: displayName(side === "home" ? g.detail.away.name : g.detail.home.name),
-          ownScore: final.ownScore,
-          opponentScore: final.opponentScore,
-          decision: final.decision,
-          home: side === "home",
-        } satisfies JuniorResultView,
-      };
-    })
-    .sort((a, b) => a.order - b.order)
-    .map((x) => x.view);
-  if (results.length === 0) return [];
-  const pages = Math.ceil(results.length / JUNIORS_PER_SLIDE);
-  // gleichmässig verteilen statt 8 + 1
-  const perPage = Math.ceil(results.length / pages);
-  return Array.from({ length: pages }, (_, i) => ({
+  const byTeam = new Map<string, { order: number; games: JuniorGameView[] }>();
+  for (const g of games) {
+    const side = ownSide(g.detail, g.listItem);
+    const team = ownTeam(g.detail, side);
+    const score = g.detail.result.score;
+    if (!score) throw new Error(`Spiel ${g.detail.id}: kein Resultat`);
+    const category = (team?.label ?? g.listItem.league).toUpperCase();
+    const entry = byTeam.get(category) ?? { order: team?.order ?? 99, games: [] };
+    entry.games.push({
+      home: displayName(g.detail.home.name),
+      away: displayName(g.detail.away.name),
+      homeScore: score.home,
+      awayScore: score.away,
+      decision: g.detail.result.decision,
+      ownSide: side,
+    });
+    byTeam.set(category, entry);
+  }
+  const sections: JuniorSection[] = [...byTeam.entries()]
+    .sort((a, b) => a[1].order - b[1].order)
+    .map(([category, e]) => ({ category, games: e.games }));
+  if (sections.length === 0) return [];
+
+  // Sections auf Slides verteilen
+  const pagesContent: JuniorSection[][] = [[]];
+  let used = 0;
+  for (const section of sections) {
+    let remaining = section.games;
+    while (remaining.length > 0) {
+      const free = JUNIORS_SLIDE_UNITS - used;
+      if (sectionUnits(remaining.length) <= free) {
+        pagesContent.at(-1)!.push({ category: section.category, games: remaining });
+        used += sectionUnits(remaining.length);
+        remaining = [];
+      } else if (used === 0 || sectionUnits(remaining.length) > JUNIORS_SLIDE_UNITS) {
+        // passt auch auf eine leere Slide nicht: so viele wie möglich hier, Rest auf die nächste
+        const fit = Math.floor(free - SECTION_TITLE_UNITS);
+        if (fit >= 1) {
+          pagesContent.at(-1)!.push({ category: section.category, games: remaining.slice(0, fit) });
+          remaining = remaining.slice(fit);
+        }
+        pagesContent.push([]);
+        used = 0;
+      } else {
+        pagesContent.push([]);
+        used = 0;
+      }
+    }
+  }
+  const pages = pagesContent.filter((p) => p.length > 0);
+  return pages.map((content, i) => ({
     kind: "juniors" as const,
     weekend: formatWeekend(weekend.saturday, weekend.sunday),
-    results: results.slice(i * perPage, (i + 1) * perPage),
+    sections: content,
     page: i + 1,
-    pages,
+    pages: pages.length,
   }));
 }

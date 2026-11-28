@@ -144,8 +144,11 @@ Umsetzung (Phase 3, 28.11.2026):
 - Unvollständige Torliste (letzter Zwischenstand ≠ Resultat, z. B. Spiel 1104025: 16 von 18 Toren erfasst) →
   Tore-Slide weglassen + Warnung für die Freigabe (Entscheid). Drittelresultate, die nicht zum Resultat passen, ebenfalls weglassen.
   Penaltyschiessen: fehlendes Siegtor wird toleriert.
-- Junioren-Slide: Kategorie, „VS“ (Heim) bzw. „@“ (auswärts) + Gegner, Resultat-Kachel (weiss = Sieg, dunkel = Niederlage,
-  Rahmen = Unentschieden), Sponsorenband unten. Max. 8 Spiele pro Slide, sonst gleichmässig auf zwei verteilt.
+- Junioren-Slide (Entscheid 28.11.2026): eine Section pro Team mit dem Team als Titel (z. B. „JUNIOREN E“, dunkles Label),
+  darunter die Spiele so, wie sie stattgefunden haben: „Heim VS Gast“ mit vollen Namen und Resultat Heim:Gast.
+  Resultat-Kachel aus Penguins-Sicht: weiss = Sieg, dunkel = Niederlage, Rahmen = Unentschieden. Sponsorenband unten.
+  Platzbudget 9 Einheiten pro Slide (Spiel = 1, Titel = 0.6); Sections werden nicht getrennt, solange sie auf eine
+  Slide passen, sonst folgt eine weitere Junioren-Slide (Titel wird wiederholt).
 - Tabelle zeigt den Stand beim Abruf (im Sonntagsjob = Stand nach dem Wochenende).
 
 ### Karussell-Struktur
@@ -156,7 +159,7 @@ Umsetzung (Phase 3, 28.11.2026):
    Penguins-Tore weiss, Gegentore abgeschwächt.
 3. **Tabelle** (pro Gruppe): Rang, Team, Spiele, Punkte; Penguins-Zeile hervorgehoben.
 
-4. **Junioren-Resultate** (gesammelt, 1–2 Slides): pro Spiel Teamkategorie, Gegner, Resultat (Penguins-Seite betont);
+4. **Junioren-Resultate** (gesammelt, 1–2 Slides): pro Team eine Section, darin die Spiele „Heim VS Gast“ mit Resultat;
    keine Torschützen, keine Tabellen. Passen die Spiele nicht auf eine Slide, auf zwei aufteilen.
 
 Entscheid (28.11.2026): **Alle Teams werden gepostet, aber abgestuft.**

@@ -101,25 +101,49 @@ describe("goalsSlide", () => {
 });
 
 describe("juniorsSlides", () => {
-  const junior = (n: number): GameData[] =>
+  const WEEKEND = { saturday: "2026-11-14", sunday: "2026-11-15" };
+  /** Junioren-Spiele auf Basis des Referenzspiels, Penguins (auswärts) als Team `teamId`. */
+  const junior = (n: number, teamId = 430461): GameData[] =>
     Array.from({ length: n }, (_, i) => {
       const g = game(1104022);
-      return { ...g, detail: { ...g.detail, id: i, away: { ...g.detail.away, teamId: 432151 } } };
+      return { ...g, detail: { ...g.detail, id: i, away: { ...g.detail.away, teamId } } };
     });
 
-  it("verteilt mehr als 8 Spiele gleichmässig auf zwei Slides", () => {
-    const slides = juniorsSlides(junior(9), { saturday: "2026-11-14", sunday: "2026-11-15" });
-    expect(slides.map((s) => s.results.length)).toEqual([5, 4]);
+  it("gruppiert pro Team und listet die Spiele wie gespielt (Heim zuerst)", () => {
+    const [slide] = juniorsSlides([...junior(1, 432151), ...junior(2, 430461)], WEEKEND);
+    expect(slide!.sections.map((s) => s.category)).toEqual(["JUNIOREN D", "JUNIOREN E"]);
+    expect(slide!.sections[1]!.games).toHaveLength(2);
+    expect(slide!.sections[0]!.games[0]).toEqual({
+      home: "UHC Löwen Bürglen",
+      away: "UHC F.P. Niederwil",
+      homeScore: 6,
+      awayScore: 7,
+      decision: null,
+      ownSide: "away",
+    });
+  });
+
+  it("hält Sections zusammen und beginnt bei Platzmangel eine neue Slide", () => {
+    // 3 Teams à 3 Spiele = 3×3.6 = 10.8 Einheiten > 9 → zwei Slides, keine Section getrennt
+    const slides = juniorsSlides([...junior(3, 427742), ...junior(3, 428826), ...junior(3, 427635)], WEEKEND);
+    expect(slides.map((s) => s.sections.map((x) => `${x.category}:${x.games.length}`))).toEqual([
+      ["JUNIOREN A:3", "JUNIOREN B:3"],
+      ["JUNIOREN C:3"],
+    ]);
     expect(slides[0]).toMatchObject({ page: 1, pages: 2, weekend: "14./15.11.2026" });
-    expect(slides[0]!.results[0]).toMatchObject({ category: "JUNIOREN D", opponent: "UHC Löwen Bürglen", ownScore: 7, opponentScore: 6 });
+  });
+
+  it("teilt eine zu grosse Section auf mehrere Slides", () => {
+    const slides = juniorsSlides(junior(11), WEEKEND);
+    expect(slides.map((s) => s.sections.map((x) => x.games.length))).toEqual([[8], [3]]);
+    expect(slides[1]!.sections[0]!.category).toBe("JUNIOREN E");
   });
 
   it("enthält keine Spielernamen", () => {
-    const [slide] = juniorsSlides(junior(1), { saturday: "2026-11-14", sunday: "2026-11-15" });
-    expect(JSON.stringify(slide)).not.toMatch(/Thaddey|Peterer|Signer/);
+    expect(JSON.stringify(juniorsSlides(junior(1), WEEKEND))).not.toMatch(/Thaddey|Peterer|Signer/);
   });
 
   it("liefert keine Slide ohne Spiele", () => {
-    expect(juniorsSlides([], { saturday: "2026-11-14", sunday: "2026-11-15" })).toEqual([]);
+    expect(juniorsSlides([], WEEKEND)).toEqual([]);
   });
 });
