@@ -10,7 +10,7 @@ import { sponsorAt } from "./sponsors.js";
 import type { SwissUnihockeyClient } from "./swissunihockey.js";
 import type { AnySlide } from "./templates/index.js";
 import { lastWeekend, scheduledPost, upcomingWeekend, type Weekend } from "./weekend.js";
-import { collectWeekendGames, previewCaption, previewSlides, resultsCaption, resultsSlides } from "./weekend-posts.js";
+import { collectWeekendGames, previewSlides, resultsCaption, resultsSlides } from "./weekend-posts.js";
 
 export interface JobConfig {
   /** Öffentliche Basis-URL der Function, für den Freigabe-Link, z. B. „https://….neon.tech“ */
@@ -29,7 +29,7 @@ export interface JobDeps {
   render: (slide: AnySlide) => Promise<Uint8Array>;
   loadLogo: LogoLoader;
   /** Instagram-Client für ein Access-Token */
-  instagram: (accessToken: string) => Pick<InstagramClient, "publishImages">;
+  instagram: (accessToken: string) => Pick<InstagramClient, "publishImages" | "publishStory">;
   refreshToken: (accessToken: string, now: Date) => Promise<{ accessToken: string; expiresAt: string }>;
   /**
    * Fest konfiguriertes Token (System-User-Token, Ablauf „nie“, aus den Secrets). Wenn gesetzt, wird weder der
@@ -115,7 +115,8 @@ async function buildPlan(deps: JobDeps, kind: PostKind, now: DateTime, weekend: 
   if (kind === "preview") {
     const c = await collectWeekendGames(deps.swiss, weekend, { onlyFinal: false, fetchedAt });
     const slides = previewSlides(c.games, weekend);
-    return { slides, gameIds: c.games.map((g) => g.detail.id), warnings: c.warnings, dropped: [], caption: previewCaption(slides) };
+    // Story: keine Caption möglich
+    return { slides, gameIds: c.games.map((g) => g.detail.id), warnings: c.warnings, dropped: [], caption: "" };
   }
   const c = await collectWeekendGames(deps.swiss, weekend, { onlyFinal: true, fetchedAt, isPosted });
   const sponsorIndex = await deps.store.getCounter(SPONSOR_COUNTER);
@@ -251,7 +252,15 @@ export async function publishRun(deps: JobDeps, runId: string, token: string): P
   let mediaId: string;
   try {
     const accessToken = await ensureInstagramToken(deps);
-    mediaId = await deps.instagram(accessToken).publishImages(run.imageUrls, run.caption);
+    const ig = deps.instagram(accessToken);
+    if (run.kind === "preview") {
+      // Weekend-Vorschau als Story (Entscheid 28.11.2026): pro Bild eine Story, ohne Caption
+      const ids: string[] = [];
+      for (const url of run.imageUrls) ids.push(await ig.publishStory(url));
+      mediaId = ids.join(",");
+    } else {
+      mediaId = await ig.publishImages(run.imageUrls, run.caption);
+    }
   } catch (e) {
     return fail(errorText(e), e);
   }

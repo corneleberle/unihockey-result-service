@@ -131,6 +131,18 @@ export class InstagramClient {
   }
 
   /**
+   * Veröffentlicht ein Bild als Story (9:16 empfohlen). Stories haben keine Caption und sind 24 h sichtbar.
+   * Gibt die Media-ID zurück.
+   */
+  async publishStory(imageUrl: string): Promise<string> {
+    const containerId = (
+      await this.call("POST", `/${this.opts.userId}/media`, { image_url: imageUrl, media_type: "STORIES" }, IdSchema)
+    ).id;
+    await this.waitUntilFinished(containerId);
+    return this.publish(containerId);
+  }
+
+  /**
    * Veröffentlicht 1–10 Bilder (JPEG, öffentliche URLs) mit Caption. Gibt die Media-ID des Posts zurück.
    * Bei 1 Bild normaler Bild-Post, sonst Karussell.
    */

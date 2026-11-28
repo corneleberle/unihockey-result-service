@@ -11,10 +11,13 @@ sind **deaktiviert, nicht gelöscht** (`"detailed"` schaltet sie wieder ein, Cod
 
 | Zeit (Europe/Zurich) | Beitrag | Inhalt |
 |---|---|---|
-| Samstag 08:00 | **Weekend-Vorschau** | alle Spiele Sa+So (ohne abgesagte): Team · Halle, Ort / VS bzw. @ / Tag + Zeit · Gegner; Vereinslogo oben links, **alle Sponsoren** im Band unten |
+| Samstag 08:00 | **Weekend-Vorschau als Story** (9:16, ohne Caption, 24 h sichtbar) | alle Spiele Sa+So (ohne abgesagte): Team · Halle, Ort / VS bzw. @ / Tag + Zeit · Gegner; Vereinslogo oben links, **alle Sponsoren** im Band unten |
 | Sonntag 20:00 | **Resultate** | alle Spiele mit Schlussresultat: Team · Resultat aus Penguins-Sicht · Gegner; Vereinslogo oben links, **ein** Sponsor (Rotation) unten |
 
-- Format **4:5 (1080×1350)**, **je eine Slide** für Vorschau und Resultate (Entscheid 28.11.2026). Ab 7 Spielen
+- **Vorschau = Story** (Entscheid 28.11.2026): nur Story, kein Feed-Beitrag; 1080×1920, Inhalt in der sicheren Zone
+  (oben/unten je 250 px frei für Instagram-Bedienelemente); `publishStory` (`media_type=STORIES`), keine Caption.
+  Bleibt bei Samstag 08:00, auch wenn die Story vor den Sonntagsspielen abläuft (bewusst so entschieden).
+- Resultate: Feed-Beitrag **4:5 (1080×1350)**. **Je eine Slide** für Vorschau und Resultate (Entscheid 28.11.2026). Ab 7 Spielen
   kompaktes Layout (einzeiliger Titel, kleinere Fusszeile, Ort/Zeit/VS zweizeilig). Getestet bis 11 Spiele
   (Saison-Maximum 26./27.9.); erst ab 13 Spielen entsteht als Notlösung eine zweite Slide.
 - Gestaltung in Penguins-CI (Rot, Textur, Diagonalstreifen, Anthrazit, Bebas Neue). Aufbau „eine Zeile pro Spiel“,

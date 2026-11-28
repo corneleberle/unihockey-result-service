@@ -51,6 +51,10 @@ const deps: JobDeps = {
       console.log(`\n[DRY-RUN] Instagram würde ${urls.length} Bilder posten:\n${caption}\n`);
       return "dry-run-media";
     },
+    publishStory: async (url) => {
+      console.log(`\n[DRY-RUN] Instagram würde eine Story posten: ${url}\n`);
+      return "dry-run-story";
+    },
   }),
   refreshToken: async (accessToken) => ({ accessToken, expiresAt: DateTime.now().plus({ days: 60 }).toISO()! }),
   now: () => ref,

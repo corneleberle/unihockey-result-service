@@ -96,8 +96,8 @@ export function previewMail(run: Run, approveUrl: string): Omit<MailMessage, "to
 ${notes.length ? `<div style="background:#fff4d6;padding:10px 12px;border-radius:4px;margin:12px 0">${notes.map((n) => `<div>${esc(n)}</div>`).join("")}</div>` : ""}
 <p style="margin:20px 0">${button}</p>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0">${thumbs}</table>
-<h3 style="margin:20px 0 8px">Caption</h3>
-<div style="white-space:pre-wrap;background:#f6f3f2;padding:12px;border-radius:4px">${esc(run.caption)}</div>
+${run.caption ? `<h3 style="margin:20px 0 8px">Caption</h3>
+<div style="white-space:pre-wrap;background:#f6f3f2;padding:12px;border-radius:4px">${esc(run.caption)}</div>` : `<p style="font-size:13px;color:#888">Wird als Story veröffentlicht (ohne Text, 24 Stunden sichtbar).</p>`}
 <p style="font-size:13px;color:#888">Instagram kennt keine Entwürfe: Nach dem Veröffentlichen ist der Post sofort live.</p>`,
   );
   const text = [
@@ -109,8 +109,7 @@ ${notes.length ? `<div style="background:#fff4d6;padding:10px 12px;border-radius
     "Bilder:",
     ...run.imageUrls,
     "",
-    "Caption:",
-    run.caption,
+    ...(run.caption ? ["Caption:", run.caption] : ["Story ohne Text, 24 Stunden sichtbar."]),
   ].join("\n");
   return { subject, html, text, idempotencyKey: `preview-${run.id}` };
 }

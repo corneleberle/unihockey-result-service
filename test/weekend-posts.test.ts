@@ -111,7 +111,7 @@ describe("Job im einfachen Modus", () => {
     if (r.status !== "pending") throw new Error(r.status);
     expect(r.run).toMatchObject({ kind: "preview", weekend: "2026-11-07" });
     expect(r.run.imageUrls).toEqual(["https://img.example/2026-11-07/run1/01-weekend-preview.jpg"]);
-    expect(r.run.caption).toContain("Weekend-Vorschau");
+    expect(r.run.caption).toBe("");
   });
 
   it("erstellt Sonntag 20:00 die Resultate mit dem aktuellen Sponsor", async () => {
@@ -152,11 +152,15 @@ describe("Job im einfachen Modus", () => {
     expect(store.posted.size).toBe(5);
   });
 
-  it("die veröffentlichte Vorschau markiert keine Spiele als gepostet", async () => {
-    const { deps, store } = simple(SATURDAY_MORNING);
+  it("veröffentlicht die Vorschau als Story und markiert keine Spiele als gepostet", async () => {
+    const { deps, store, instagram } = simple(SATURDAY_MORNING);
     const r = await runScheduled(deps);
     if (r.status !== "pending") throw new Error(r.status);
-    expect((await publishRun(deps, r.run.id, r.run.approvalToken)).status).toBe("published");
+    const published = await publishRun(deps, r.run.id, r.run.approvalToken);
+    expect(published.status).toBe("published");
+    expect(instagram.stories.map((s) => s.imageUrl)).toEqual(r.run.imageUrls);
+    expect(instagram.posts).toEqual([]);
+    if (published.status === "published") expect(published.run.mediaId).toBe("story-1");
     expect(store.posted.size).toBe(0);
     expect(await store.getCounter(SPONSOR_COUNTER)).toBe(0);
   });

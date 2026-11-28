@@ -1,12 +1,12 @@
 import type { ReactNode } from "react";
 import { ASSETS } from "../assets.js";
 import type { Sponsor } from "../sponsors.js";
-import { PORTRAIT, type PreviewRow, type ResultRow, type ResultsSlide, type WeekendPreviewSlide } from "../weekend-posts.js";
+import { PORTRAIT, STORY, type PreviewRow, type ResultRow, type ResultsSlide, type WeekendPreviewSlide } from "../weekend-posts.js";
 import { Distressed, fitFontSize, fitLines, Frame, STRIPES_WIDTH } from "./components.js";
 import { COLORS, FONTS } from "./theme.js";
 
 /**
- * Weekend-Vorschau und Resultate (4:5): eine Zeile pro Spiel, in Penguins-CI mit schrägen Kanten
+ * Weekend-Vorschau (Story 9:16) und Resultate (Feed 4:5): eine Zeile pro Spiel, in Penguins-CI mit schrägen Kanten
  * (wie Diagonalstreifen, Sponsorenband und Vereinslogo), keine Rundungen. Rot mit Textur, Anthrazit, Bebas Neue.
  */
 
@@ -24,6 +24,8 @@ const SIDE_W = (ROW_W - CENTER_W) / 2;
  */
 interface Layout {
   dense: boolean;
+  /** Unterkante des Zeilenbereichs (Default: Bildhöhe − footer) */
+  rowsBottom?: number;
   titleSize: number;
   titleTop: number;
   subtitleTop: number;
@@ -68,10 +70,10 @@ function Subtitle({ text, top, size = 46 }: { text: string; top: number; size?: 
   );
 }
 
-function PageBadge({ page, pages }: { page: number; pages: number }) {
+function PageBadge({ page, pages, top = 40 }: { page: number; pages: number; top?: number }) {
   if (pages < 2) return null;
   return (
-    <div style={{ position: "absolute", right: RIGHT, top: 40, display: "flex", padding: "6px 18px 2px", background: COLORS.dark, transform: "skewX(-12deg)", fontFamily: FONTS.display, fontSize: 34, color: COLORS.white }}>
+    <div style={{ position: "absolute", right: RIGHT, top, display: "flex", padding: "6px 18px 2px", background: COLORS.dark, transform: "skewX(-12deg)", fontFamily: FONTS.display, fontSize: 34, color: COLORS.white }}>
       {`${page}/${pages}`}
     </div>
   );
@@ -133,7 +135,7 @@ function Row({ left, center, right, height }: { left: string; center: ReactNode;
 
 function Rows({ children, l }: { children: ReactNode; l: Layout }) {
   return (
-    <div style={{ position: "absolute", left: LEFT, top: l.rowsTop, width: ROW_W, height: H - l.rowsTop - l.footer, display: "flex", flexDirection: "column", justifyContent: "center", gap: l.gap }}>
+    <div style={{ position: "absolute", left: LEFT, top: l.rowsTop, width: ROW_W, height: (l.rowsBottom ?? H - l.footer) - l.rowsTop, display: "flex", flexDirection: "column", justifyContent: "center", gap: l.gap }}>
       {children}
     </div>
   );
@@ -190,23 +192,23 @@ function ResultCenter({ row, height }: { row: ResultRow; height: number }) {
 }
 
 /** Vereinslogo klein oben links (nach dem Titel rendern, damit die Titel-Textur nicht darüber liegt). */
-function ClubLogo({ dense }: { dense: boolean }) {
+function ClubLogo({ dense, top }: { dense: boolean; top?: number }) {
   return (
-    <div style={{ position: "absolute", left: LEFT, top: dense ? 30 : 36, display: "flex", background: COLORS.white, padding: 6 }}>
+    <div style={{ position: "absolute", left: LEFT, top: top ?? (dense ? 30 : 36), display: "flex", background: COLORS.white, padding: 6 }}>
       <img src={ASSETS.penguinsLogo()} width={dense ? 100 : 120} height={dense ? 75 : 90} />
     </div>
   );
 }
 
 /** Weisses Band unten mit allen Sponsoren nebeneinander, jedes Logo in eine gleich grosse Box eingepasst. */
-function SponsorStrip({ sponsors, height }: { sponsors: Sponsor[]; height: number }) {
+function SponsorStrip({ sponsors, height, bottom = 0 }: { sponsors: Sponsor[]; height: number; bottom?: number }) {
   const width = W - STRIPES_WIDTH;
   const gap = 36;
   const labelH = 34;
   const boxW = (width - 80 - gap * (sponsors.length - 1)) / Math.max(sponsors.length, 1);
   const boxH = height - labelH - 44;
   return (
-    <div style={{ position: "absolute", left: STRIPES_WIDTH, bottom: 0, width, height, background: COLORS.white, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 10 }}>
+    <div style={{ position: "absolute", left: STRIPES_WIDTH, bottom, width, height, background: COLORS.white, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 10 }}>
       <div style={{ fontFamily: FONTS.text, fontWeight: 600, fontSize: 22, letterSpacing: 4, color: COLORS.dark }}>UNSERE SPONSOREN</div>
       <div style={{ display: "flex", alignItems: "center", gap }}>
         {sponsors.map((sp) => {
@@ -222,20 +224,36 @@ function SponsorStrip({ sponsors, height }: { sponsors: Sponsor[]; height: numbe
   );
 }
 
+/**
+ * Story-Layout (9:16). Instagram verdeckt oben (Fortschrittsbalken, Profil) und unten (Antwortfeld) je ca. 250 px →
+ * Titel, Zeilen und Sponsorenband liegen dazwischen.
+ */
+const SAFE_TOP = 250;
+const SAFE_BOTTOM = 250;
+
+function storyLayout(n: number): Layout {
+  const stripH = 210;
+  const rowsTop = SAFE_TOP + 360;
+  const rowsBottom = STORY.height - SAFE_BOTTOM - stripH - 30;
+  const gap = n > 8 ? 12 : 20;
+  const rowHeight = Math.min(150, Math.floor((rowsBottom - rowsTop - (n - 1) * gap) / Math.max(n, 1)));
+  return { dense: false, titleSize: 150, titleTop: SAFE_TOP + 10, subtitleTop: SAFE_TOP + 285, rowsTop, rowsBottom, footer: 0, gap, rowHeight };
+}
+
 export function WeekendPreview({ slide }: { slide: WeekendPreviewSlide }) {
-  const l = layout(slide.rows.length, "preview");
+  const l = storyLayout(slide.rows.length);
   return (
-    <Frame height={H}>
-      <Title lines={l.dense ? ["WEEKEND VORSCHAU"] : ["WEEKEND", "VORSCHAU"]} size={l.dense ? 104 : l.titleSize} top={l.titleTop} inset={l.dense ? 120 : 0} />
-      <Subtitle text={slide.weekend} top={l.subtitleTop} size={l.dense ? 40 : 46} />
-      <ClubLogo dense={l.dense} />
-      <PageBadge page={slide.page} pages={slide.pages} />
+    <Frame height={STORY.height}>
+      <Title lines={["WEEKEND", "VORSCHAU"]} size={l.titleSize} top={l.titleTop} inset={120} />
+      <Subtitle text={slide.weekend} top={l.subtitleTop} />
+      <ClubLogo dense={false} top={SAFE_TOP} />
+      <PageBadge page={slide.page} pages={slide.pages} top={SAFE_TOP} />
       <Rows l={l}>
         {slide.rows.map((r, i) => (
           <Row key={i} left={r.category} center={<PreviewCenter row={r} height={l.rowHeight} />} right={r.opponent} height={l.rowHeight} />
         ))}
       </Rows>
-      <SponsorStrip sponsors={slide.sponsors} height={l.dense ? 150 : 200} />
+      <SponsorStrip sponsors={slide.sponsors} height={210} bottom={SAFE_BOTTOM} />
     </Frame>
   );
 }

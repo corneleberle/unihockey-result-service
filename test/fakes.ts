@@ -23,6 +23,7 @@ export function fixtureClient(calls: string[] = []): SwissUnihockeyClient {
 
 export interface FakeInstagram {
   posts: { imageUrls: string[]; caption: string; token: string }[];
+  stories: { imageUrl: string; token: string }[];
   failWith?: Error;
 }
 
@@ -34,7 +35,7 @@ export function fakeDeps(overrides: Partial<JobDeps> = {}) {
   store.token = { accessToken: "IG-TOKEN", expiresAt: "2027-01-01T00:00:00Z" };
   const storage = new MemoryImageStorage("https://img.example/");
   const notifier = new ConsoleNotifier(() => {});
-  const instagram: FakeInstagram = { posts: [] };
+  const instagram: FakeInstagram = { posts: [], stories: [] };
   let ids = 0;
   const deps: JobDeps = {
     swiss: fixtureClient(),
@@ -48,6 +49,11 @@ export function fakeDeps(overrides: Partial<JobDeps> = {}) {
         if (instagram.failWith) throw instagram.failWith;
         instagram.posts.push({ imageUrls, caption, token });
         return `media-${instagram.posts.length}`;
+      },
+      publishStory: async (imageUrl) => {
+        if (instagram.failWith) throw instagram.failWith;
+        instagram.stories.push({ imageUrl, token });
+        return `story-${instagram.stories.length}`;
       },
     }),
     refreshToken: async (_t, now) => ({ accessToken: "IG-TOKEN-NEU", expiresAt: new Date(now.getTime() + 60 * 86_400_000).toISOString() }),

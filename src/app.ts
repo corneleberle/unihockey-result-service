@@ -74,8 +74,7 @@ export function createApp(deps: JobDeps) {
               </div>`
             : ""}
           <div class="grid">${raw(run.imageUrls.map((u) => `<img src="${escapeHtml(u)}" alt="" />`).join(""))}</div>
-          <h2>Caption</h2>
-          <pre>${run.caption}</pre>
+          ${run.caption ? html`<h2>Caption</h2><pre>${run.caption}</pre>` : html`<p>Wird als <strong>Story</strong> veröffentlicht (ohne Text, 24 Stunden sichtbar).</p>`}
           ${actions}
           <p><small>Instagram kennt keine Entwürfe: Nach dem Klick ist der Post sofort live.</small></p>`,
       ),

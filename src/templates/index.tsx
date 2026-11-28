@@ -1,7 +1,7 @@
 import type { ReactElement } from "react";
 import { renderJpeg, type RenderSize } from "../render.js";
 import type { Slide } from "../slides.js";
-import { PORTRAIT, type ResultsSlide, type WeekendPreviewSlide } from "../weekend-posts.js";
+import { PORTRAIT, STORY, type ResultsSlide, type WeekendPreviewSlide } from "../weekend-posts.js";
 import { FinalScore } from "./FinalScore.js";
 import { Goals } from "./Goals.js";
 import { Juniors } from "./Juniors.js";
@@ -30,7 +30,9 @@ export function slideElement(slide: AnySlide): ReactElement {
 }
 
 export function slideSize(slide: AnySlide): RenderSize {
-  return slide.kind === "weekend-preview" || slide.kind === "results" ? PORTRAIT : { width: SIZE, height: SIZE };
+  if (slide.kind === "weekend-preview") return STORY;
+  if (slide.kind === "results") return PORTRAIT;
+  return { width: SIZE, height: SIZE };
 }
 
 export function renderSlide(slide: AnySlide): Promise<Uint8Array> {

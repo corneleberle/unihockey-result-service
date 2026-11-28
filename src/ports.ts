@@ -9,7 +9,7 @@ export type RunStatus = "pending" | "publishing" | "published" | "failed" | "rej
 export type PostKind = "preview" | "results" | "detailed";
 
 export const POST_KIND_LABEL: Record<PostKind, string> = {
-  preview: "Weekend-Vorschau",
+  preview: "Weekend-Vorschau (Story)",
   results: "Resultate",
   detailed: "Resultate (ausführlich)",
 };

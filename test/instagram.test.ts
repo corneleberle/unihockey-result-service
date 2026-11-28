@@ -80,6 +80,17 @@ describe("InstagramClient.publishImages", () => {
   });
 });
 
+describe("InstagramClient.publishStory", () => {
+  it("erstellt einen STORIES-Container ohne Caption und veröffentlicht ihn", async () => {
+    const g = fakeGraph({ statusSequence: ["FINISHED"] });
+    expect(await client(g.fetch).publishStory("https://img/story.jpg")).toBe("media-1");
+    const posts = g.calls.filter((c) => c.method === "POST");
+    expect(posts.map((c) => c.path)).toEqual(["/17841/media", "/17841/media_publish"]);
+    expect(posts[0]!.params).toMatchObject({ image_url: "https://img/story.jpg", media_type: "STORIES" });
+    expect(posts[0]!.params["caption"]).toBeUndefined();
+  });
+});
+
 describe("Token", () => {
   it("erneuert ab 14 Tagen vor Ablauf", () => {
     const now = new Date("2026-11-08T19:00:00Z");

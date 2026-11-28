@@ -11,7 +11,10 @@ import { selectWeekendGames, type Weekend } from "./weekend.js";
  * je eine Übersicht aller Spiele in Zeilen auf einer Slide, 4:5.
  */
 
+/** Resultate: Feed-Beitrag 4:5 */
 export const PORTRAIT = { width: 1080, height: 1350 } as const;
+/** Weekend-Vorschau: Story 9:16 (Entscheid 28.11.2026) */
+export const STORY = { width: 1080, height: 1920 } as const;
 /**
  * Alle Spiele auf eine Slide (Entscheid 28.11.2026); Layout wird ab 7 Spielen kompakt.
  * Saison 2026/27: max. 11 Spiele an einem Wochenende. Erst ab 13 Spielen gibt es als Notlösung eine zweite Slide.
