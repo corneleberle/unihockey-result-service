@@ -226,6 +226,8 @@ Entscheid (28.11.2026): **Alle Teams werden gepostet, aber abgestuft.**
 - **Erster echter Post 28.11.2026** auf `@uhcflyingpenguins_test` (Resultate 14./15.11., Media 18150509722579895):
   ganzer Ablauf Neon → Vorschau-Mail → Klick → Instagram → Erfolgsmail funktioniert. Danach Sponsor-Zähler auf 0
   zurückgesetzt und alte Test-Runs verworfen. Neon-Secrets zeigen aktuell auf das **Test-Konto**.
+- 28.11.2026 ausserdem erfolgreich über Neon: Resultat-Beitrag 07./08.11. (Feed, Media 17929288734202413) und
+  Weekend-Vorschau 14./15.11. als **Story** (Media 18105496163374184). Sponsor-Zähler danach wieder auf 0.
 - Test-Konto: `@uhcflyingpenguins_test`. Vereins-Token existiert, gehört **nicht** in `.env` (sonst landet es beim
   `neon deploy` in den Secrets und ein Klick auf „Veröffentlichen“ postet auf dem Vereinskonto).
 
