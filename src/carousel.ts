@@ -21,10 +21,10 @@ export interface CarouselPlan {
 }
 
 /**
- * Reihenfolge (CLAUDE.md, Karussell-Struktur): Herren-Spiele nach Team (je Final Score + Tore),
- * dann Junioren-Slides, dann Tabellen. Bei mehr als 10 Bildern wird pro Team, beginnend beim
- * hintersten, zuerst die Tore-Slides und dann die Tabelle weggelassen.
- * Final-Score-Slides und Junioren-Slides fallen nie weg.
+ * Reihenfolge (CLAUDE.md, Karussell-Struktur): pro Herrenteam (config.ts-Reihenfolge) die Spiele
+ * (je Final Score + Tore), direkt danach die Tabelle dieses Teams; am Schluss die Junioren-Slides.
+ * Bei mehr als 10 Bildern wird pro Team, beginnend beim hintersten, zuerst die Tore-Slides und dann
+ * die Tabelle weggelassen. Final-Score-Slides und Junioren-Slides fallen nie weg.
  */
 export function planCarousel(games: HerrenGame[], tables: HerrenTable[], juniors: JuniorsSlide[]): CarouselPlan {
   const teamOrders = [...new Set([...games.map((g) => g.teamOrder), ...tables.map((t) => t.teamOrder)])].sort((a, b) => a - b);
@@ -33,16 +33,16 @@ export function planCarousel(games: HerrenGame[], tables: HerrenTable[], juniors
   const dropped: string[] = [];
 
   const build = (): Slide[] => {
-    const sortedGames = [...games].sort((a, b) => a.teamOrder - b.teamOrder);
     const slides: Slide[] = [];
-    for (const g of sortedGames) {
-      slides.push(g.final);
-      if (g.goals && !withoutGoals.has(g.teamOrder)) slides.push(g.goals);
+    for (const order of teamOrders) {
+      for (const g of games.filter((x) => x.teamOrder === order)) {
+        slides.push(g.final);
+        if (g.goals && !withoutGoals.has(order)) slides.push(g.goals);
+      }
+      const table = tables.find((t) => t.teamOrder === order);
+      if (table && !withoutTable.has(order)) slides.push(table.table);
     }
     slides.push(...juniors);
-    for (const t of [...tables].sort((a, b) => a.teamOrder - b.teamOrder)) {
-      if (!withoutTable.has(t.teamOrder)) slides.push(t.table);
-    }
     return slides;
   };
 

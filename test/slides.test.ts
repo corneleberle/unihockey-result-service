@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { finalScoreSlide, formatDate, formatWeekend, goalsSlide, juniorsSlides, displayName, type GameData } from "../src/slides.js";
+import { finalScoreSlide, formatDate, formatWeekend, goalsComplete, goalsSlide, juniorsSlides, displayName, type GameData } from "../src/slides.js";
 import { mapGameDetail, mapGameListPage, mapGameSummary } from "../src/swissunihockey.js";
 import { FETCHED_AT, fixture } from "./helpers.js";
 
@@ -57,6 +57,12 @@ describe("finalScoreSlide", () => {
     ]);
   });
 
+  it("lässt Drittelresultate weg, wenn sie nicht zum Resultat passen", () => {
+    const g = game(1104022);
+    const detail = { ...g.detail, result: { ...g.detail.result, periods: [{ home: 1, away: 3 }, { home: 3, away: 4 }, { home: 0, away: 0 }] } };
+    expect(finalScoreSlide({ ...g, detail }).periods).toEqual([]);
+  });
+
   it("behält echte Abschnitte und Verlängerung im Cup", () => {
     const s = finalScoreSlide(game(1096189));
     expect(s.league).toBe("MOBILIAR LIGACUP");
@@ -75,6 +81,18 @@ describe("goalsSlide", () => {
     expect(s.goals[0]).toEqual({ minute: 9, ownScore: 1, opponentScore: 0, scorer: "Y. Thaddey", assist: null, own: true });
     expect(s.goals[1]).toMatchObject({ ownScore: 1, opponentScore: 1, own: false });
     expect(s.goals.filter((g) => g.own)).toHaveLength(7);
+  });
+
+  it("liefert null bei unvollständiger Torliste (Elgg 12:6, nur 16 Tore erfasst)", () => {
+    const g = game(1104022);
+    // letztes Tor fehlt: Liste endet bei 6:6
+    const goals = g.summary!.goals.slice(0, -1);
+    expect(goalsSlide({ ...g, summary: { ...g.summary!, goals } })).toBeNull();
+  });
+
+  it("toleriert beim Penaltyschiessen das fehlende Siegtor", () => {
+    expect(goalsComplete([{ score: { home: 1, away: 0 } }, { score: { home: 1, away: 1 } }], { home: 2, away: 1 }, "n.P.")).toBe(true);
+    expect(goalsComplete([{ score: { home: 1, away: 0 } }, { score: { home: 1, away: 1 } }], { home: 2, away: 1 }, null)).toBe(false);
   });
 
   it("liefert null ohne Torschützen", () => {

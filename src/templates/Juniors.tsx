@@ -16,9 +16,9 @@ function outcome(r: JuniorResultView): "win" | "draw" | "loss" {
 
 function Row({ r, height }: { r: JuniorResultView; height: number }) {
   const o = outcome(r);
-  const font = Math.min(56, height * 0.6);
+  const font = Math.min(64, height * 0.6);
   const opponentWidth = WIDTH - 260 - 200 - 40;
-  const name = fitLines(r.opponent.toUpperCase(), opponentWidth - 62, font, { maxLines: height > 80 ? 2 : 1, maxLineSize: 36, minSize: 28, em: 0.38 });
+  const name = fitLines(r.opponent.toUpperCase(), opponentWidth - 62, font, { maxLines: height > 80 ? 2 : 1, maxLineSize: Math.floor(height * 0.38), minSize: 28, em: 0.38 });
   return (
     <div style={{ display: "flex", alignItems: "center", height, borderBottom: "2px solid rgba(255,255,255,0.25)" }}>
       <div style={{ width: 260, fontFamily: FONTS.display, fontSize: font * 0.72, color: COLORS.muted, paddingTop: 4 }}>{r.category}</div>
@@ -55,7 +55,8 @@ function Row({ r, height }: { r: JuniorResultView; height: number }) {
 }
 
 export function Juniors({ slide }: { slide: JuniorsSlide }) {
-  const rowHeight = Math.min(96, (BOTTOM - TOP) / Math.max(slide.results.length, 4));
+  // Wenige Spiele: grössere Zeilen, vertikal in der Fläche zentriert
+  const rowHeight = Math.min(slide.results.length <= 4 ? 130 : 96, (BOTTOM - TOP) / slide.results.length);
   return (
     <Frame>
       <Header
@@ -70,7 +71,7 @@ export function Juniors({ slide }: { slide: JuniorsSlide }) {
         }
       />
       <div style={{ position: "absolute", left: LEFT, top: TOP - 20, width: WIDTH, height: 3, background: COLORS.white, opacity: 0.35 }} />
-      <div style={{ position: "absolute", left: LEFT, top: TOP, width: WIDTH, display: "flex", flexDirection: "column" }}>
+      <div style={{ position: "absolute", left: LEFT, top: TOP, width: WIDTH, height: BOTTOM - TOP, display: "flex", flexDirection: "column", justifyContent: "center" }}>
         {slide.results.map((r, i) => (
           <Row key={i} r={r} height={rowHeight} />
         ))}

@@ -69,9 +69,11 @@ export async function collectCarousel(client: SwissUnihockeyClient, ref: DateTim
     const summary = await client.gameSummary(detail.id);
     const data: GameData = { listItem, detail, summary, ownLogo, opponentLogo: await loadLogo(opponent.logoUrl) };
     const goals = goalsSlide(data);
-    const total = detail.result.score ? detail.result.score.home + detail.result.score.away : 0;
-    if (goals && summary.goals.length !== total) {
-      warnings.push(`Spiel ${detail.id}: ${summary.goals.length} Tore in der Summary, Resultat ergibt ${total}`);
+    if (!goals && summary.goals.length > 0) {
+      const score = detail.result.score!;
+      warnings.push(
+        `Spiel ${detail.id}: Torliste unvollständig (${summary.goals.length} Tore, Resultat ${score.home}:${score.away}) – Tore-Slide weggelassen`,
+      );
     }
     herren.push({ teamOrder: team.order, final: finalScoreSlide(data), goals });
     // Cup-Spiele haben keine Tabelle

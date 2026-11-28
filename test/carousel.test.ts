@@ -19,9 +19,11 @@ describe("planCarousel", () => {
     { teamOrder: 1, table: table("1L") },
   ];
 
-  it("ordnet Herren nach Team, dann Junioren, dann Tabellen", () => {
-    const plan = planCarousel([...herren(2, [3], "4L"), ...herren(1, [1], "1L")], tables, [juniors(1)]);
-    expect(plan.slides.map(label)).toEqual(["final:1", "goals:1", "final:3", "goals:3", "juniors:1", "table:1L", "table:4L"]);
+  it("setzt die Tabelle direkt hinter die Spiele des jeweiligen Teams, Junioren am Schluss", () => {
+    const plan = planCarousel([...herren(2, [3], "4L"), ...herren(1, [1, 2], "1L")], tables, [juniors(1)]);
+    expect(plan.slides.map(label)).toEqual([
+      "final:1", "goals:1", "final:2", "goals:2", "table:1L", "final:3", "goals:3", "table:4L", "juniors:1",
+    ]);
     expect(plan.dropped).toEqual([]);
   });
 
@@ -30,7 +32,7 @@ describe("planCarousel", () => {
     const plan = planCarousel([...herren(1, [1, 2], "1L"), ...herren(2, [3, 4], "4L")], tables, [juniors(1), juniors(2)]);
     expect(plan.slides).toHaveLength(10);
     expect(plan.slides.map(label)).toEqual([
-      "final:1", "goals:1", "final:2", "goals:2", "final:3", "final:4", "juniors:1", "juniors:2", "table:1L", "table:4L",
+      "final:1", "goals:1", "final:2", "goals:2", "table:1L", "final:3", "final:4", "table:4L", "juniors:1", "juniors:2",
     ]);
     expect(plan.dropped).toEqual(["Tore 4L vs G3", "Tore 4L vs G4"]);
   });

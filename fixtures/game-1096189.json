@@ -1,1 +1,199 @@
-{"type":"table","subtype":"attribute_list","doc":"https://office.swissunihockey.ch/api/legacy/doc","data":{"context":null,"headers":[{"text":"Heim Logo","key":"home_logo","long":"Heim Logo","short":"Heim Logo","prefer":"fit"},{"text":"Heim","key":"home_name","long":"Heim","short":"Heim","prefer":"fit"},{"text":"Gast Logo","key":"away_logo","long":"Gast Logo","short":"Gast Logo","prefer":"fit"},{"text":"Gast","key":"away_name","long":"Gast","short":"Gast","prefer":"fit"},{"text":"Resultat","key":"result","long":"Resultat","short":"Resultat","prefer":"fit"},{"text":"Datum","key":"date","long":"Datum","short":"Datum","prefer":"fit"},{"text":"Zeit","key":"time","long":"Zeit","short":"Zeit","prefer":"fit"},{"text":"Ort","key":"location","long":"Ort","short":"Ort","prefer":"fit"},{"text":"Schiedsrichter","key":"first_referee","long":"Schiedsrichter","short":"Schiedsrichter","prefer":"fit"},{"text":"Schiedsrichter","key":"second_referee","long":"Schiedsrichter","short":"Schiedsrichter","prefer":"fit"},{"text":"Zuschauer","key":"spectators","long":"Zuschauer","short":"Zuschauer","prefer":"fit"}],"title":"UHC Naters-Brig - UHC F.P. Niederwil","subtitle":"Mobiliar Ligacup Männer Achtelfinal 2026/27","tabs":[],"slider":null,"regions":[{"text":null,"rows":[{"highlight":false,"debug":{"seconds_since_start":4248862.364521238,"hours_since_start":1180.2395457003438},"cells":[{"image":{"alt":"UHC Naters-Brig (Logo)","url":"https://swissunihockeysa.blob.core.windows.net/clublogos/3fc1a832-1754-40e9-9608-db69c3019855_182.png"},"link":{"type":"web","page":"team_detail","ids":[429236]}},{"text":["UHC Naters-Brig"],"link":{"type":"web","page":"team_detail","ids":[429236]}},{"image":{"alt":"UHC F.P. Niederwil (Logo)","url":"https://swissunihockeysa.blob.core.windows.net/clublogos/d4172e47-7bae-4030-b285-fe3fb997bfca_6.png"},"link":{"type":"web","page":"team_detail","ids":[429450]}},{"text":["UHC F.P. Niederwil"],"link":{"type":"web","page":"team_detail","ids":[429450]}},{"text":["10:9","(1:2, 2:3, 4:3, 3:1)","n.V."]},{"text":["10.10.2026"]},{"text":["14:00"]},{"text":["Klosi Naters"],"link":{"type":"map","x":7.986269666666667,"y":46.326998333333336}},{"text":["Michael Portenier"]},{"text":[""]},{"text":["100"]}]}]}]}}
+{
+  "type": "table",
+  "subtype": "attribute_list",
+  "doc": "https://office.swissunihockey.ch/api/legacy/doc",
+  "data": {
+    "context": null,
+    "headers": [
+      {
+        "text": "Heim Logo",
+        "key": "home_logo",
+        "long": "Heim Logo",
+        "short": "Heim Logo",
+        "prefer": "fit"
+      },
+      {
+        "text": "Heim",
+        "key": "home_name",
+        "long": "Heim",
+        "short": "Heim",
+        "prefer": "fit"
+      },
+      {
+        "text": "Gast Logo",
+        "key": "away_logo",
+        "long": "Gast Logo",
+        "short": "Gast Logo",
+        "prefer": "fit"
+      },
+      {
+        "text": "Gast",
+        "key": "away_name",
+        "long": "Gast",
+        "short": "Gast",
+        "prefer": "fit"
+      },
+      {
+        "text": "Resultat",
+        "key": "result",
+        "long": "Resultat",
+        "short": "Resultat",
+        "prefer": "fit"
+      },
+      {
+        "text": "Datum",
+        "key": "date",
+        "long": "Datum",
+        "short": "Datum",
+        "prefer": "fit"
+      },
+      {
+        "text": "Zeit",
+        "key": "time",
+        "long": "Zeit",
+        "short": "Zeit",
+        "prefer": "fit"
+      },
+      {
+        "text": "Ort",
+        "key": "location",
+        "long": "Ort",
+        "short": "Ort",
+        "prefer": "fit"
+      },
+      {
+        "text": "Schiedsrichter",
+        "key": "first_referee",
+        "long": "Schiedsrichter",
+        "short": "Schiedsrichter",
+        "prefer": "fit"
+      },
+      {
+        "text": "Schiedsrichter",
+        "key": "second_referee",
+        "long": "Schiedsrichter",
+        "short": "Schiedsrichter",
+        "prefer": "fit"
+      },
+      {
+        "text": "Zuschauer",
+        "key": "spectators",
+        "long": "Zuschauer",
+        "short": "Zuschauer",
+        "prefer": "fit"
+      }
+    ],
+    "title": "UHC Naters-Brig - UHC F.P. Niederwil",
+    "subtitle": "Mobiliar Ligacup Männer Achtelfinal 2026/27",
+    "tabs": [],
+    "slider": null,
+    "regions": [
+      {
+        "text": null,
+        "rows": [
+          {
+            "highlight": false,
+            "debug": {
+              "seconds_since_start": 4248862.364521238,
+              "hours_since_start": 1180.2395457003438
+            },
+            "cells": [
+              {
+                "image": {
+                  "alt": "UHC Naters-Brig (Logo)",
+                  "url": "https://swissunihockeysa.blob.core.windows.net/clublogos/3fc1a832-1754-40e9-9608-db69c3019855_182.png"
+                },
+                "link": {
+                  "type": "web",
+                  "page": "team_detail",
+                  "ids": [
+                    429236
+                  ]
+                }
+              },
+              {
+                "text": [
+                  "UHC Naters-Brig"
+                ],
+                "link": {
+                  "type": "web",
+                  "page": "team_detail",
+                  "ids": [
+                    429236
+                  ]
+                }
+              },
+              {
+                "image": {
+                  "alt": "UHC F.P. Niederwil (Logo)",
+                  "url": "https://swissunihockeysa.blob.core.windows.net/clublogos/d4172e47-7bae-4030-b285-fe3fb997bfca_6.png"
+                },
+                "link": {
+                  "type": "web",
+                  "page": "team_detail",
+                  "ids": [
+                    429450
+                  ]
+                }
+              },
+              {
+                "text": [
+                  "UHC F.P. Niederwil"
+                ],
+                "link": {
+                  "type": "web",
+                  "page": "team_detail",
+                  "ids": [
+                    429450
+                  ]
+                }
+              },
+              {
+                "text": [
+                  "10:9",
+                  "(1:2, 2:3, 4:3, 3:1)",
+                  "n.V."
+                ]
+              },
+              {
+                "text": [
+                  "10.10.2026"
+                ]
+              },
+              {
+                "text": [
+                  "14:00"
+                ]
+              },
+              {
+                "text": [
+                  "Klosi Naters"
+                ],
+                "link": {
+                  "type": "map",
+                  "x": 7.986269666666667,
+                  "y": 46.326998333333336
+                }
+              },
+              {
+                "text": [
+                  "Michael Portenier"
+                ]
+              },
+              {
+                "text": [
+                  ""
+                ]
+              },
+              {
+                "text": [
+                  "100"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

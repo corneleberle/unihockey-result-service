@@ -141,6 +141,9 @@ Umsetzung (Phase 3, 28.11.2026):
   Lange Namen werden auf zwei Zeilen umgebrochen bzw. verkleinert (`fitLines` in `components.tsx`, Bebas ≈ 0.36–0.38 em).
 - Kleinfeld: leerer dritter Abschnitt („0:0“) wird bei den Drittelresultaten weggelassen, wenn der Rest das Resultat ergibt.
 - Unbekannte Torschützen („???“) erscheinen als „–“. Keine Torschützen → keine Tore-Slide.
+- Unvollständige Torliste (letzter Zwischenstand ≠ Resultat, z. B. Spiel 1104025: 16 von 18 Toren erfasst) →
+  Tore-Slide weglassen + Warnung für die Freigabe (Entscheid). Drittelresultate, die nicht zum Resultat passen, ebenfalls weglassen.
+  Penaltyschiessen: fehlendes Siegtor wird toleriert.
 - Junioren-Slide: Kategorie, „VS“ (Heim) bzw. „@“ (auswärts) + Gegner, Resultat-Kachel (weiss = Sieg, dunkel = Niederlage,
   Rahmen = Unentschieden), Sponsorenband unten. Max. 8 Spiele pro Slide, sonst gleichmässig auf zwei verteilt.
 - Tabelle zeigt den Stand beim Abruf (im Sonntagsjob = Stand nach dem Wochenende).
@@ -159,7 +162,8 @@ Umsetzung (Phase 3, 28.11.2026):
 Entscheid (28.11.2026): **Alle Teams werden gepostet, aber abgestuft.**
 - **Herren** (KF 1. Liga, KF 4. Liga): volle Darstellung, also Final Score (+ Tore) pro Spiel und Tabelle pro Gruppe.
 - **Junioren/Juniorinnen**: nur auf den gesammelten Junioren-Slides. Damit erscheinen nie Namen minderjähriger Spieler.
-- Reihenfolge im Karussell: Herren 1. Liga, Herren 4. Liga, Junioren-Slides, Tabellen am Schluss.
+- Reihenfolge im Karussell (Entscheid 28.11.2026): pro Herrenteam die Spiele und **direkt danach die Tabelle dieses Teams**
+  (Herren 1. Liga, dann Herren 4. Liga), Junioren-Slides am Schluss.
 - Maximal 10 Bilder pro Karussell. Wird es mehr, in dieser Reihenfolge weglassen, bis es passt:
   Tore-Slides 4. Liga → Tabelle 4. Liga → Tore-Slides 1. Liga → Tabelle 1. Liga.
   Final-Score-Slides der Herren und die Junioren-Slides fallen nie weg.

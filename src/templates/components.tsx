@@ -15,7 +15,13 @@ export function fitFontSize(text: string, maxWidth: number, maxSize: number, em 
 export function wrapLines(text: string, maxWidth: number, size: number, em = 0.4): string[] {
   const lines: string[] = [];
   let line = "";
-  for (const word of text.split(/\s+/)) {
+  // Römische Ziffern („II“) nie allein auf eine Zeile: an das vorherige Wort binden
+  const words = text.split(/\s+/).reduce<string[]>((acc, w) => {
+    if (acc.length && /^(I|II|III|IV|V|VI)$/i.test(w)) acc[acc.length - 1] += ` ${w}`;
+    else acc.push(w);
+    return acc;
+  }, []);
+  for (const word of words) {
     const candidate = line ? `${line} ${word}` : word;
     if (line && candidate.length * em * size > maxWidth) {
       lines.push(line);

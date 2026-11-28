@@ -130,17 +130,36 @@ export function leagueLabel(team: TeamConfig | undefined, listLeague: string | u
   return (team?.label ?? listLeague ?? "").toUpperCase();
 }
 
-/** Platzhalter-Abschnitte („0:0“ am Ende bei Kleinfeld) entfernen, wenn der Rest das Resultat schon ergibt. */
-function trimPeriods(periods: Score[], total: Score): Score[] {
+const sumScores = (ps: Score[]) => ps.reduce((a, p) => ({ home: a.home + p.home, away: a.away + p.away }), { home: 0, away: 0 });
+
+/**
+ * Passt ein Zwischenstand zum Schlussresultat? Bei Penaltyschiessen zählt der Sieger ein Tor mehr,
+ * das in Abschnitten und Torliste fehlen kann.
+ */
+function matchesFinal(s: Score, total: Score, decision: Decision): boolean {
+  if (s.home === total.home && s.away === total.away) return true;
+  if (decision !== "n.P.") return false;
+  return (total.home > total.away && s.home === total.home - 1 && s.away === total.away) ||
+    (total.away > total.home && s.away === total.away - 1 && s.home === total.home);
+}
+
+/**
+ * Drittel/Halbzeiten fürs Bild: Platzhalter-Abschnitte („0:0“ am Ende bei Kleinfeld) entfernen.
+ * Ergeben die Abschnitte nicht das Resultat (unvollständige Daten), gar nichts anzeigen.
+ */
+function displayPeriods(periods: Score[], total: Score, decision: Decision): Score[] {
   const out = [...periods];
-  const sum = (ps: Score[]) => ps.reduce((a, p) => ({ home: a.home + p.home, away: a.away + p.away }), { home: 0, away: 0 });
-  while (out.length > 1) {
-    const last = out.at(-1)!;
-    const rest = sum(out.slice(0, -1));
-    if (last.home === 0 && last.away === 0 && rest.home === total.home && rest.away === total.away) out.pop();
-    else break;
+  while (out.length > 1 && out.at(-1)!.home === 0 && out.at(-1)!.away === 0 && matchesFinal(sumScores(out.slice(0, -1)), total, decision)) {
+    out.pop();
   }
-  return out;
+  return matchesFinal(sumScores(out), total, decision) ? out : [];
+}
+
+/** Torliste vollständig, wenn der letzte Zwischenstand dem Resultat entspricht und keine Tore fehlen. */
+export function goalsComplete(goals: { score: Score }[], total: Score, decision: Decision): boolean {
+  const last = goals.at(-1);
+  if (!last || !matchesFinal(last.score, total, decision)) return false;
+  return goals.length === last.score.home + last.score.away;
 }
 
 export interface GameData {
@@ -172,7 +191,7 @@ export function finalScoreSlide(g: GameData): FinalScoreSlide {
     opponent: { name: displayName(opp.name), logo: g.opponentLogo },
     ownScore,
     opponentScore,
-    periods: trimPeriods(detail.result.periods, detail.result.score).map((p) => flip(p, side)),
+    periods: displayPeriods(detail.result.periods, detail.result.score, detail.result.decision).map((p) => flip(p, side)),
     decision: detail.result.decision,
     date: formatDate(requireDate(detail, listItem)),
     time: detail.time,
@@ -182,10 +201,15 @@ export function finalScoreSlide(g: GameData): FinalScoreSlide {
   };
 }
 
-/** null, wenn keine Torschützen vorhanden sind (Fallback: keine Tore-Slide). */
+/**
+ * null, wenn keine Torschützen vorhanden sind oder die Torliste unvollständig ist
+ * (eine halbe Torliste wirkt wie ein Fehler). Dann keine Tore-Slide.
+ */
 export function goalsSlide(g: GameData): GoalsSlide | null {
   const goals = g.summary?.goals ?? [];
   if (goals.length === 0 || goals.every((x) => x.scorer === null)) return null;
+  const score = g.detail.result.score;
+  if (!score || !goalsComplete(goals, score, g.detail.result.decision)) return null;
   const final = finalScoreSlide(g);
   const side = ownSide(g.detail, g.listItem);
   return {
