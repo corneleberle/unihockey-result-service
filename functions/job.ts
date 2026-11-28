@@ -13,7 +13,7 @@ import { createApp } from "../src/app.js";
 import { toDataUri } from "../src/assets.js";
 import { POST_MODE, ZONE } from "../src/config.js";
 import { mailEnv } from "../src/env.js";
-import { InstagramClient, refreshToken } from "../src/instagram.js";
+import { FACEBOOK_GRAPH_BASE, InstagramClient, refreshToken } from "../src/instagram.js";
 import { runScheduled, type JobDeps } from "../src/job.js";
 import { MailNotifier, ResendSender } from "../src/mail.js";
 import { PgStore } from "../src/pg-store.js";
@@ -58,9 +58,15 @@ function buildDeps(): JobDeps {
     },
     instagram: (accessToken) => {
       if (!instagramUserId) throw new Error("INSTAGRAM_USER_ID ist nicht gesetzt (Phase 4)");
-      return new InstagramClient({ userId: instagramUserId, accessToken });
+      return new InstagramClient({
+        userId: instagramUserId,
+        accessToken,
+        base: env["INSTAGRAM_GRAPH_BASE"] ?? FACEBOOK_GRAPH_BASE,
+        ...(env["INSTAGRAM_API_VERSION"] ? { version: env["INSTAGRAM_API_VERSION"] } : {}),
+      });
     },
     refreshToken: (token, now) => refreshToken(token, now),
+    ...(env["INSTAGRAM_ACCESS_TOKEN"] ? { staticInstagramToken: env["INSTAGRAM_ACCESS_TOKEN"] } : {}),
     now: () => DateTime.now().setZone(ZONE),
     config: {
       baseUrl: functionBaseUrl(),

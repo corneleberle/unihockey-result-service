@@ -31,6 +31,11 @@ export interface JobDeps {
   /** Instagram-Client für ein Access-Token */
   instagram: (accessToken: string) => Pick<InstagramClient, "publishImages">;
   refreshToken: (accessToken: string, now: Date) => Promise<{ accessToken: string; expiresAt: string }>;
+  /**
+   * Fest konfiguriertes Token (System-User-Token, Ablauf „nie“, aus den Secrets). Wenn gesetzt, wird weder der
+   * Store gelesen noch erneuert. Sonst: Long-lived Instagram-Token aus Postgres mit automatischer Erneuerung.
+   */
+  staticInstagramToken?: string;
   now: () => DateTime;
   /** Abrufzeitpunkt für relative Daten der API (Default: now) */
   fetchedAt?: () => DateTime;
@@ -203,7 +208,10 @@ export function tokenMatches(expected: string, given: string): boolean {
 }
 
 /** Gültiges Instagram-Token holen, bei Bedarf erneuern (Long-lived Token läuft nach 60 Tagen ab). */
-export async function ensureInstagramToken(deps: Pick<JobDeps, "store" | "refreshToken" | "now">): Promise<string> {
+export async function ensureInstagramToken(
+  deps: Pick<JobDeps, "store" | "refreshToken" | "now" | "staticInstagramToken">,
+): Promise<string> {
+  if (deps.staticInstagramToken) return deps.staticInstagramToken;
   const token = await deps.store.getInstagramToken();
   if (!token) throw new Error("Kein Instagram-Token gespeichert");
   const now = deps.now().toJSDate();

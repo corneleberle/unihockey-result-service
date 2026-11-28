@@ -1,14 +1,21 @@
 import { z } from "zod";
 
 /**
- * Instagram API with Instagram Login (graph.instagram.com), direkte fetch-Calls ohne SDK.
+ * Instagram-Veröffentlichung über die Graph API, direkte fetch-Calls ohne SDK.
+ * Host je nach Login-Variante: graph.facebook.com (System-User-Token, aktuell) oder graph.instagram.com.
  * Ablauf Karussell: pro Bild Container (is_carousel_item) → Karussell-Container (CAROUSEL, children)
  * → Status FINISHED abwarten → media_publish. Ein einzelnes Bild wird als normaler Bild-Post veröffentlicht.
  *
  * Achtung: Instagram kennt keine Entwürfe. Nach media_publish ist der Post live.
  */
 
+/** Host für Tokens aus „Instagram API with Instagram Login“ (Instagram-User-Token, läuft nach 60 Tagen ab). */
 export const INSTAGRAM_BASE = "https://graph.instagram.com";
+/**
+ * Host für Tokens über Facebook-/Business-Login (System-User-Token des Business-Portfolios, Ablauf „nie“).
+ * Gleiche Endpunkte (/<IG_ID>/media, /media_publish, ?fields=status_code). Das ist der aktuell eingerichtete Weg.
+ */
+export const FACEBOOK_GRAPH_BASE = "https://graph.facebook.com";
 /** API-Version. Vor dem ersten echten Test gegen die Meta-Doku prüfen und ggf. anheben. */
 export const INSTAGRAM_API_VERSION = "v23.0";
 

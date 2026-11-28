@@ -202,13 +202,24 @@ Entscheid (28.11.2026): **Alle Teams werden gepostet, aber abgestuft.**
 
 ## Instagram
 
+**Stand 28.11.2026: Login über Facebook/Business-Portfolio („Unified Login“) statt „Instagram API with Instagram Login“.**
+- Host `graph.facebook.com/<version>/<IG_ID>/media` bzw. `/media_publish` (`FACEBOOK_GRAPH_BASE` in `src/instagram.ts`);
+  Ablauf Container → Karussell → Status → Publish unverändert. `graph.instagram.com` funktioniert mit diesem Token nicht.
+- Token: System-User-Token mit Ablauf „nie“ → `INSTAGRAM_ACCESS_TOKEN` nur in `.env`/Neon-Secrets, **kein Refresh**
+  (`staticInstagramToken` im Job). Bei Verdacht im Business-Dashboard widerrufen. Der Postgres-Token-Weg mit
+  Erneuerung bleibt im Code für die Instagram-Login-Variante.
+- `INSTAGRAM_USER_ID` = Instagram-Business-Konto-ID (IG_ID). Prüfen ohne zu posten: `npm run instagram-check`.
+- Quelle teils Erfahrungsberichte, Meta-Doku hinkt hinterher → Host/Version beim ersten Lesetest bestätigen.
+
+Ursprünglicher Plan (zur Einordnung):
+
 - Professionelles Konto (Business/Creator), „Instagram API with Instagram Login“
   mit `instagram_business_basic` und `instagram_business_content_publish`.
 - Ablauf: pro Bild Container mit `is_carousel_item=true` → Container mit `media_type=CAROUSEL` und `children`
   → `/media_publish`. Status über `?fields=status_code` prüfen.
 - Bilder: JPEG, einheitliches Seitenverhältnis (Karussell wird nach dem ersten Bild zugeschnitten).
 - Bilder müssen beim Publizieren über eine öffentliche URL erreichbar sein.
-- Long-lived Token läuft nach 60 Tagen ab → in Postgres speichern, im Sonntagsjob bei Bedarf erneuern.
+- (Nur Instagram-Login-Variante:) Long-lived Token läuft nach 60 Tagen ab → in Postgres speichern, bei Bedarf erneuern.
 - Instagram kennt keine Entwürfe: Fehler gehen direkt live.
 
 Umsetzung (Schritt 1 von Phase 4/5, 28.11.2026):
@@ -289,7 +300,8 @@ Jede Phase mit Plan beginnen, nach jeder Phase committen.
 
 ## Manuelle Aufgaben (nicht durch Claude Code)
 
-- Meta-App einrichten, Instagram-Login und Berechtigungen, Vereinskonto verbinden (Adminrechte nötig)
+- Meta-App einrichten, Business-Portfolio mit System-User, Instagram-Konto verbinden, System-User-Token erzeugen
+  (erledigt 28.11.2026 für das Test-Konto; für das Vereinskonto später wiederholen, Adminrechte nötig)
 - Neon-Konto und Projekt in einer Region mit Functions-Support
 - Resend-Konto, Absender-Domain verifizieren (DNS-Einträge), API-Key in `.env` bzw. Neon-Secrets
 - Assets beschaffen: Vereinslogo, Sponsorenlogos, Schrift, Grunge-Textur, Vereinsfarben (CI)

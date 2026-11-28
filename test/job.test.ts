@@ -181,6 +181,18 @@ describe("ensureInstagramToken", () => {
     expect(store.token?.accessToken).toBe("IG-TOKEN-NEU");
   });
 
+  it("verwendet ein fest konfiguriertes System-User-Token ohne Store und ohne Erneuerung", async () => {
+    const { deps, store } = fakeDeps();
+    store.token = undefined;
+    let refreshed = false;
+    deps.refreshToken = async () => {
+      refreshed = true;
+      return { accessToken: "x", expiresAt: "2099-01-01T00:00:00Z" };
+    };
+    expect(await ensureInstagramToken({ ...deps, staticInstagramToken: "SYSTEM-USER" })).toBe("SYSTEM-USER");
+    expect(refreshed).toBe(false);
+  });
+
   it("bricht bei abgelaufenem oder fehlendem Token ab", async () => {
     const { deps, store } = fakeDeps();
     store.token = { accessToken: "IG-TOKEN", expiresAt: "2026-11-01T00:00:00Z" };

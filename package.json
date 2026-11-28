@@ -14,7 +14,8 @@
     "textures": "tsx scripts/generate-textures.ts",
     "preview": "tsx scripts/preview.ts",
     "local": "tsx scripts/local.ts",
-    "check-bundle": "tsx scripts/check-bundle.ts"
+    "check-bundle": "tsx scripts/check-bundle.ts",
+    "instagram-check": "tsx scripts/instagram-check.ts"
   },
   "dependencies": {
     "@jsquash/jpeg": "^1.6.0",

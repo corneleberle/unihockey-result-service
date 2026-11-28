@@ -24,6 +24,8 @@ export default defineConfig({
         MAIL_TO: secret(process.env.MAIL_TO),
         ADMIN_TOKEN: secret(process.env.ADMIN_TOKEN),
         INSTAGRAM_USER_ID: optional(process.env.INSTAGRAM_USER_ID),
+        INSTAGRAM_ACCESS_TOKEN: optional(process.env.INSTAGRAM_ACCESS_TOKEN),
+        INSTAGRAM_API_VERSION: optional(process.env.INSTAGRAM_API_VERSION),
         REQUIRE_APPROVAL: optional(process.env.REQUIRE_APPROVAL),
       },
     },
