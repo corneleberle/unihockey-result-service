@@ -30,9 +30,21 @@ export interface CollectedCarousel extends CarouselPlan {
  * Lädt alle Daten für das Wochenende von `ref` und plant das Karussell.
  * Keine Spiele → leeres Karussell (der Job beendet sich dann ohne Post).
  */
-export async function collectCarousel(client: SwissUnihockeyClient, ref: DateTime, loadLogo: LogoLoader): Promise<CollectedCarousel> {
+export interface CollectOptions {
+  /** Abrufzeitpunkt für relative Daten („heute“). Default: jetzt. In Tests fix setzen. */
+  fetchedAt?: () => DateTime;
+  /** Welche dieser Spiele wurden schon gepostet? (Idempotenz: werden nicht nochmals aufgenommen) */
+  isPosted?: (gameIds: number[]) => Promise<Set<number>>;
+}
+
+export async function collectCarousel(
+  client: SwissUnihockeyClient,
+  ref: DateTime,
+  loadLogo: LogoLoader,
+  options: CollectOptions = {},
+): Promise<CollectedCarousel> {
   // Relative Daten („heute“) beziehen sich auf den tatsächlichen Abrufzeitpunkt, nicht auf `ref`.
-  const fetchedAt = () => DateTime.now().setZone(ZONE);
+  const fetchedAt = options.fetchedAt ?? (() => DateTime.now().setZone(ZONE));
   const season = seasonFor(ref);
   const weekend = lastWeekend(ref);
   const warnings: string[] = [];
@@ -47,7 +59,11 @@ export async function collectCarousel(client: SwissUnihockeyClient, ref: DateTim
   const juniors: GameData[] = [];
   const tableTeams = new Map<number, { order: number; league: string; group: string | null }>();
 
-  for (const listItem of sel.games) {
+  const exclude = options.isPosted ? await options.isPosted(sel.games.map((g) => g.id)) : new Set<number>();
+  const skipped = sel.games.filter((g) => exclude.has(g.id));
+  if (skipped.length) warnings.push(`Bereits gepostet, übersprungen: ${skipped.map((g) => g.id).join(", ")}`);
+
+  for (const listItem of sel.games.filter((g) => !exclude.has(g.id))) {
     const detail = await client.gameDetail(listItem.id, fetchedAt);
     if (!detail.result.final) {
       warnings.push(`Spiel ${detail.id}: Liste zeigt Schlussresultat, Detail nicht – übersprungen`);

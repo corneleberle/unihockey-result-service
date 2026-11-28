@@ -1,0 +1,66 @@
+/**
+ * Lokaler Probelauf des ganzen Jobs inkl. Freigabe-Seite. Instagram wird nur simuliert (Dry-Run), es wird nichts gepostet.
+ *
+ * npm run local                       → Wochenende vor jetzt
+ * npm run local -- 2026-11-08         → Wochenende dieses Datums
+ *
+ * Danach den ausgegebenen „Veröffentlichen“-Link im Browser öffnen.
+ */
+import { serve } from "@hono/node-server";
+import { DateTime } from "luxon";
+import { createApp } from "../src/app.js";
+import { ZONE } from "../src/config.js";
+import { runScheduled, type JobDeps } from "../src/job.js";
+import { ConsoleNotifier, MemoryImageStorage, MemoryStore } from "../src/ports.js";
+import { renderJpeg } from "../src/render.js";
+import { slideElement } from "../src/templates/index.js";
+import { SwissUnihockeyClient } from "../src/swissunihockey.js";
+import { toDataUri } from "../src/assets.js";
+
+const PORT = 8787;
+const baseUrl = `http://localhost:${PORT}`;
+const dateArg = process.argv.slice(2).find((a) => /^\d{4}-\d{2}-\d{2}$/.test(a));
+const ref = dateArg ? DateTime.fromISO(dateArg, { zone: ZONE }).set({ hour: 20, minute: 5 }) : DateTime.now().setZone(ZONE);
+
+const store = new MemoryStore();
+store.token = { accessToken: "DRY-RUN", expiresAt: DateTime.now().plus({ days: 50 }).toISO()! };
+const storage = new MemoryImageStorage(`${baseUrl}/images/`);
+
+const deps: JobDeps = {
+  swiss: new SwissUnihockeyClient(),
+  store,
+  storage,
+  notifier: new ConsoleNotifier(),
+  render: (slide) => renderJpeg(slideElement(slide)),
+  loadLogo: async (url) => {
+    if (!url) return null;
+    const res = await fetch(url);
+    return res.ok ? toDataUri(new Uint8Array(await res.arrayBuffer()), "image/png") : null;
+  },
+  instagram: () => ({
+    publishImages: async (urls, caption) => {
+      console.log(`\n[DRY-RUN] Instagram würde ${urls.length} Bilder posten:\n${caption}\n`);
+      return "dry-run-media";
+    },
+  }),
+  refreshToken: async (accessToken) => ({ accessToken, expiresAt: DateTime.now().plus({ days: 60 }).toISO()! }),
+  now: () => ref,
+  fetchedAt: () => DateTime.now().setZone(ZONE),
+  config: { baseUrl, requireApproval: true, publishHour: 20 },
+};
+
+const app = createApp(deps);
+// Bilder lokal ausliefern (in Neon übernimmt das der Object Storage)
+app.get("/images/*", (c) => {
+  const key = c.req.path.replace(/^\/images\//, "");
+  const file = storage.files.get(key);
+  return file ? c.body(file.bytes as Uint8Array<ArrayBuffer>, 200, { "content-type": file.contentType }) : c.notFound();
+});
+
+serve({ fetch: app.fetch, port: PORT }, () => console.log(`Server: ${baseUrl}\n`));
+const result = await runScheduled(deps, { force: true });
+if (result.status !== "pending") {
+  console.log(`Ergebnis: ${JSON.stringify(result)}`);
+  process.exit(0);
+}
+console.log("\nLink oben im Browser öffnen. Beenden mit Ctrl+C.");

@@ -44,9 +44,11 @@ src/
   assets.ts           # Statische Assets als Data-URI
   templates/          # JSX-Slides für Satori (FinalScore, Goals, Table, Juniors)
   render.ts           # Satori → resvg → JPEG
-  storage.ts          # Upload Object Storage, öffentliche URLs
+  caption.ts          # Bildunterschrift aus den Slides (Resultate pro Team, Hashtags)
+  ports.ts            # Interfaces Store/ImageStorage/Notifier + In-Memory-Varianten (Postgres etc. in Phase 5)
   instagram.ts        # Container, Karussell, Publish, Token-Refresh
-  job.ts              # Orchestrierung + Idempotenz
+  job.ts              # Orchestrierung, Idempotenz, Freigabe (runScheduled, publishRun, rejectRun)
+  app.ts              # Hono: Freigabe-Seite (GET) und Veröffentlichen/Verwerfen (POST)
 assets/               # Schriften, generierte Texturen, Vereinslogo, Sponsorenlogos (optimierte Kopien)
 docs/logo, docs/sponsor # Originaldateien der Logos
 fixtures/             # Echte API-Antworten als JSON für Tests und Preview
@@ -59,6 +61,7 @@ Scripts: `npm test`, `npm run typecheck`, `npm run weekend [-- yyyy-MM-dd]` (Spi
 `npm run preview` (Beispiel-Slides aus Fixtures nach `out/`), `npm run preview -- --live [yyyy-MM-dd]`
 (ganzes Karussell eines Wochenendes aus der Live-API), Option `--png` zum schnellen Iterieren.
 `npm run textures` erzeugt die Grunge-Texturen neu (deterministisch, fester Seed).
+`npm run local [-- yyyy-MM-dd]`: ganzer Job lokal mit Freigabe-Seite auf http://localhost:8787, Instagram nur simuliert (Dry-Run).
 
 Hinweis: npm 10.9 bricht bei `npm i vitest` mit „Cannot read properties of null (reading 'edgesOut')“ ab →
 Pakete mit `npx npm@11 i …` installieren.
@@ -183,6 +186,17 @@ Entscheid (28.11.2026): **Alle Teams werden gepostet, aber abgestuft.**
 - Long-lived Token läuft nach 60 Tagen ab → in Postgres speichern, im Sonntagsjob bei Bedarf erneuern.
 - Instagram kennt keine Entwürfe: Fehler gehen direkt live.
 
+Umsetzung (Schritt 1 von Phase 4/5, 28.11.2026):
+- `runScheduled`: läuft nur zur Publikationsstunde (ausser `force`), max. ein aktiver Run pro Wochenende
+  (abgelehnte/fehlgeschlagene zählen nicht), bereits gepostete Spiele werden übersprungen. API-Fehler → nichts posten, Fehlermeldung.
+- Freigabe: Link führt auf eine **Seite** mit Bildern, Caption, Warnungen; veröffentlicht wird erst per **POST-Button**
+  (Mail-/Slack-Link-Vorschauen und Virenscanner rufen GET-Links automatisch auf). Token im Link, timing-safe verglichen.
+- `publishRun`: atomarer Statuswechsel pending → publishing (Doppelklick postet nur einmal); nach erfolgreichem Publish
+  zuerst Run als published speichern, dann Spiele markieren. Instagram-Fehler → Run `failed` + Meldung, Wochenende wieder frei.
+- Token: aus dem Store, Erneuerung wenn < 14 Tage gültig; abgelaufen/fehlend → Abbruch mit Meldung.
+- 1 Bild → normaler Bild-Post, 2–10 → Karussell. API-Version `v23.0` in `instagram.ts`, vor dem ersten echten Test prüfen.
+- Caption: „Resultate vom Wochenende …“, pro Team ✅/❌/➖ + Resultat aus Penguins-Sicht + Gegner, Hashtags (`caption.ts`).
+
 ## Zeitsteuerung
 
 - Neon Schedule-Trigger, Cron nur in UTC.
@@ -222,5 +236,6 @@ Jede Phase mit Plan beginnen, nach jeder Phase committen.
 - Bietet Neon Object Storage öffentliche oder presigned URLs? Sonst Bilder über eigenen Function-Endpunkt ausliefern
 - Laufen Satori/resvg-wasm/jsquash problemlos in der Neon-Function-Runtime?
 - Endgültige Schrift (aktuell Bebas Neue) und exakte Vereinsfarben
+- Kanal für die Freigabe-Vorschau: Mail (Versanddienst) oder Slack (Webhook)? `Notifier` ist vorbereitet, Umsetzung offen
 - Assets in der Neon-Function: werden lokal per `fs` gelesen, für den Deploy evtl. bündeln
 
