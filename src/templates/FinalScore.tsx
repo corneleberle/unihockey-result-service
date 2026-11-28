@@ -51,10 +51,12 @@ export function FinalScore({ slide }: { slide: FinalScoreSlide }) {
           alignItems: "center",
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", marginTop: 120, gap: 22 }}>
+        <div style={{ display: "flex", alignItems: "center", marginTop: 120, gap: 18 }}>
           <LogoTile src={slide.own.logo} size={180} label={slide.own.name} />
-          <Distressed on="dark" offset={[300, 200]}>
-            <div style={{ fontFamily: FONTS.display, fontSize: 64, color: COLORS.white, lineHeight: 1, padding: "8px 8px 0" }}>VS</div>
+          <Distressed on="dark" offset={[620, 760]}>
+            <div style={{ display: "flex", justifyContent: "center", width: 64, fontFamily: FONTS.display, fontSize: 60, color: COLORS.white, lineHeight: 1, paddingTop: 8 }}>
+              VS
+            </div>
           </Distressed>
           <LogoTile src={slide.opponent.logo} size={180} label={slide.opponent.name} />
         </div>

@@ -99,7 +99,8 @@ export function Distressed({
   style?: CSSProperties;
 }) {
   return (
-    <div style={{ display: "flex", position: "relative", overflow: "hidden", ...style }}>
+    // flexShrink 0: wegen overflow hidden würde Flexbox die Box sonst schmaler als den Text stauchen (abgeschnittene Buchstaben)
+    <div style={{ display: "flex", position: "relative", overflow: "hidden", flexShrink: 0, ...style }}>
       {children}
       <img
         src={on === "red" ? ASSETS.distressRed() : ASSETS.distressDark()}
