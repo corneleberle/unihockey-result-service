@@ -2,7 +2,8 @@ import { DateTime } from "luxon";
 import { describe, expect, it } from "vitest";
 import { ZONE } from "../src/config.js";
 import { publishRun, rejectRun, runScheduled, SPONSOR_COUNTER } from "../src/job.js";
-import { sponsorAt, sponsorIds } from "../src/sponsors.js";
+import { allSponsors, sponsorAt, sponsorIds } from "../src/sponsors.js";
+import { PREVIEW_SPONSORS, RESULTS_SPONSOR_ROTATION, SPONSORS } from "../src/config.js";
 import {
   collectWeekendGames,
   paginate,
@@ -60,7 +61,7 @@ describe("Resultate", () => {
   });
 
   it("nennt den Sponsor in Slide und Caption", async () => {
-    const slides = resultsSlides((await collect(true)).games, WEEKEND, sponsorAt(2));
+    const slides = resultsSlides((await collect(true)).games, WEEKEND, sponsorAt(0));
     expect(slides[0]!.sponsor.id).toBe("raiffeisen");
     expect(resultsCaption(slides)).toContain("Präsentiert von Raiffeisenbank Regio Uzwil");
     expect(resultsCaption(slides)).toContain("✅ 7:6 gegen UHC Löwen Bürglen");
@@ -79,11 +80,21 @@ describe("paginate", () => {
 });
 
 describe("Sponsoren", () => {
-  it("liest die Logos aus assets/sponsors alphabetisch und rotiert", () => {
-    expect(sponsorIds()).toEqual(["heinz-kaiser", "hilpertshauser", "raiffeisen", "zueger"]);
-    expect([0, 1, 2, 3, 4].map((i) => sponsorAt(i).id)).toEqual(["heinz-kaiser", "hilpertshauser", "raiffeisen", "zueger", "heinz-kaiser"]);
-    expect(sponsorAt(1).ratio).toBeCloseTo(1200 / 350, 1);
-    expect(sponsorAt(3).name).toBe("Züger Frischkäse AG");
+  it("rotiert auf der Resultat-Slide in der festgelegten Reihenfolge", () => {
+    expect([0, 1, 2, 10, 11].map((i) => sponsorAt(i).id)).toEqual(["raiffeisen", "hilpertshauser", "hermann-jost", "heinz-kaiser", "raiffeisen"]);
+    expect(sponsorAt(5).name).toBe("Fobus Sicherheitstechnik AG");
+  });
+
+  it("hat für jeden Sponsor in den Listen ein Logo und einen Namen", () => {
+    const files = new Set(sponsorIds());
+    for (const id of [...RESULTS_SPONSOR_ROTATION, ...PREVIEW_SPONSORS]) {
+      expect(files.has(id), `Logo assets/sponsors/${id}.png`).toBe(true);
+      expect(SPONSORS[id], `Name für ${id}`).toBeTruthy();
+    }
+  });
+
+  it("zeigt in der Vorschau die vier Sponsoren des Bands", () => {
+    expect(allSponsors().map((s) => s.id)).toEqual(["heinz-kaiser", "hilpertshauser", "raiffeisen", "zueger"]);
   });
 });
 
@@ -105,10 +116,10 @@ describe("Job im einfachen Modus", () => {
 
   it("erstellt Sonntag 20:00 die Resultate mit dem aktuellen Sponsor", async () => {
     const { deps, store } = simple(SUNDAY_EVENING);
-    await store.setCounter(SPONSOR_COUNTER, 2);
+    await store.setCounter(SPONSOR_COUNTER, 0);
     const r = await runScheduled(deps);
     if (r.status !== "pending") throw new Error(r.status);
-    expect(r.run).toMatchObject({ kind: "results", weekend: "2026-11-07", sponsorIndex: 2 });
+    expect(r.run).toMatchObject({ kind: "results", weekend: "2026-11-07", sponsorIndex: 0 });
     expect(r.run.imageUrls).toEqual(["https://img.example/2026-11-07/run1/01-results.jpg"]);
     expect(r.run.caption).toContain("Präsentiert von Raiffeisenbank Regio Uzwil");
   });

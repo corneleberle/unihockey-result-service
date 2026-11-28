@@ -12,13 +12,42 @@ export const CLUB_ID = 35311;
 export type PostMode = "simple" | "detailed";
 export const POST_MODE: PostMode = "simple";
 
-/** Anzeigenamen für die Caption („Resultate präsentiert von …“), Schlüssel = Dateiname ohne Endung in assets/sponsors/ */
-export const SPONSOR_NAMES: Record<string, string> = {
+/**
+ * Sponsoren: Schlüssel = Dateiname ohne Endung in assets/sponsors/, Wert = Name für die Caption.
+ * Neuer Sponsor: `npm run import-logo -- <datei> <id>`, hier eintragen, in eine der Listen unten aufnehmen.
+ */
+export const SPONSORS: Record<string, string> = {
   raiffeisen: "Raiffeisenbank Regio Uzwil",
   hilpertshauser: "Hilpertshauser AG",
+  "hermann-jost": "Hermann Jost AG",
+  "willi-frehner": "Willi Frehner AG",
+  industriepark: "Industriepark.sg",
+  fobus: "Fobus Sicherheitstechnik AG",
+  vettiger: "Vettiger Metallbau AG",
+  scheiwiller: "Scheiwiller AG",
+  wagner: "Wagner Holzbau",
+  mobiliar: "die Mobiliar",
   "heinz-kaiser": "Heinz Kaiser AG",
   zueger: "Züger Frischkäse AG",
 };
+
+/** Resultat-Slide: pro veröffentlichtem Beitrag der nächste Sponsor, in dieser Reihenfolge (Entscheid 28.11.2026). */
+export const RESULTS_SPONSOR_ROTATION: readonly string[] = [
+  "raiffeisen",
+  "hilpertshauser",
+  "hermann-jost",
+  "willi-frehner",
+  "industriepark",
+  "fobus",
+  "vettiger",
+  "scheiwiller",
+  "wagner",
+  "mobiliar",
+  "heinz-kaiser",
+];
+
+/** Weekend-Vorschau: diese Sponsoren stehen gemeinsam im Band unten. */
+export const PREVIEW_SPONSORS: readonly string[] = ["heinz-kaiser", "hilpertshauser", "raiffeisen", "zueger"];
 
 /** Kategorie bestimmt die Darstellung im Karussell (siehe CLAUDE.md, Karussell-Struktur). */
 export type TeamCategory = "herren" | "junioren";

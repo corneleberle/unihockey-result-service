@@ -169,16 +169,22 @@ function PreviewCenter({ row, height }: { row: PreviewRow; height: number }) {
   );
 }
 
+/**
+ * Resultat: eigene Zahl rechtsbündig, „VS“ in fester Spalte, Gegnerzahl linksbündig →
+ * „VS“ steht in allen Zeilen exakt untereinander (Mitte des weissen Felds).
+ */
 function ResultCenter({ row, height }: { row: ResultRow; height: number }) {
   const size = Math.min(92, height * 0.72);
+  const vsW = size * 0.75;
+  const scoreW = (CENTER_W - vsW) / 2 - 20;
   return (
-    <div style={{ display: "flex", alignItems: "center", gap: 18, fontFamily: FONTS.display, color: COLORS.dark, paddingTop: 6 }}>
-      <div style={{ fontSize: size, lineHeight: 1 }}>{String(row.ownScore)}</div>
-      <div style={{ display: "flex", flexDirection: "column", alignItems: "center" }}>
+    <div style={{ display: "flex", alignItems: "center", width: CENTER_W, justifyContent: "center", fontFamily: FONTS.display, color: COLORS.dark, paddingTop: 6 }}>
+      <div style={{ display: "flex", justifyContent: "flex-end", width: scoreW, fontSize: size, lineHeight: 1 }}>{String(row.ownScore)}</div>
+      <div style={{ display: "flex", flexDirection: "column", alignItems: "center", width: vsW }}>
         <div style={{ fontSize: size * 0.38, color: COLORS.red, lineHeight: 1 }}>VS</div>
         {row.decision ? <div style={{ fontSize: size * 0.26, color: COLORS.dark, opacity: 0.6, lineHeight: 1 }}>{row.decision.toUpperCase()}</div> : null}
       </div>
-      <div style={{ fontSize: size, lineHeight: 1 }}>{String(row.opponentScore)}</div>
+      <div style={{ display: "flex", justifyContent: "flex-start", width: scoreW, fontSize: size, lineHeight: 1 }}>{String(row.opponentScore)}</div>
     </div>
   );
 }

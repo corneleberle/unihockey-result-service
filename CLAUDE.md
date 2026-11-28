@@ -20,12 +20,17 @@ sind **deaktiviert, nicht gelöscht** (`"detailed"` schaltet sie wieder ein, Cod
 - Gestaltung in Penguins-CI (Rot, Textur, Diagonalstreifen, Anthrazit, Bebas Neue). Aufbau „eine Zeile pro Spiel“,
   aber bewusst **ohne Rundungen**: Zeilen als Parallelogramme mit schrägen Kanten, weisses Mittelstück
   (nicht wie das Design von UHCevi Gossau, das als Inspiration diente).
-- **Sponsoren-Rotation** auf der Resultat-Slide: alle PNGs in `assets/sponsors/` alphabetisch, pro veröffentlichtem
-  Resultatbeitrag das nächste (Zähler `sponsor` in Postgres-Tabelle `counters`, rückt erst nach dem Publish weiter;
-  verworfene Vorschauen verbrauchen keinen Sponsor). Name für die Caption in `SPONSOR_NAMES` (`config.ts`).
-  Neuer Sponsor = PNG in `assets/sponsors/` (weisse Ränder wegschneiden) + Eintrag in `SPONSOR_NAMES`; Original nach
-  `docs/sponsor/`. Stand 28.11.2026: Heinz Kaiser AG, Hilpertshauser AG, Raiffeisenbank Regio Uzwil, Züger Frischkäse AG
-  (Rotation alphabetisch nach Dateiname: heinz-kaiser, hilpertshauser, raiffeisen, zueger).
+- **Sponsoren** (`src/config.ts`): `SPONSORS` (ID → Name für die Caption), Logos in `assets/sponsors/<id>.png`,
+  Originale in `docs/sponsor/`. Neuer Sponsor: `npm run import-logo -- <datei> <id> [schwelle]` (schneidet Rand weg,
+  behält Transparenz), Namen eintragen, in eine Liste aufnehmen. Ein Test prüft, dass jede ID Logo und Namen hat.
+  - **Resultat-Slide:** pro veröffentlichtem Beitrag der nächste aus `RESULTS_SPONSOR_ROTATION`, in festgelegter
+    Reihenfolge (Entscheid 28.11.2026): Raiffeisenbank Regio Uzwil, Hilpertshauser AG, Hermann Jost AG, Willi Frehner AG,
+    Industriepark.sg, Fobus Sicherheitstechnik AG, Vettiger Metallbau AG, Scheiwiller AG, Wagner Holzbau, die Mobiliar,
+    Heinz Kaiser AG. Zähler `sponsor` in Postgres-Tabelle `counters`, rückt erst nach dem Publish weiter.
+  - **Weekend-Vorschau:** `PREVIEW_SPONSORS` gemeinsam im Band unten: Heinz Kaiser AG, Hilpertshauser AG,
+    Raiffeisenbank Regio Uzwil, Züger Frischkäse AG.
+  - Fobus-Logo ist eine Visitenkarte im Hochformat → nur der Teil „fobus Sicherheitstechnik AG“ ausgeschnitten.
+- Resultat-Zeile: eigene Zahl rechtsbündig, „VS“ in fester Spalte, Gegnerzahl linksbündig → „VS“ exakt untereinander.
 - Freigabe per Mail für **beide** Beiträge. Idempotenz pro Wochenende **und Beitragsart** (`runs.kind`).
   Nur Resultate markieren Spiele als gepostet; die Vorschau „verbraucht“ keine Spiele.
 - Code: `src/weekend-posts.ts` (Daten, View-Modelle, Captions), `src/templates/WeekendPosts.tsx`, `src/sponsors.ts`.

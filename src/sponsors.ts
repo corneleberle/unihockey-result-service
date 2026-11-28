@@ -1,9 +1,9 @@
 import { assetBytes, assetDataUri, listAssets, pngSize } from "./assets.js";
-import { SPONSOR_NAMES } from "./config.js";
+import { PREVIEW_SPONSORS, RESULTS_SPONSOR_ROTATION, SPONSORS } from "./config.js";
 
 /**
- * Sponsoren für die Resultat-Slide: alle PNGs in assets/sponsors/, alphabetisch.
- * Pro veröffentlichtem Resultatbeitrag kommt das nächste Logo an die Reihe (Zähler in Postgres).
+ * Sponsoren: Logos in assets/sponsors/, Namen und Listen in config.ts.
+ * Resultat-Slide: pro veröffentlichtem Beitrag der nächste aus RESULTS_SPONSOR_ROTATION (Zähler in Postgres).
  */
 export interface Sponsor {
   /** Dateiname ohne Endung, z. B. „raiffeisen“ */
@@ -14,22 +14,29 @@ export interface Sponsor {
   ratio: number;
 }
 
+/** Logo-Dateien in assets/sponsors/ (ohne Endung). */
 export function sponsorIds(): string[] {
   return listAssets("sponsors")
     .filter((f) => f.endsWith(".png"))
     .map((f) => f.replace(/^sponsors\//, "").replace(/\.png$/, ""));
 }
 
-export function sponsorAt(index: number): Sponsor {
-  const ids = sponsorIds();
-  if (ids.length === 0) throw new Error("Keine Sponsorenlogos in assets/sponsors/");
-  const id = ids[((index % ids.length) + ids.length) % ids.length]!;
+export function sponsor(id: string): Sponsor {
+  const name = SPONSORS[id];
+  if (!name) throw new Error(`Sponsor ${id} fehlt in SPONSORS (config.ts)`);
   const file = `sponsors/${id}.png`;
   const { width, height } = pngSize(assetBytes(file));
-  return { id, name: SPONSOR_NAMES[id] ?? id, logo: assetDataUri(file), ratio: width / height };
+  return { id, name, logo: assetDataUri(file), ratio: width / height };
 }
 
-/** Alle Sponsoren in fester (alphabetischer) Reihenfolge, z. B. für das Sponsorenband der Weekend-Vorschau. */
+/** Sponsor der Resultat-Slide für einen Zählerstand (läuft im Kreis durch RESULTS_SPONSOR_ROTATION). */
+export function sponsorAt(index: number): Sponsor {
+  const list = RESULTS_SPONSOR_ROTATION;
+  if (list.length === 0) throw new Error("RESULTS_SPONSOR_ROTATION ist leer");
+  return sponsor(list[((index % list.length) + list.length) % list.length]!);
+}
+
+/** Sponsoren für das Band der Weekend-Vorschau. */
 export function allSponsors(): Sponsor[] {
-  return sponsorIds().map((_, i) => sponsorAt(i));
+  return PREVIEW_SPONSORS.map(sponsor);
 }
