@@ -1,5 +1,5 @@
 import type { GoalsSlide, GoalView } from "../slides.js";
-import { BAR_HEIGHT, Frame, Header, LeagueBar, STRIPES_WIDTH } from "./components.js";
+import { BAR_HEIGHT, fitFontSize, Frame, Header, LeagueBar, STRIPES_WIDTH } from "./components.js";
 import { COLORS, FONTS, SIZE } from "./theme.js";
 
 const TOP = 270;
@@ -43,6 +43,7 @@ export function Goals({ slide }: { slide: GoalsSlide }) {
   const gap = 40;
   const colWidth = (totalWidth - gap * (columns - 1)) / columns;
   const rowHeight = Math.min(84, (BOTTOM - TOP) / perColumn);
+  const matchup = `${slide.ownName} – ${slide.opponentName}`.toUpperCase();
   const font = goalFont(slide.goals, colWidth, rowHeight);
   const cols = Array.from({ length: columns }, (_, i) => slide.goals.slice(i * perColumn, (i + 1) * perColumn));
 
@@ -51,12 +52,11 @@ export function Goals({ slide }: { slide: GoalsSlide }) {
       <Header
         title="TORE"
         right={
-          <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-end", paddingBottom: 8 }}>
-            <div style={{ fontFamily: FONTS.display, fontSize: 64, lineHeight: 1 }}>
-              {`${slide.ownName} ${slide.ownScore}-${slide.opponentScore} ${slide.opponentName}`}
-            </div>
+          <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-end", paddingBottom: 8, width: 540 }}>
+            <div style={{ fontFamily: FONTS.display, fontSize: 84, lineHeight: 1 }}>{`${slide.ownScore}-${slide.opponentScore}`}</div>
+            <div style={{ fontFamily: FONTS.display, fontSize: fitFontSize(matchup, 540, 40), lineHeight: 1, whiteSpace: "nowrap" }}>{matchup}</div>
             {slide.decision ? (
-              <div style={{ fontWeight: 600, fontSize: 30, color: COLORS.muted }}>
+              <div style={{ fontWeight: 600, fontSize: 28, color: COLORS.muted, marginTop: 4 }}>
                 {slide.decision === "n.V." ? "NACH VERLÄNGERUNG" : "NACH PENALTYSCHIESSEN"}
               </div>
             ) : null}

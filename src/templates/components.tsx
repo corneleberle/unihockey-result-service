@@ -11,6 +11,43 @@ export function fitFontSize(text: string, maxWidth: number, maxSize: number, em 
   return Math.max(12, Math.min(maxSize, Math.floor(maxWidth / Math.max(width, 0.01))));
 }
 
+/** Text auf Zeilen umbrechen (Wortgrenzen), mit geschätzter Breite wie fitFontSize. */
+export function wrapLines(text: string, maxWidth: number, size: number, em = 0.4): string[] {
+  const lines: string[] = [];
+  let line = "";
+  for (const word of text.split(/\s+/)) {
+    const candidate = line ? `${line} ${word}` : word;
+    if (line && candidate.length * em * size > maxWidth) {
+      lines.push(line);
+      line = word;
+    } else {
+      line = candidate;
+    }
+  }
+  if (line) lines.push(line);
+  return lines;
+}
+
+/**
+ * Schriftgrösse und Zeilen für einen Namen: einzeilig, solange die Schrift höchstens auf
+ * `minRatio` × maxSize schrumpft, sonst auf bis zu `maxLines` Zeilen (Grösse ≤ maxLineSize).
+ * Bebas Neue misst gemessen ≈ 0.36 em pro Grossbuchstabe.
+ */
+export function fitLines(
+  text: string,
+  maxWidth: number,
+  maxSize: number,
+  { maxLines = 2, maxLineSize = maxSize, minSize = 24, minRatio = 0.75, em = 0.36 } = {},
+): { size: number; lines: string[] } {
+  const single = Math.min(maxSize, Math.floor(maxWidth / (text.length * em)));
+  if (maxLines === 1 || single >= maxSize * minRatio) return { size: Math.max(minSize, single), lines: [text] };
+  for (let size = maxLineSize; size > minSize; size -= 2) {
+    const lines = wrapLines(text, maxWidth, size, em);
+    if (lines.length <= maxLines && lines.every((l) => l.length * em * size <= maxWidth)) return { size, lines };
+  }
+  return { size: Math.max(minSize, single), lines: [text] };
+}
+
 /** Rot-weisse Diagonalstreifen am linken Rand, steil von links oben nach rechts unten (wie Referenz). */
 export function Stripes({ width = STRIPES_WIDTH, height = SIZE }: { width?: number; height?: number }) {
   const period = 240;

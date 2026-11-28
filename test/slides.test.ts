@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { finalScoreSlide, formatDate, formatWeekend, goalsSlide, juniorsSlides, shortName, type GameData } from "../src/slides.js";
+import { finalScoreSlide, formatDate, formatWeekend, goalsSlide, juniorsSlides, displayName, type GameData } from "../src/slides.js";
 import { mapGameDetail, mapGameListPage, mapGameSummary } from "../src/swissunihockey.js";
 import { FETCHED_AT, fixture } from "./helpers.js";
 
@@ -15,17 +15,9 @@ function game(id: number): GameData {
   };
 }
 
-describe("shortName", () => {
-  it.each([
-    ["UHC Löwen Bürglen", "BÜRGLEN"],
-    ["UHC Naters-Brig", "NATERS-BRIG"],
-    ["UHC Jonschwil Vipers", "VIPERS"],
-    ["WASA St. Gallen II", "ST. GALLEN"],
-    ["UHCevi Gossau II", "GOSSAU"],
-    ["unihockey erlen I", "ERLEN"],
-    ["Traktor Buchberg-Rüdl.", "BUCHBERG-RÜDLINGEN"],
-  ])("%s → %s", (name, expected) => {
-    expect(shortName(name)).toBe(expected);
+describe("displayName", () => {
+  it("übernimmt den vollständigen Namen und normalisiert Leerzeichen", () => {
+    expect(displayName("UHC  Löwen Bürglen ")).toBe("UHC Löwen Bürglen");
   });
 });
 
@@ -45,8 +37,8 @@ describe("finalScoreSlide", () => {
     const s = finalScoreSlide(game(1104022));
     expect(s).toMatchObject({
       league: "HERREN 1. LIGA",
-      own: { name: "PENGUINS", logo: "own" },
-      opponent: { name: "BÜRGLEN", logo: "opp" },
+      own: { name: "UHC F.P. Niederwil", logo: "own" },
+      opponent: { name: "UHC Löwen Bürglen", logo: "opp" },
       ownScore: 7,
       opponentScore: 6,
       date: "SO 08.11.2026",
@@ -101,7 +93,7 @@ describe("juniorsSlides", () => {
     const slides = juniorsSlides(junior(9), { saturday: "2026-11-14", sunday: "2026-11-15" });
     expect(slides.map((s) => s.results.length)).toEqual([5, 4]);
     expect(slides[0]).toMatchObject({ page: 1, pages: 2, weekend: "14./15.11.2026" });
-    expect(slides[0]!.results[0]).toMatchObject({ category: "JUNIOREN D", opponent: "BÜRGLEN", ownScore: 7, opponentScore: 6 });
+    expect(slides[0]!.results[0]).toMatchObject({ category: "JUNIOREN D", opponent: "UHC Löwen Bürglen", ownScore: 7, opponentScore: 6 });
   });
 
   it("enthält keine Spielernamen", () => {

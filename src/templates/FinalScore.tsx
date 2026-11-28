@@ -1,6 +1,6 @@
 import { ASSETS } from "../assets.js";
 import type { FinalScoreSlide } from "../slides.js";
-import { BAR_HEIGHT, Distressed, fitFontSize, Frame, LeagueBar, LogoTile, SponsorBand, STRIPES_WIDTH } from "./components.js";
+import { BAR_HEIGHT, Distressed, fitFontSize, fitLines, Frame, LeagueBar, LogoTile, SponsorBand, STRIPES_WIDTH, wrapLines } from "./components.js";
 import { COLORS, FONTS, SIZE } from "./theme.js";
 
 const PANEL_RIGHT = 540;
@@ -23,8 +23,11 @@ function InfoLine({ text, size, muted }: { text: string; size: number; muted?: b
 
 export function FinalScore({ slide }: { slide: FinalScoreSlide }) {
   const colWidth = RIGHT_WIDTH / 2 - 20;
-  const scoreSize = Math.max(String(slide.ownScore).length, String(slide.opponentScore).length) > 1 ? 230 : 280;
-  const nameSize = Math.min(fitFontSize(slide.own.name, colWidth, 70), fitFontSize(slide.opponent.name, colWidth, 70));
+  const scoreSize = Math.max(String(slide.ownScore).length, String(slide.opponentScore).length) > 1 ? 220 : 250;
+  // Beide Namen gleich gross, je max. zwei Zeilen
+  const fit = (name: string) => fitLines(name.toUpperCase(), colWidth, 56, { minRatio: 0.85 });
+  const nameSize = Math.min(fit(slide.own.name).size, fit(slide.opponent.name).size);
+  const nameLines = (name: string) => wrapLines(name.toUpperCase(), colWidth, nameSize, 0.36);
   const extra = [
     slide.periods.length > 1 ? `(${slide.periods.map(([a, b]) => `${a}:${b}`).join(", ")})` : null,
     slide.decision,
@@ -51,7 +54,7 @@ export function FinalScore({ slide }: { slide: FinalScoreSlide }) {
         <div style={{ display: "flex", alignItems: "center", marginTop: 120, gap: 22 }}>
           <LogoTile src={slide.own.logo} size={180} label={slide.own.name} />
           <Distressed on="dark" offset={[300, 200]}>
-            <div style={{ fontFamily: FONTS.display, fontSize: 72, color: COLORS.white, lineHeight: 1, paddingTop: 8 }}>VS</div>
+            <div style={{ fontFamily: FONTS.display, fontSize: 64, color: COLORS.white, lineHeight: 1, padding: "8px 8px 0" }}>VS</div>
           </Distressed>
           <LogoTile src={slide.opponent.logo} size={180} label={slide.opponent.name} />
         </div>
@@ -116,7 +119,13 @@ export function FinalScore({ slide }: { slide: FinalScoreSlide }) {
                 <div style={{ fontFamily: FONTS.display, fontSize: scoreSize, lineHeight: 0.8, paddingTop: scoreSize * 0.1 }}>
                   {String(score)}
                 </div>
-                <div style={{ fontFamily: FONTS.display, fontSize: nameSize, lineHeight: 1, marginTop: 6 }}>{String(name)}</div>
+                <div style={{ display: "flex", flexDirection: "column", alignItems: "center", marginTop: 8 }}>
+                  {nameLines(String(name)).map((line, j) => (
+                    <div key={j} style={{ fontFamily: FONTS.display, fontSize: nameSize, lineHeight: 0.95 }}>
+                      {line}
+                    </div>
+                  ))}
+                </div>
               </div>
             ))}
             <div

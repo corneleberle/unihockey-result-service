@@ -1,5 +1,5 @@
 import type { JuniorResultView, JuniorsSlide } from "../slides.js";
-import { Frame, Header, SponsorBand, STRIPES_WIDTH, fitFontSize } from "./components.js";
+import { Frame, Header, SponsorBand, STRIPES_WIDTH, fitLines } from "./components.js";
 import { COLORS, FONTS, SIZE } from "./theme.js";
 
 const TOP = 270;
@@ -18,12 +18,19 @@ function Row({ r, height }: { r: JuniorResultView; height: number }) {
   const o = outcome(r);
   const font = Math.min(56, height * 0.6);
   const opponentWidth = WIDTH - 260 - 200 - 40;
+  const name = fitLines(r.opponent.toUpperCase(), opponentWidth - 62, font, { maxLines: height > 80 ? 2 : 1, maxLineSize: 36, minSize: 28, em: 0.38 });
   return (
     <div style={{ display: "flex", alignItems: "center", height, borderBottom: "2px solid rgba(255,255,255,0.25)" }}>
       <div style={{ width: 260, fontFamily: FONTS.display, fontSize: font * 0.72, color: COLORS.muted, paddingTop: 4 }}>{r.category}</div>
-      <div style={{ display: "flex", width: opponentWidth, fontFamily: FONTS.display, fontSize: Math.min(font, fitFontSize(`VS ${r.opponent}`, opponentWidth, font)), paddingTop: 4 }}>
-        <span style={{ color: COLORS.muted, marginRight: 14 }}>{r.home ? "VS" : "@"}</span>
-        {r.opponent}
+      <div style={{ display: "flex", alignItems: "center", width: opponentWidth }}>
+        <div style={{ width: 62, fontFamily: FONTS.display, fontSize: font * 0.8, color: COLORS.muted, paddingTop: 4 }}>{r.home ? "VS" : "@"}</div>
+        <div style={{ display: "flex", flexDirection: "column", fontFamily: FONTS.display, paddingTop: 4 }}>
+          {name.lines.map((line, i) => (
+            <div key={i} style={{ fontSize: name.size, lineHeight: 0.95, whiteSpace: "nowrap" }}>
+              {line}
+            </div>
+          ))}
+        </div>
       </div>
       <div
         style={{

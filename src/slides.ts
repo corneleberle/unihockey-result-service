@@ -4,10 +4,8 @@ import type { Decision, GameDetail, GameListItem, GameSummary, Ranking, Score, S
 
 /**
  * View-Modelle für die Templates. Alles aus Sicht der Penguins: eigenes Team immer zuerst
- * (wie im Referenzbild „7–6 PENGUINS BÜRGLEN“, obwohl auswärts 6:7).
+ * (wie im Referenzbild „7–6 Penguins Bürglen“, obwohl auswärts 6:7). Teamnamen vollständig.
  */
-
-export const OWN_SHORT_NAME = "PENGUINS";
 
 export interface TeamView {
   name: string;
@@ -93,23 +91,9 @@ export type Slide = FinalScoreSlide | GoalsSlide | TableSlide | JuniorsSlide;
 
 // ---------------------------------------------------------------------------
 
-const ROMAN_SUFFIX = /\s+(I|II|III|IV|V|VI)$/;
-const NAME_OVERRIDES: Record<string, string> = {
-  // Gegnernamen, die mit der Heuristik unschön werden, hier von Hand kürzen.
-  "Traktor Buchberg-Rüdl.": "BUCHBERG-RÜDLINGEN",
-  "I. M. Davos-Klosters": "DAVOS-KLOSTERS",
-};
-
-/** Kurzname für Gegner: letztes Wort ohne römische Ziffer, z. B. „UHC Löwen Bürglen“ → „BÜRGLEN“. */
-export function shortName(name: string): string {
-  const override = NAME_OVERRIDES[name];
-  if (override) return override;
-  const words = name.replace(ROMAN_SUFFIX, "").trim().split(/\s+/);
-  const last = words.at(-1) ?? name;
-  // „St. Gallen“, „St. Moritz“: Abkürzung davor mitnehmen
-  const prev = words.at(-2);
-  const result = prev && words.length > 1 && /^(St\.|Ste\.)$/i.test(prev) ? `${prev} ${last}` : last;
-  return result.toUpperCase();
+/** Vollständiger Teamname wie von der API, Leerzeichen normalisiert, z. B. „UHC Löwen Bürglen“. */
+export function displayName(name: string): string {
+  return name.replace(/\s+/g, " ").trim();
 }
 
 const WEEKDAYS = ["MO", "DI", "MI", "DO", "FR", "SA", "SO"];
@@ -184,8 +168,8 @@ export function finalScoreSlide(g: GameData): FinalScoreSlide {
     kind: "final",
     gameId: detail.id,
     league: leagueLabel(ownTeam(detail, side), listItem.league),
-    own: { name: OWN_SHORT_NAME, logo: g.ownLogo },
-    opponent: { name: shortName(opp.name), logo: g.opponentLogo },
+    own: { name: displayName(detail[side].name), logo: g.ownLogo },
+    opponent: { name: displayName(opp.name), logo: g.opponentLogo },
     ownScore,
     opponentScore,
     periods: trimPeriods(detail.result.periods, detail.result.score).map((p) => flip(p, side)),
@@ -255,7 +239,7 @@ export function juniorsSlides(games: GameData[], weekend: { saturday: string; su
         order: team?.order ?? 99,
         view: {
           category: (team?.label ?? g.listItem.league).toUpperCase(),
-          opponent: shortName(side === "home" ? g.detail.away.name : g.detail.home.name),
+          opponent: displayName(side === "home" ? g.detail.away.name : g.detail.home.name),
           ownScore: final.ownScore,
           opponentScore: final.opponentScore,
           decision: final.decision,

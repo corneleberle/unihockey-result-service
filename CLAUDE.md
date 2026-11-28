@@ -137,8 +137,8 @@ Umsetzung (Phase 3, 28.11.2026):
 - Überschriften deutsch („TORE“, „TABELLE“, „JUNIOREN“), nur „FINAL SCORE“ wie in der Referenz englisch.
 - Linke Spalte der Final-Score-Slide: Logos auf weissen Kacheln (dunkle Logos bleiben sichtbar), Sponsorenband leicht schräg,
   darunter Datum, Zeit, Halle, Ort. Gegnerlogos von der API, eigenes Logo aus `assets/logos/penguins.png`.
-- Gegner-Kurzname: letztes Wort ohne römische Ziffer („UHC Löwen Bürglen“ → „BÜRGLEN“, „WASA St. Gallen II“ → „ST. GALLEN“);
-  Ausnahmen in `NAME_OVERRIDES` (`src/slides.ts`).
+- Teamnamen immer vollständig wie von der API („UHC F.P. Niederwil“, „UHC Löwen Bürglen“), keine Kurznamen (Entscheid).
+  Lange Namen werden auf zwei Zeilen umgebrochen bzw. verkleinert (`fitLines` in `components.tsx`, Bebas ≈ 0.36–0.38 em).
 - Kleinfeld: leerer dritter Abschnitt („0:0“) wird bei den Drittelresultaten weggelassen, wenn der Rest das Resultat ergibt.
 - Unbekannte Torschützen („???“) erscheinen als „–“. Keine Torschützen → keine Tore-Slide.
 - Junioren-Slide: Kategorie, „VS“ (Heim) bzw. „@“ (auswärts) + Gegner, Resultat-Kachel (weiss = Sieg, dunkel = Niederlage,
