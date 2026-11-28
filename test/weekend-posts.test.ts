@@ -68,12 +68,13 @@ describe("Resultate", () => {
 });
 
 describe("paginate", () => {
-  it("verteilt gleichmässig, max. 6 pro Slide", () => {
+  it("alle Spiele auf eine Slide bis 12, erst darüber gleichmässig verteilt", () => {
     const n = (k: number) => paginate(Array.from({ length: k }, (_, i) => i)).map((p) => p.length);
     expect(n(0)).toEqual([]);
     expect(n(6)).toEqual([6]);
-    expect(n(7)).toEqual([4, 3]);
-    expect(n(13)).toEqual([5, 5, 3]);
+    expect(n(11)).toEqual([11]);
+    expect(n(12)).toEqual([12]);
+    expect(n(13)).toEqual([7, 6]);
   });
 });
 

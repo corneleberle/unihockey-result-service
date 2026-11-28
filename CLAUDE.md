@@ -14,7 +14,9 @@ sind **deaktiviert, nicht gelöscht** (`"detailed"` schaltet sie wieder ein, Cod
 | Samstag 08:00 | **Weekend-Vorschau** | alle Spiele Sa+So (ohne abgesagte): Team · Halle, Ort / VS bzw. @ / Tag + Zeit · Gegner, Vereinslogo unten |
 | Sonntag 20:00 | **Resultate** | alle Spiele mit Schlussresultat: Team · Resultat aus Penguins-Sicht · Gegner, Sponsor unten |
 
-- Format **4:5 (1080×1350)**, max. 6 Spiele pro Slide, mehr → gleichmässig auf mehrere Slides („1/2“) verteilt.
+- Format **4:5 (1080×1350)**, **je eine Slide** für Vorschau und Resultate (Entscheid 28.11.2026). Ab 7 Spielen
+  kompaktes Layout (einzeiliger Titel, kleinere Fusszeile, Ort/Zeit/VS zweizeilig). Getestet bis 11 Spiele
+  (Saison-Maximum 26./27.9.); erst ab 13 Spielen entsteht als Notlösung eine zweite Slide.
 - Gestaltung in Penguins-CI (Rot, Textur, Diagonalstreifen, Anthrazit, Bebas Neue). Aufbau „eine Zeile pro Spiel“,
   aber bewusst **ohne Rundungen**: Zeilen als Parallelogramme mit schrägen Kanten, weisses Mittelstück
   (nicht wie das Design von UHCevi Gossau, das als Inspiration diente).

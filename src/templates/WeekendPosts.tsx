@@ -16,13 +16,38 @@ const RIGHT = 40;
 const ROW_W = W - LEFT - RIGHT;
 const CENTER_W = 380;
 const SIDE_W = (ROW_W - CENTER_W) / 2;
-const ROWS_TOP = 405;
-/** Platz unter den Zeilen (Vereinslogo bzw. Sponsorenband) */
-const FOOTER = 260;
 
-function Title({ lines, size }: { lines: string[]; size: number }) {
+/**
+ * Layout je nach Anzahl Spiele: bis 6 grosszügig, darüber kompakt (einzeiliger Titel, kleinere Fusszeile,
+ * engere Zeilen), damit bis 12 Spiele auf eine Slide passen.
+ */
+interface Layout {
+  dense: boolean;
+  titleSize: number;
+  titleTop: number;
+  subtitleTop: number;
+  rowsTop: number;
+  /** Platz unter den Zeilen (Vereinslogo bzw. Sponsorenband) */
+  footer: number;
+  gap: number;
+  rowHeight: number;
+}
+
+function layout(n: number, kind: "preview" | "results"): Layout {
+  const dense = n > 6;
+  const base = dense
+    ? { titleSize: 120, titleTop: 50, subtitleTop: kind === "preview" ? 168 : 168, rowsTop: 235, footer: kind === "preview" ? 150 : 165, gap: 12 }
+    : kind === "preview"
+      ? { titleSize: 150, titleTop: 70, subtitleTop: 328, rowsTop: 405, footer: 260, gap: 20 }
+      : { titleSize: 190, titleTop: 70, subtitleTop: 268, rowsTop: 405, footer: 260, gap: 20 };
+  const area = H - base.rowsTop - base.footer;
+  const rowHeight = Math.min(140, Math.floor((area - (n - 1) * base.gap) / Math.max(n, 1)));
+  return { dense, ...base, rowHeight };
+}
+
+function Title({ lines, size, top }: { lines: string[]; size: number; top: number }) {
   return (
-    <Distressed offset={[140, 60]} style={{ position: "absolute", left: LEFT, width: ROW_W, top: 70, justifyContent: "center" }}>
+    <Distressed offset={[140, 60]} style={{ position: "absolute", left: LEFT, width: ROW_W, top, justifyContent: "center" }}>
       <div style={{ display: "flex", flexDirection: "column", alignItems: "center", width: ROW_W, fontFamily: FONTS.display, fontSize: size, lineHeight: 0.85, paddingTop: size * 0.1, color: COLORS.white }}>
         {lines.map((l, i) => (
           <div key={i}>{l}</div>
@@ -32,9 +57,9 @@ function Title({ lines, size }: { lines: string[]; size: number }) {
   );
 }
 
-function Subtitle({ text, top }: { text: string; top: number }) {
+function Subtitle({ text, top, size = 46 }: { text: string; top: number; size?: number }) {
   return (
-    <div style={{ position: "absolute", left: LEFT, width: ROW_W, top, display: "flex", justifyContent: "center", fontFamily: FONTS.display, fontSize: 46, color: COLORS.white, letterSpacing: 3 }}>
+    <div style={{ position: "absolute", left: LEFT, width: ROW_W, top, display: "flex", justifyContent: "center", fontFamily: FONTS.display, fontSize: size, color: COLORS.white, letterSpacing: 3 }}>
       {text}
     </div>
   );
@@ -51,21 +76,21 @@ function PageBadge({ page, pages }: { page: number; pages: number }) {
 
 /** Text in einer Seitenspalte: Grossbuchstaben, gesperrt, bis zwei Zeilen. */
 function SideText({ text, height, inset, side }: { text: string; height: number; inset: number; side: "left" | "right" }) {
-  const max = Math.min(44, height * 0.36);
+  const max = Math.min(44, height * 0.4);
   // Abstand zu den schrägen Kanten; Teambezeichnung links möglichst einzeilig
   const fit = fitLines(text.toUpperCase(), SIDE_W - inset - 40, max, {
     maxLines: 2,
-    maxLineSize: Math.floor(height * 0.33),
-    minSize: 22,
+    maxLineSize: Math.floor(height * 0.36),
+    minSize: height < 80 ? 16 : 22,
     minRatio: side === "left" ? 0.7 : 0.85,
     em: 0.42,
   });
   // rechte Spalte: beide Kanten schräg (Mittelstück und Zeilenende) → beidseitig Abstand
   const padding = side === "left" ? `0 ${inset / 3}px 0 ${inset}px` : `0 ${inset * 0.8}px`;
   return (
-    <div style={{ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", width: SIDE_W, height, padding, fontFamily: FONTS.display, color: COLORS.white, letterSpacing: 3 }}>
+    <div style={{ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", width: SIDE_W, height, padding, fontFamily: FONTS.display, color: COLORS.white, letterSpacing: height < 80 ? 2 : 3 }}>
       {fit.lines.map((l, i) => (
-        <div key={i} style={{ fontSize: fit.size, lineHeight: 1, whiteSpace: "nowrap", paddingTop: 3 }}>
+        <div key={i} style={{ fontSize: fit.size, lineHeight: 1, whiteSpace: "nowrap", paddingTop: 2 }}>
           {l}
         </div>
       ))}
@@ -103,28 +128,40 @@ function Row({ left, center, right, height }: { left: string; center: ReactNode;
   );
 }
 
-function rowHeight(n: number): number {
-  const area = H - ROWS_TOP - FOOTER;
-  return Math.min(140, Math.floor((area - (n - 1) * 20) / Math.max(n, 1)));
-}
-
-function Rows({ children, n }: { children: ReactNode; n: number }) {
+function Rows({ children, l }: { children: ReactNode; l: Layout }) {
   return (
-    <div style={{ position: "absolute", left: LEFT, top: ROWS_TOP, width: ROW_W, height: H - ROWS_TOP - FOOTER, display: "flex", flexDirection: "column", justifyContent: "center", gap: 20 }}>
-      {n > 0 ? children : null}
+    <div style={{ position: "absolute", left: LEFT, top: l.rowsTop, width: ROW_W, height: H - l.rowsTop - l.footer, display: "flex", flexDirection: "column", justifyContent: "center", gap: l.gap }}>
+      {children}
     </div>
   );
 }
 
 function PreviewCenter({ row, height }: { row: PreviewRow; height: number }) {
   const place = [row.venue, row.city].filter(Boolean).join(", ").toUpperCase();
+  const when = `${row.day} ${row.time ?? ""}`.trim();
+  const vs = row.home ? "VS" : "@";
+  if (height < 100) {
+    // kompakt: Halle oben, darunter „SA 12:40 · VS“ in einer Zeile
+    const size = Math.round(height * 0.42);
+    return (
+      <>
+        <div style={{ fontFamily: FONTS.text, fontWeight: 600, fontSize: fitFontSize(place, CENTER_W - 70, Math.min(20, height * 0.26), 0.5), letterSpacing: 1, color: COLORS.dark, whiteSpace: "nowrap" }}>
+          {place}
+        </div>
+        <div style={{ display: "flex", alignItems: "baseline", gap: 14, fontFamily: FONTS.display, fontSize: size, lineHeight: 1, letterSpacing: 2, color: COLORS.dark, paddingTop: 2 }}>
+          <span>{when}</span>
+          <span style={{ color: COLORS.red }}>{vs}</span>
+        </div>
+      </>
+    );
+  }
   return (
     <>
       <div style={{ fontFamily: FONTS.text, fontWeight: 600, fontSize: fitFontSize(place, CENTER_W - 90, 24, 0.5), letterSpacing: 1.5, color: COLORS.dark, whiteSpace: "nowrap" }}>
         {place}
       </div>
-      <div style={{ fontFamily: FONTS.display, fontSize: height * 0.36, lineHeight: 1, color: COLORS.red, paddingTop: 4 }}>{row.home ? "VS" : "@"}</div>
-      <div style={{ fontFamily: FONTS.display, fontSize: 34, letterSpacing: 2, color: COLORS.dark }}>{`${row.day} ${row.time ?? ""}`.trim()}</div>
+      <div style={{ fontFamily: FONTS.display, fontSize: height * 0.36, lineHeight: 1, color: COLORS.red, paddingTop: 4 }}>{vs}</div>
+      <div style={{ fontFamily: FONTS.display, fontSize: 34, letterSpacing: 2, color: COLORS.dark }}>{when}</div>
     </>
   );
 }
@@ -144,21 +181,22 @@ function ResultCenter({ row, height }: { row: ResultRow; height: number }) {
 }
 
 export function WeekendPreview({ slide }: { slide: WeekendPreviewSlide }) {
-  const h = rowHeight(slide.rows.length);
+  const l = layout(slide.rows.length, "preview");
+  const logo = l.dense ? { w: 120, h: 90 } : { w: 190, h: 143 };
   return (
     <Frame height={H}>
-      <Title lines={["WEEKEND", "VORSCHAU"]} size={150} />
-      <Subtitle text={slide.weekend} top={328} />
+      <Title lines={l.dense ? ["WEEKEND VORSCHAU"] : ["WEEKEND", "VORSCHAU"]} size={l.titleSize} top={l.titleTop} />
+      <Subtitle text={slide.weekend} top={l.subtitleTop} size={l.dense ? 40 : 46} />
       <PageBadge page={slide.page} pages={slide.pages} />
-      <Rows n={slide.rows.length}>
+      <Rows l={l}>
         {slide.rows.map((r, i) => (
-          <Row key={i} left={r.category} center={<PreviewCenter row={r} height={h} />} right={r.opponent} height={h} />
+          <Row key={i} left={r.category} center={<PreviewCenter row={r} height={l.rowHeight} />} right={r.opponent} height={l.rowHeight} />
         ))}
       </Rows>
       {/* Vereinslogo unten */}
-      <div style={{ position: "absolute", left: STRIPES_WIDTH, width: W - STRIPES_WIDTH, bottom: 36, display: "flex", justifyContent: "center" }}>
-        <div style={{ display: "flex", background: COLORS.white, padding: 10 }}>
-          <img src={ASSETS.penguinsLogo()} width={190} height={143} />
+      <div style={{ position: "absolute", left: STRIPES_WIDTH, width: W - STRIPES_WIDTH, bottom: l.dense ? 24 : 36, display: "flex", justifyContent: "center" }}>
+        <div style={{ display: "flex", background: COLORS.white, padding: l.dense ? 6 : 10 }}>
+          <img src={ASSETS.penguinsLogo()} width={logo.w} height={logo.h} />
         </div>
       </div>
     </Frame>
@@ -166,24 +204,25 @@ export function WeekendPreview({ slide }: { slide: WeekendPreviewSlide }) {
 }
 
 export function Results({ slide }: { slide: ResultsSlide }) {
-  const h = rowHeight(slide.rows.length);
-  const logoH = 120;
+  const l = layout(slide.rows.length, "results");
+  const logoH = l.dense ? 80 : 120;
+  const band = l.dense ? 150 : 220;
   return (
     <Frame height={H}>
-      <Title lines={["RESULTATE"]} size={190} />
-      <Subtitle text={slide.weekend} top={268} />
+      <Title lines={["RESULTATE"]} size={l.titleSize} top={l.titleTop} />
+      <Subtitle text={slide.weekend} top={l.subtitleTop} size={l.dense ? 40 : 46} />
       {/* Vereinslogo klein oben links (nach dem Titel, damit die Textur des Titels nicht darüber liegt), Sponsor unten */}
-      <div style={{ position: "absolute", left: LEFT, top: 36, display: "flex", background: COLORS.white, padding: 6 }}>
-        <img src={ASSETS.penguinsLogo()} width={120} height={90} />
+      <div style={{ position: "absolute", left: LEFT, top: l.dense ? 30 : 36, display: "flex", background: COLORS.white, padding: 6 }}>
+        <img src={ASSETS.penguinsLogo()} width={l.dense ? 100 : 120} height={l.dense ? 75 : 90} />
       </div>
       <PageBadge page={slide.page} pages={slide.pages} />
-      <Rows n={slide.rows.length}>
+      <Rows l={l}>
         {slide.rows.map((r, i) => (
-          <Row key={i} left={r.category} center={<ResultCenter row={r} height={h} />} right={r.opponent} height={h} />
+          <Row key={i} left={r.category} center={<ResultCenter row={r} height={l.rowHeight} />} right={r.opponent} height={l.rowHeight} />
         ))}
       </Rows>
-      <div style={{ position: "absolute", left: STRIPES_WIDTH, bottom: 0, width: W - STRIPES_WIDTH, height: 220, background: COLORS.white, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 10 }}>
-        <div style={{ fontFamily: FONTS.text, fontWeight: 600, fontSize: 24, letterSpacing: 4, color: COLORS.dark }}>PRÄSENTIERT VON</div>
+      <div style={{ position: "absolute", left: STRIPES_WIDTH, bottom: 0, width: W - STRIPES_WIDTH, height: band, background: COLORS.white, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: l.dense ? 6 : 10 }}>
+        <div style={{ fontFamily: FONTS.text, fontWeight: 600, fontSize: l.dense ? 20 : 24, letterSpacing: 4, color: COLORS.dark }}>PRÄSENTIERT VON</div>
         <img src={slide.sponsor.logo} height={logoH} width={Math.min(620, logoH * slide.sponsor.ratio)} style={{ objectFit: "contain" }} />
       </div>
     </Frame>

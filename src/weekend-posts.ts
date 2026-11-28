@@ -8,11 +8,15 @@ import { selectWeekendGames, type Weekend } from "./weekend.js";
 
 /**
  * Einfache Beiträge (POST_MODE „simple“): Weekend-Vorschau (Samstag 08:00) und Resultate (Sonntag 20:00),
- * je eine Übersicht aller Spiele in Zeilen, 4:5. Bei vielen Spielen mehrere Slides („1/3“).
+ * je eine Übersicht aller Spiele in Zeilen auf einer Slide, 4:5.
  */
 
 export const PORTRAIT = { width: 1080, height: 1350 } as const;
-export const ROWS_PER_SLIDE = 6;
+/**
+ * Alle Spiele auf eine Slide (Entscheid 28.11.2026); Layout wird ab 7 Spielen kompakt.
+ * Saison 2026/27: max. 11 Spiele an einem Wochenende. Erst ab 13 Spielen gibt es als Notlösung eine zweite Slide.
+ */
+export const ROWS_PER_SLIDE = 12;
 
 export interface PreviewRow {
   /** z. B. „HERREN 1. LIGA“ */
