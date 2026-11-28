@@ -209,7 +209,12 @@ Entscheid (28.11.2026): **Alle Teams werden gepostet, aber abgestuft.**
   (`staticInstagramToken` im Job). Bei Verdacht im Business-Dashboard widerrufen. Der Postgres-Token-Weg mit
   Erneuerung bleibt im Code für die Instagram-Login-Variante.
 - `INSTAGRAM_USER_ID` = Instagram-Business-Konto-ID (IG_ID). Prüfen ohne zu posten: `npm run instagram-check`.
-- Quelle teils Erfahrungsberichte, Meta-Doku hinkt hinterher → Host/Version beim ersten Lesetest bestätigen.
+- **Bestätigt 28.11.2026 (Lesetest mit Test-Konto-Token):** Token beginnt mit `EAA…` (Facebook-Token),
+  `graph.facebook.com` antwortet, `graph.instagram.com` lehnt es ab („Cannot parse access token“). Meta meldet
+  API-Version **v27.0** (Default in `instagram.ts`). Dem Token fehlt `business_management` → Konten lassen sich
+  nicht auflisten, die numerische IG_ID muss von Hand gesetzt werden (nicht der Benutzername).
+- Test-Konto: `@uhcflyingpenguins_test`. Vereins-Token existiert, gehört **nicht** in `.env` (sonst landet es beim
+  `neon deploy` in den Secrets und ein Klick auf „Veröffentlichen“ postet auf dem Vereinskonto).
 
 Ursprünglicher Plan (zur Einordnung):
 

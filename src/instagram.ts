@@ -17,7 +17,7 @@ export const INSTAGRAM_BASE = "https://graph.instagram.com";
  */
 export const FACEBOOK_GRAPH_BASE = "https://graph.facebook.com";
 /** API-Version. Vor dem ersten echten Test gegen die Meta-Doku prüfen und ggf. anheben. */
-export const INSTAGRAM_API_VERSION = "v23.0";
+export const INSTAGRAM_API_VERSION = "v27.0";
 
 export const CAROUSEL_MIN = 2;
 export const CAROUSEL_MAX = 10;
