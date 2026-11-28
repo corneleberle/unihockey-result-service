@@ -34,8 +34,10 @@ Bewusst **nicht** verwenden: Playwright/Headless-Chromium und `sharp` (native Bi
 
 ```
 src/
+  config.ts           # Club-ID, Teams mit Kategorie (herren/junioren) und Reihenfolge
+  dates.ts            # Datum parsen (inkl. „heute“/„gestern“), Saison bestimmen
   swissunihockey.ts   # API-Abruf + Mapping auf eigene Typen (Zod)
-  weekend.ts          # Wochenend-Filter in Europe/Zurich
+  weekend.ts          # Wochenend-Filter in Europe/Zurich, Publikationsstunde
   templates/          # JSX-Slides für Satori
   render.ts           # Satori → resvg → JPEG
   storage.ts          # Upload Object Storage, öffentliche URLs
@@ -48,7 +50,11 @@ out/                  # Lokale Preview-Renderings (in .gitignore)
 neon.ts               # Neon-Konfiguration inkl. Schedule-Trigger
 ```
 
-Geplante Scripts: `npm run preview` (alle Slides aus Fixtures nach `out/` rendern), `npm test`.
+Scripts: `npm test`, `npm run typecheck`, `npm run weekend [-- yyyy-MM-dd]` (Spiele eines Wochenendes live aus der API).
+Geplant: `npm run preview` (alle Slides aus Fixtures nach `out/` rendern).
+
+Hinweis: npm 10.9 bricht bei `npm i vitest` mit „Cannot read properties of null (reading 'edgesOut')“ ab →
+Pakete mit `npx npm@11 i …` installieren.
 
 ## Datenquelle: Swiss Unihockey API
 
@@ -87,6 +93,9 @@ Eigenheiten (beim Mapping mit Zod beachten):
   Detail: `["6:7", "(1:3, 5:4, 0:0)"]` – bei KF erscheinen drei Abschnitte, auch wenn der dritte 0:0 ist.
 - Summary-Tore: `"Tore: 20. G. Peterer (N. Signer) 1:3. 25. …"` → Minute, Schütze, optional Assist in Klammern, Zwischenstand.
   Unbekannte Schützen als `???`. Zweiter Textteil kann `"Strafen: …"` sein. Bei Junioren D oft leer (nur Resultat).
+- Auch `/games/:id` liefert relative Daten („heute“), nicht nur die Liste → `parseApiDate` mit dem Abrufzeitpunkt.
+  Laufende Spiele: Liste `[""]`, Detail `["0:0*", …]` (Stern) → nicht final.
+- Anzahl Tore in der Summary = Summe des Resultats, wenn die Liste vollständig ist (taugt als Plausibilitätsprüfung).
 - Tabelle: Spalten Rg., Logo, Team, Sp, SoW, S, U, N, T, TD, PQ, P. `row.highlight` ist immer `false` →
   Penguins-Zeile über `row.data.team.id` erkennen.
 - Logos: PNG auf `swissunihockeysa.blob.core.windows.net/clublogos/…` (nicht mehr Cloudinary), ohne Auth abrufbar.

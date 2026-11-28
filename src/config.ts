@@ -1,0 +1,33 @@
+export const ZONE = "Europe/Zurich";
+
+export const API_BASE = "https://wc.swissunihockey.ch";
+
+export const CLUB_ID = 35311;
+
+/** Kategorie bestimmt die Darstellung im Karussell (siehe CLAUDE.md, Karussell-Struktur). */
+export type TeamCategory = "herren" | "junioren";
+
+export interface TeamConfig {
+  teamId: number;
+  /** Kurzname für Slides, z. B. „Herren 1. Liga“ oder „Junioren C“. */
+  label: string;
+  category: TeamCategory;
+  /** Reihenfolge im Karussell, kleiner = weiter vorne. */
+  order: number;
+}
+
+/** Teams Saison 2026/27. Team-IDs ändern sich pro Saison, jährlich über /teams?mode=by_club prüfen. */
+export const TEAMS: readonly TeamConfig[] = [
+  { teamId: 429450, label: "Herren 1. Liga", category: "herren", order: 1 },
+  { teamId: 2127, label: "Herren 4. Liga", category: "herren", order: 2 },
+  { teamId: 427742, label: "Junioren A", category: "junioren", order: 10 },
+  { teamId: 428826, label: "Junioren B", category: "junioren", order: 11 },
+  { teamId: 427635, label: "Junioren C", category: "junioren", order: 12 },
+  { teamId: 432151, label: "Junioren D", category: "junioren", order: 13 },
+  { teamId: 430461, label: "Junioren E", category: "junioren", order: 14 },
+  { teamId: 432389, label: "Juniorinnen B", category: "junioren", order: 15 },
+];
+
+export function teamConfig(teamId: number): TeamConfig | undefined {
+  return TEAMS.find((t) => t.teamId === teamId);
+}
