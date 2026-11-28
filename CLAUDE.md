@@ -58,7 +58,8 @@ Stand Phase 1 (28.11.2026), live geprüft:
   (sonst `403 {"error":"Endpoint nicht erlaubt"}`). Gedacht für Website-Plugins; Swiss Unihockey kann die Freigabeliste
   jederzeit ändern → Fehler klar loggen und Job abbrechen, nie mit halben Daten posten.
 - `api-v2.swissunihockey.ch` verlangt inzwischen Auth (`401 Authorization::AuthRequired`). Offizieller Weg laut
-  `https://office.swissunihockey.ch/api/legacy/doc`: Partner-`api_key` + `secret` → `auth_token`. Nur nötig, falls `wc` wegfällt.
+  `https://office.swissunihockey.ch/api/legacy/doc`: Partner-`api_key` + `secret` → `auth_token`.
+  Entscheid (28.11.2026): **Kein Partner-Key vorhanden, wir arbeiten nur mit `wc`.** Code nicht auf `api-v2` auslegen.
 - **Club-ID 35311** („UHC F.P. Niederwil“, Titel „Flying Penguins“), **Saison 2026** = 2026/27.
 - Teams 2026/27 (`team_id`): Herren KF 1. Liga 429450, Herren KF 4. Liga II 2127, Junioren A 427742, B 428826,
   C 427635, D 432151, E 430461, Juniorinnen B 432389. Alle Teams spielen Kleinfeld (KF).
@@ -179,7 +180,6 @@ Jede Phase mit Plan beginnen, nach jeder Phase committen.
 
 ## Offene Punkte
 
-- Langfristig Partner-API-Key bei Swiss Unihockey anfragen (Absicherung, falls `wc` eingeschränkt wird)?
 - Bietet Neon Object Storage öffentliche oder presigned URLs? Sonst Bilder über eigenen Function-Endpunkt ausliefern
 - Laufen Satori/resvg-wasm/jsquash problemlos in der Neon-Function-Runtime?
 - Bildformat: 1:1 (1080×1080, wie Referenz) oder 4:5 (1080×1350)
