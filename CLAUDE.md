@@ -1,0 +1,179 @@
+# Resultatservice – UHC Flying Penguins Niederwil
+
+Privates Projekt (kein Bezug zu ineexa). Jeden Sonntagabend werden die Wochenend-Resultate des
+UHC Flying Penguins Niederwil von Swiss Unihockey abgerufen, als Instagram-Karussell gerendert
+und auf dem Vereinskonto veröffentlicht.
+
+## Ziel und Ablauf
+
+1. Sonntagabend (Europe/Zurich) startet der Job.
+2. Alle Spiele des Clubs der aktuellen Saison laden und auf das vergangene Wochenende (Sa/So) filtern,
+   nur Spiele mit Schlussresultat.
+3. Pro Spiel: Resultat, Teams, Liga, Datum, Halle, Logos, Torschützen (falls vorhanden) und Tabelle der Gruppe laden.
+4. Slides rendern (JPEG), in Object Storage ablegen, öffentliche URLs erzeugen.
+5. Instagram-Karussell erstellen und veröffentlichen.
+6. Gepostete Spiel-IDs in Postgres speichern (Idempotenz). Keine Spiele am Wochenende → sauber beenden, nichts posten.
+
+## Tech-Stack
+
+| Schicht | Wahl |
+|---|---|
+| Sprache/Runtime | TypeScript auf Node.js (von Neon Functions vorgegeben) |
+| Hosting | Neon: Functions + Schedule-Trigger + Postgres + Object Storage |
+| Handler | Hono |
+| DB-Zugriff | `@neondatabase/serverless`, optional Drizzle ORM |
+| Validierung | Zod (API-Antworten von Swiss Unihockey) |
+| Datum/Zeitzone | Luxon oder `date-fns-tz`, immer Europe/Zurich |
+| Rendering | Satori (JSX → SVG) → `@resvg/resvg-wasm` (→ PNG) → `@jsquash/jpeg` (→ JPEG) |
+| Instagram | Direkte `fetch`-Calls auf `graph.instagram.com` (kein SDK) |
+| Tests | Vitest mit JSON-Fixtures |
+
+Bewusst **nicht** verwenden: Playwright/Headless-Chromium und `sharp` (native Binaries, unsicher in der Neon-Runtime).
+
+## Geplante Struktur
+
+```
+src/
+  swissunihockey.ts   # API-Abruf + Mapping auf eigene Typen (Zod)
+  weekend.ts          # Wochenend-Filter in Europe/Zurich
+  templates/          # JSX-Slides für Satori
+  render.ts           # Satori → resvg → JPEG
+  storage.ts          # Upload Object Storage, öffentliche URLs
+  instagram.ts        # Container, Karussell, Publish, Token-Refresh
+  job.ts              # Orchestrierung + Idempotenz
+assets/               # Schriften (TTF/OTF), Grunge-Textur, Vereinslogo, Sponsorenlogos
+fixtures/             # Echte API-Antworten als JSON für Tests und Preview
+docs/reference/       # Referenzbild des bestehenden Instagram-Posts
+out/                  # Lokale Preview-Renderings (in .gitignore)
+neon.ts               # Neon-Konfiguration inkl. Schedule-Trigger
+```
+
+Geplante Scripts: `npm run preview` (alle Slides aus Fixtures nach `out/` rendern), `npm test`.
+
+## Datenquelle: Swiss Unihockey API
+
+Stand Phase 1 (28.11.2026), live geprüft:
+
+- **Host: `https://wc.swissunihockey.ch`** – ohne Key, Pfade **ohne** `/api/`-Präfix, nur freigegebene Endpunkte
+  (sonst `403 {"error":"Endpoint nicht erlaubt"}`). Gedacht für Website-Plugins; Swiss Unihockey kann die Freigabeliste
+  jederzeit ändern → Fehler klar loggen und Job abbrechen, nie mit halben Daten posten.
+- `api-v2.swissunihockey.ch` verlangt inzwischen Auth (`401 Authorization::AuthRequired`). Offizieller Weg laut
+  `https://office.swissunihockey.ch/api/legacy/doc`: Partner-`api_key` + `secret` → `auth_token`. Nur nötig, falls `wc` wegfällt.
+- **Club-ID 35311** („UHC F.P. Niederwil“, Titel „Flying Penguins“), **Saison 2026** = 2026/27.
+- Teams 2026/27 (`team_id`): Herren KF 1. Liga 429450, Herren KF 4. Liga II 2127, Junioren A 427742, B 428826,
+  C 427635, D 432151, E 430461, Juniorinnen B 432389. Alle Teams spielen Kleinfeld (KF).
+
+Endpunkte (`wc`):
+
+| Endpunkt | Inhalt | Status |
+|---|---|---|
+| `/clubs`, `/seasons` | Dropdowns | ✅ |
+| `/teams?mode=by_club&club_id=35311&season=2026` | Teams des Clubs | ✅ |
+| `/games?mode=club&club_id=35311&season=2026&page=N` | Spielliste, 10 pro Seite; ohne `page` kommt die „aktuelle“ Seite, alle Seiten über `slider.next` laden | ✅ |
+| `/games?mode=team&team_id=…&season=…` | Spiele eines Teams | ✅ |
+| `/games/:id` | Detail: Logos, Teamnamen + `team_id`, Resultat inkl. Drittel, Datum, Zeit, Halle, SR | ✅ |
+| `/games/:id/summary` | Matchtelegramm inkl. **Torschützen als Fliesstext** | ✅ |
+| `/rankings?season=2026&team_id=…` | Tabelle der Gruppe des Teams (Liga/Gruppe nicht nötig) | ✅ |
+| `/game_events/:id`, `/calendars` | – | ❌ 403 |
+
+Eigenheiten (beim Mapping mit Zod beachten):
+- Antworten sind „table“-/„dropdown“-Objekte: `data.headers` + `data.regions[].rows[].cells[].text` (Array von Strings).
+  `/games/:id` hat `headers[].key` (`home_logo`, `home_name`, `away_logo`, `away_name`, `result`, `date`, `time`, `location`, …).
+- Spiel-ID in der Liste: `row.link.ids[0]`. Spalten: Datum/Zeit, Ort (Halle, Ort), Liga/Gruppe, Heim, Gast, Resultat.
+- **Datum ist teils relativ** („heute“, vermutlich auch „gestern“/„morgen“) oder „Abgesagt“ → für das Datum immer
+  `/games/:id` verwenden (dort absolut `dd.MM.yyyy`).
+- Resultat: `["6:7"]`, mit Verlängerung `["10:9", "n.V."]`, offen `[""]`, abgesagt `["-:-"]`.
+  Detail: `["6:7", "(1:3, 5:4, 0:0)"]` – bei KF erscheinen drei Abschnitte, auch wenn der dritte 0:0 ist.
+- Summary-Tore: `"Tore: 20. G. Peterer (N. Signer) 1:3. 25. …"` → Minute, Schütze, optional Assist in Klammern, Zwischenstand.
+  Unbekannte Schützen als `???`. Zweiter Textteil kann `"Strafen: …"` sein. Bei Junioren D oft leer (nur Resultat).
+- Tabelle: Spalten Rg., Logo, Team, Sp, SoW, S, U, N, T, TD, PQ, P. `row.highlight` ist immer `false` →
+  Penguins-Zeile über `row.data.team.id` erkennen.
+- Logos: PNG auf `swissunihockeysa.blob.core.windows.net/clublogos/…` (nicht mehr Cloudinary), ohne Auth abrufbar.
+- Teamnamen: „UHC F.P. Niederwil“ bzw. „UHC F.P. Niederwil II“; Penguins-Seite über `team_id` bestimmen, nicht über den Namen.
+- Mehrere Teams desselben Clubs spielen am gleichen Tag (Junioren-Turniere mit 2–3 Spielen pro Team) →
+  das Limit von 10 Bildern pro Karussell wird schnell erreicht.
+
+Fixtures (`fixtures/`): Teams, alle Spielseiten der Saison, Referenzspiel 1104022 (Bürglen–Niederwil 6:7, Detail + Summary),
+1096189 (Cup, n.V.), 1106012 (4. Liga, Tore mit `???`), 1119181 (Junioren D, ohne Tore), Tabellen 429450 und 432151.
+
+## Design
+
+Referenz: `docs/reference/` (bestehender Post „FINAL SCORE“, Herren 1. Liga, 7–6 gegen Bürglen).
+
+Bildsprache:
+- Roter Hintergrund mit Grunge-Textur, weisse „distressed“ Condensed-Schrift
+- Rot-weisse Diagonalstreifen am linken Rand
+- Dunkler Balken (anthrazit) unten mit Liga-Bezeichnung
+- Sponsoren-Band (Raiffeisenbank Regio Uzwil, Hilpertshauser) als statisches Asset
+- Keine Fotos; an deren Stelle Daten (Logos, Spielinfos)
+
+Farben (aus Referenz abgeschätzt, mit Vereins-CI abgleichen): Rot ca. `#C8392B`, Anthrazit ca. `#2B2523`, Weiss `#FFFFFF`.
+
+Schrift: freie Alternative wie Bebas Neue oder Anton; Used-Look über PNG-Textur-Overlay
+(Satori kann keine Filter/Blend-Modes). Falls der Verein die Originalschrift lizenziert hat, diese einbinden.
+
+### Karussell-Struktur
+
+1. **Final Score** (pro Spiel): rechts „FINAL SCORE“, Resultat, Teamnamen, Liga im dunklen Balken;
+   links beide Teamlogos mit „VS“, Datum, Halle, Ort, Sponsoren-Band; optional Drittelresultate und „n.V.“/„n.P.“.
+2. **Tore** (pro Spiel, nur wenn Events vorhanden): Minute, Zwischenstand, Torschütze, Assist;
+   Penguins-Tore weiss, Gegentore abgeschwächt.
+3. **Tabelle** (pro Gruppe): Rang, Team, Spiele, Punkte; Penguins-Zeile hervorgehoben.
+
+Mehrere Spiele am Wochenende: pro Spiel Slide 1 (+2), Tabellen am Schluss.
+Bei mehr als drei Spielen vorne eine Übersichtsslide „WEEKEND RESULTS“. Maximal 10 Bilder pro Karussell.
+
+## Instagram
+
+- Professionelles Konto (Business/Creator), „Instagram API with Instagram Login“
+  mit `instagram_business_basic` und `instagram_business_content_publish`.
+- Ablauf: pro Bild Container mit `is_carousel_item=true` → Container mit `media_type=CAROUSEL` und `children`
+  → `/media_publish`. Status über `?fields=status_code` prüfen.
+- Bilder: JPEG, einheitliches Seitenverhältnis (Karussell wird nach dem ersten Bild zugeschnitten).
+- Bilder müssen beim Publizieren über eine öffentliche URL erreichbar sein.
+- Long-lived Token läuft nach 60 Tagen ab → in Postgres speichern, im Sonntagsjob bei Bedarf erneuern.
+- Instagram kennt keine Entwürfe: Fehler gehen direkt live.
+
+## Zeitsteuerung
+
+- Neon Schedule-Trigger, Cron nur in UTC.
+- Sommerzeit-Workaround: Sonntagabend stündlich triggern und im Code prüfen, ob es in Europe/Zurich 20 Uhr ist
+  (oder bewusst eine Stunde Abweichung akzeptieren).
+
+## Regeln und Entscheidungen
+
+- **Freigabeschritt in der Anfangsphase:** Vorschau per Mail/Slack mit „Veröffentlichen“-Link,
+  erst danach posten. Vollautomatik erst, wenn es einige Wochen sauber lief.
+- **Junioren:** Namen minderjähriger Torschützen nur mit Einwilligung des Vereins; sonst für diese Teams weglassen.
+- **Idempotenz:** Kein Spiel darf doppelt gepostet werden (Spiel-IDs in Postgres).
+- **Secrets** (Instagram-Token, App-Secret, Neon-Credentials) nur in `.env` bzw. Neon-Secrets, nie im Repo oder in dieser Datei.
+- Logo und Sponsorenlogos als statische Assets im Repo, nicht über die API.
+- Neue Entscheidungen hier nachtragen.
+
+## Vorgehen in Phasen
+
+1. **API erkunden:** Club-ID und Saison ermitteln, Teams auflisten, an einem vergangenen Herren-1.-Liga-Spiel
+   prüfen, ob Torschützen kommen. Antworten als Fixtures unter `fixtures/` speichern.
+2. **Datenmodell + Wochenend-Logik:** Mapping mit Zod, Filter in Europe/Zurich, Vitest-Tests auf Fixtures.
+3. **Templates:** `npm run preview` rendert alle Slides nach `out/`; iterativ am Referenzbild ausrichten.
+4. **Instagram:** Integration zuerst mit privatem Test-Konto, nicht mit dem Vereinskonto.
+5. **Neon:** Function, Schedule-Trigger, Postgres-Tabelle, Object Storage, Secrets. Testlauf mit minütlichem Cron,
+   danach auf Sonntagabend umstellen.
+
+Jede Phase mit Plan beginnen, nach jeder Phase committen.
+
+## Manuelle Aufgaben (nicht durch Claude Code)
+
+- Meta-App einrichten, Instagram-Login und Berechtigungen, Vereinskonto verbinden (Adminrechte nötig)
+- Neon-Konto und Projekt in einer Region mit Functions-Support
+- Assets beschaffen: Vereinslogo, Sponsorenlogos, Schrift, Grunge-Textur, Vereinsfarben (CI)
+
+## Offene Punkte
+
+- Langfristig Partner-API-Key bei Swiss Unihockey anfragen (Absicherung, falls `wc` eingeschränkt wird)?
+- Bietet Neon Object Storage öffentliche oder presigned URLs? Sonst Bilder über eigenen Function-Endpunkt ausliefern
+- Laufen Satori/resvg-wasm/jsquash problemlos in der Neon-Function-Runtime?
+- Bildformat: 1:1 (1080×1080, wie Referenz) oder 4:5 (1080×1350)
+- Endgültige Schrift und exakte Vereinsfarben
+- Welche Teams werden gepostet (alle oder nur ausgewählte)?
+

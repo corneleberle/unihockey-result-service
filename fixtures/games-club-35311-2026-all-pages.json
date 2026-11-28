@@ -1,0 +1,9477 @@
+[
+ {
+  "type": "table",
+  "subtype": "table",
+  "doc": "https://office.swissunihockey.ch/api/legacy/doc",
+  "data": {
+   "context": {
+    "tabs": "on",
+    "locale": "de_CH",
+    "season": 2026,
+    "club_id": 35311,
+    "view": "full",
+    "mode": "club",
+    "page": 1,
+    "games_per_page": 10,
+    "order": "natural",
+    "direction": "asc"
+   },
+   "headers": [
+    {
+     "text": "Datum / Zeit",
+     "short": "Dat / Zeit",
+     "prefer": "fit",
+     "align": "l",
+     "width": 3,
+     "long": "Datum / Zeit"
+    },
+    {
+     "text": "Ort",
+     "align": "l",
+     "width": 4,
+     "long": "Ort",
+     "short": "Ort",
+     "prefer": "fit"
+    },
+    {
+     "text": "Liga / Gruppe",
+     "short": "Liga",
+     "prefer": "fit",
+     "align": "l",
+     "width": 4,
+     "long": "Liga / Gruppe",
+     "link": {
+      "type": "reload",
+      "resource": "/games",
+      "set_in_context": {
+       "page": 1,
+       "order": "league",
+       "direction": "asc"
+      }
+     }
+    },
+    {
+     "text": "Heimteam",
+     "short": "Heim",
+     "prefer": "fit",
+     "align": "l",
+     "width": 4,
+     "long": "Heimteam"
+    },
+    {
+     "text": "Gastteam",
+     "short": "Gast",
+     "prefer": "fit",
+     "align": "l",
+     "width": 4,
+     "long": "Gastteam"
+    },
+    {
+     "text": "Resultat",
+     "align": "l",
+     "width": 2,
+     "long": "Resultat",
+     "short": "Resultat",
+     "prefer": "fit"
+    }
+   ],
+   "title": "Spielübersicht Flying Penguins, Saison 2026/27",
+   "subtitle": null,
+   "tabs": [],
+   "slider": {
+    "text": "",
+    "next": {
+     "type": "reload",
+     "set_in_context": {
+      "page": 2
+     },
+     "resource": "/games"
+    }
+   },
+   "regions": [
+    {
+     "text": null,
+     "rows": [
+      {
+       "link": {
+        "type": "web",
+        "page": "game_detail",
+        "ids": [
+         1096146
+        ]
+       },
+       "highlight": false,
+       "cells": [
+        {
+         "text": [
+          "23.08.2026",
+          "14:30"
+         ]
+        },
+        {
+         "text": [
+          "Collège de Savigny",
+          "Savigny"
+         ],
+         "link": {
+          "type": "map",
+          "x": 6.7316780000000005,
+          "y": 46.539595
+         }
+        },
+        {
+         "text": [
+          "Mobiliar Ligacup Männer"
+         ]
+        },
+        {
+         "text": [
+          "LUC Floorball Epalinges III"
+         ]
+        },
+        {
+         "text": [
+          "UHC F.P. Niederwil"
+         ],
+         "highlight": true
+        },
+        {
+         "text": [
+          "5:23"
+         ]
+        }
+       ]
+      },
+      {
+       "link": {
+        "type": "web",
+        "page": "game_detail",
+        "ids": [
+         1096175
+        ]
+       },
+       "highlight": false,
+       "cells": [
+        {
+         "text": [
+          "12.09.2026",
+          "10:00"
+         ]
+        },
+        {
+         "text": [
+          "OZ Degenau",
+          "Jonschwil"
+         ],
+         "link": {
+          "type": "map",
+          "x": 9.0808105,
+          "y": 47.42916666666667
+         }
+        },
+        {
+         "text": [
+          "Mobiliar Ligacup Männer"
+         ]
+        },
+        {
+         "text": [
+          "UHC Jonschwil Vipers II"
+         ]
+        },
+        {
+         "text": [
+          "UHC F.P. Niederwil"
+         ],
+         "highlight": true
+        },
+        {
+         "text": [
+          "8:10"
+         ]
+        }
+       ]
+      },
+      {
+       "link": {
+        "type": "web",
+        "page": "game_detail",
+        "ids": [
+         1105985
+        ]
+       },
+       "highlight": false,
+       "cells": [
+        {
+         "text": [
+          "13.09.2026",
+          "15:25"
+         ]
+        },
+        {
+         "text": [
+          "Dammbühlhalle",
+          "Wängi"
+         ],
+         "link": {
+          "type": "map",
+          "x": 8.9583455,
+          "y": 47.49799333333333
+         }
+        },
+        {
+         "text": [
+          "Herren Aktive KF 4. Liga",
+          "Gruppe 10"
+         ],
+         "link": {
+          "type": "web",
+          "page": "league_group_detail",
+          "ids": [
+           2026,
+           6,
+           12,
+           417112
+          ]
+         }
+        },
+        {
+         "text": [
+          "Traktor Buchberg-Rüdl. II"
+         ]
+        },
+        {
+         "text": [
+          "UHC F.P. Niederwil II"
+         ],
+         "highlight": true
+        },
+        {
+         "text": [
+          "0:5"
+         ]
+        }
+       ]
+      },
+      {
+       "link": {
+        "type": "web",
+        "page": "game_detail",
+        "ids": [
+         1105987
+        ]
+       },
+       "highlight": false,
+       "cells": [
+        {
+         "text": [
+          "13.09.2026",
+          "17:15"
+         ]
+        },
+        {
+         "text": [
+          "Dammbühlhalle",
+          "Wängi"
+         ],
+         "link": {
+          "type": "map",
+          "x": 8.9583455,
+          "y": 47.49799333333333
+         }
+        },
+        {
+         "text": [
+          "Herren Aktive KF 4. Liga",
+          "Gruppe 10"
+         ],
+         "link": {
+          "type": "web",
+          "page": "league_group_detail",
+          "ids": [
+           2026,
+           6,
+           12,
+           417112
+          ]
+         }
+        },
+        {
+         "text": [
+          "Black Barons Wil"
+         ]
+        },
+        {
+         "text": [
+          "UHC F.P. Niederwil II"
+         ],
+         "highlight": true
+        },
+        {
+         "text": [
+          "3:7"
+         ]
+        }
+       ]
+      },
+      {
+       "link": {
+        "type": "web",
+        "page": "game_detail",
+        "ids": [
+         1116200
+        ]
+       },
+       "highlight": false,
+       "cells": [
+        {
+         "text": [
+          "19.09.2026",
+          "13:35"
+         ]
+        },
+        {
+         "text": [
+          "Sporthalle Grünfeld",
+          "Jona"
+         ],
+         "link": {
+          "type": "map",
+          "x": 8.843795833333333,
+          "y": 47.22217166666667
+         }
+        },
+        {
+         "text": [
+          "Juniorinnen B Regional",
+          "Gruppe 3"
+         ],
+         "link": {
+          "type": "web",
+          "page": "league_group_detail",
+          "ids": [
+           2026,
+           12,
+           42,
+           417396
+          ]
+         }
+        },
+        {
+         "text": [
+          "Pfannenstiel Egg"
+         ]
+        },
+        {
+         "text": [
+          "UHC F.P. Niederwil"
+         ],
+         "highlight": true
+        },
+        {
+         "text": [
+          "0:8"
+         ]
+        }
+       ]
+      },
+      {
+       "link": {
+        "type": "web",
+        "page": "game_detail",
+        "ids": [
+         1116203
+        ]
+       },
+       "highlight": false,
+       "cells": [
+        {
+         "text": [
+          "19.09.2026",
+          "16:20"
+         ]
+        },
+        {
+         "text": [
+          "Sporthalle Grünfeld",
+          "Jona"
+         ],
+         "link": {
+          "type": "map",
+          "x": 8.843795833333333,
+          "y": 47.22217166666667
+         }
+        },
+        {
+         "text": [
+          "Juniorinnen B Regional",
+          "Gruppe 3"
+         ],
+         "link": {
+          "type": "web",
+          "page": "league_group_detail",
+          "ids": [
+           2026,
+           12,
+           42,
+           417396
+          ]
+         }
+        },
+        {
+         "text": [
+          "UHC F.P. Niederwil"
+         ],
+         "highlight": true
+        },
+        {
+         "text": [
+          "Floorball Zurich Lioness"
+         ]
+        },
+        {
+         "text": [
+          "20:0"
+         ]
+        }
+       ]
+      },
+      {
+       "link": {
+        "type": "web",
+        "page": "game_detail",
+        "ids": [
+         1118199
+        ]
+       },
+       "highlight": false,
+       "cells": [
+        {
+         "text": [
+          "26.09.2026",
+          "09:55"
+         ]
+        },
+        {
+         "text": [
+          "MZH Thurzelg",
+          "Oberbüren"
+         ],
+         "link": {
+          "type": "map",
+          "x": 9.1653025,
+          "y": 47.45300333333333
+         }
+        },
+        {
+         "text": [
+          "Junioren C Regional",
+          "Gruppe 17"
+         ],
+         "link": {
+          "type": "web",
+          "page": "league_group_detail",
+          "ids": [
+           2026,
+           12,
+           33,
+           417302
+          ]
+         }
+        },
+        {
+         "text": [
+          "UHC F.P. Niederwil"
+         ],
+         "highlight": true
+        },
+        {
+         "text": [
+          "UHC Zuzwil-Wuppenau"
+         ]
+        },
+        {
+         "text": [
+          "5:9"
+         ]
+        }
+       ]
+      },
+      {
+       "link": {
+        "type": "web",
+        "page": "game_detail",
+        "ids": [
+         1118201
+        ]
+       },
+       "highlight": false,
+       "cells": [
+        {
+         "text": [
+          "26.09.2026",
+          "11:45"
+         ]
+        },
+        {
+         "text": [
+          "MZH Thurzelg",
+          "Oberbüren"
+         ],
+         "link": {
+          "type": "map",
+          "x": 9.1653025,
+          "y": 47.45300333333333
+         }
+        },
+        {
+         "text": [
+          "Junioren C Regional",
+          "Gruppe 17"
+         ],
+         "link": {
+          "type": "web",
+          "page": "league_group_detail",
+          "ids": [
+           2026,
+           12,
+           33,
+           417302
+          ]
+         }
+        },
+        {
+         "text": [
+          "Red Lions Frauenfeld II"
+         ]
+        },
+        {
+         "text": [
+          "UHC F.P. Niederwil"
+         ],
+         "highlight": true
+        },
+        {
+         "text": [
+          "11:6"
+         ]
+        }
+       ]
+      },
+      {
+       "link": {
+        "type": "web",
+        "page": "game_detail",
+        "ids": [
+         1107726
+        ]
+       },
+       "highlight": false,
+       "cells": [
+        {
+         "text": [
+          "27.09.2026",
+          "09:00"
+         ]
+        },
+        {
+         "text": [
+          "Sportanlage Hüssenbüel",
+          "Hinwil"
+         ],
+         "link": {
+          "type": "map",
+          "x": 8.849286666666666,
+          "y": 47.29654333333334
+         }
+        },
+        {
+         "text": [
+          "Junioren B  Regional",
+          "Gruppe 10"
+         ],
+         "link": {
+          "type": "web",
+          "page": "league_group_detail",
+          "ids": [
+           2026,
+           12,
+           32,
+           417283
+          ]
+         }
+        },
+        {
+         "text": [
+          "UHC F.P. Niederwil"
+         ],
+         "highlight": true
+        },
+        {
+         "text": [
+          "UHC Eschenbach"
+         ]
+        },
+        {
+         "text": [
+          "4:4"
+         ]
+        }
+       ]
+      },
+      {
+       "link": {
+        "type": "web",
+        "page": "game_detail",
+        "ids": [
+         1107729
+        ]
+       },
+       "highlight": false,
+       "cells": [
+        {
+         "text": [
+          "27.09.2026",
+          "11:45"
+         ]
+        },
+        {
+         "text": [
+          "Sportanlage Hüssenbüel",
+          "Hinwil"
+         ],
+         "link": {
+          "type": "map",
+          "x": 8.849286666666666,
+          "y": 47.29654333333334
+         }
+        },
+        {
+         "text": [
+          "Junioren B  Regional",
+          "Gruppe 10"
+         ],
+         "link": {
+          "type": "web",
+          "page": "league_group_detail",
+          "ids": [
+           2026,
+           12,
+           32,
+           417283
+          ]
+         }
+        },
+        {
+         "text": [
+          "UHC F.P. Niederwil"
+         ],
+         "highlight": true
+        },
+        {
+         "text": [
+          "STV Walzenhausen"
+         ]
+        },
+        {
+         "text": [
+          "6:3"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "type": "table",
+  "subtype": "table",
+  "doc": "https://office.swissunihockey.ch/api/legacy/doc",
+  "data": {
+   "context": {
+    "tabs": "on",
+    "locale": "de_CH",
+    "season": 2026,
+    "club_id": 35311,
+    "view": "full",
+    "mode": "club",
+    "page": 2,
+    "games_per_page": 10,
+    "order": "natural",
+    "direction": "asc"
+   },
+   "headers": [
+    {
+     "text": "Datum / Zeit",
+     "short": "Dat / Zeit",
+     "prefer": "fit",
+     "align": "l",
+     "width": 3,
+     "long": "Datum / Zeit"
+    },
+    {
+     "text": "Ort",
+     "align": "l",
+     "width": 4,
+     "long": "Ort",
+     "short": "Ort",
+     "prefer": "fit"
+    },
+    {
+     "text": "Liga / Gruppe",
+     "short": "Liga",
+     "prefer": "fit",
+     "align": "l",
+     "width": 4,
+     "long": "Liga / Gruppe",
+     "link": {
+      "type": "reload",
+      "resource": "/games",
+      "set_in_context": {
+       "page": 1,
+       "order": "league",
+       "direction": "asc"
+      }
+     }
+    },
+    {
+     "text": "Heimteam",
+     "short": "Heim",
+     "prefer": "fit",
+     "align": "l",
+     "width": 4,
+     "long": "Heimteam"
+    },
+    {
+     "text": "Gastteam",
+     "short": "Gast",
+     "prefer": "fit",
+     "align": "l",
+     "width": 4,
+     "long": "Gastteam"
+    },
+    {
+     "text": "Resultat",
+     "align": "l",
+     "width": 2,
+     "long": "Resultat",
+     "short": "Resultat",
+     "prefer": "fit"
+    }
+   ],
+   "title": "Spielübersicht Flying Penguins, Saison 2026/27",
+   "subtitle": null,
+   "tabs": [],
+   "slider": {
+    "text": "",
+    "next": {
+     "type": "reload",
+     "set_in_context": {
+      "page": 3
+     },
+     "resource": "/games"
+    },
+    "prev": {
+     "type": "reload",
+     "set_in_context": {
+      "page": 1
+     },
+     "resource": "/games"
+    }
+   },
+   "regions": [
+    {
+     "text": null,
+     "rows": [
+      {
+       "link": {
+        "type": "web",
+        "page": "game_detail",
+        "ids": [
+         1115189
+        ]
+       },
+       "highlight": false,
+       "cells": [
+        {
+         "text": [
+          "27.09.2026",
+          "12:00"
+         ]
+        },
+        {
+         "text": [
+          "Aachtalhalle",
+          "Erlen"
+         ],
+         "link": {
+          "type": "map",
+          "x": 9.22209981282552,
+          "y": 47.54779866536458
+         }
+        },
+        {
+         "text": [
+          "Junioren E Regional",
+          "Gruppe 29"
+         ],
+         "link": {
+          "type": "web",
+          "page": "league_group_detail",
+          "ids": [
+           2026,
+           12,
+           35,
+           417378
+          ]
+         }
+        },
+        {
+         "text": [
+          "UHC F.P. Niederwil"
+         ],
+         "highlight": true
+        },
+        {
+         "text": [
+          "Red Lions Frauenfeld III"
+         ]
+        },
+        {
+         "text": [
+          "0:9"
+         ]
+        }
+       ]
+      },
+      {
+       "link": {
+        "type": "web",
+        "page": "game_detail",
+        "ids": [
+         1119164
+        ]
+       },
+       "highlight": false,
+       "cells": [
+        {
+         "text": [
+          "27.09.2026",
+          "12:40"
+         ]
+        },
+        {
+         "text": [
+          "Sporthalle Tal der Demut",
+          "St. Gallen"
+         ],
+         "link": {
+          "type": "map",
+          "x": 9.369409999999998,
+          "y": 47.41299
+         }
+        },
+        {
+         "text": [
+          "Junioren D Regional",
+          "Gruppe 31"
+         ],
+         "link": {
+          "type": "web",
+          "page": "league_group_detail",
+          "ids": [
+           2026,
+           12,
+           34,
+           417318
+          ]
+         }
+        },
+        {
+         "text": [
+          "UHC F.P. Niederwil"
+         ],
+         "highlight": true
+        },
+        {
+         "text": [
+          "Floorball Heiden I"
+         ]
+        },
+        {
+         "text": [
+          "19:1"
+         ]
+        }
+       ]
+      },
+      {
+       "link": {
+        "type": "web",
+        "page": "game_detail",
+        "ids": [
+         1101968
+        ]
+       },
+       "highlight": false,
+       "cells": [
+        {
+         "text": [
+          "27.09.2026",
+          "12:40"
+         ]
+        },
+        {
+         "text": [
+          "MZH Thurzelg",
+          "Oberbüren"
+         ],
+         "link": {
+          "type": "map",
+          "x": 9.1653025,
+          "y": 47.45300333333333
+         }
+        },
+        {
+         "text": [
+          "Junioren A Regional",
+          "Gruppe 5"
+         ],
+         "link": {
+          "type": "web",
+          "page": "league_group_detail",
+          "ids": [
+           2026,
+           12,
+           31,
+           417276
+          ]
+         }
+        },
+        {
+         "text": [
+          "DT Bäretswil"
+         ]
+        },
+        {
+         "text": [
+          "UHC F.P. Niederwil"
+         ],
+         "highlight": true
+        },
+        {
+         "text": [
+          "14:5"
+         ]
+        }
+       ]
+      },
+      {
+       "link": {
+        "type": "web",
+        "page": "game_detail",
+        "ids": [
+         1115191
+        ]
+       },
+       "highlight": false,
+       "cells": [
+        {
+         "text": [
+          "27.09.2026",
+          "13:00"
+         ]
+        },
+        {
+         "text": [
+          "Aachtalhalle",
+          "Erlen"
+         ],
+         "link": {
+          "type": "map",
+          "x": 9.22209981282552,
+          "y": 47.54779866536458
+         }
+        },
+        {
+         "text": [
+          "Junioren E Regional",
+          "Gruppe 29"
+         ],
+         "link": {
+          "type": "web",
+          "page": "league_group_detail",
+          "ids": [
+           2026,
+           12,
+           35,
+           417378
+          ]
+         }
+        },
+        {
+         "text": [
+          "United Toggenburg Bazenheid I"
+         ]
+        },
+        {
+         "text": [
+          "UHC F.P. Niederwil"
+         ],
+         "highlight": true
+        },
+        {
+         "text": [
+          "8:0"
+         ]
+        }
+       ]
+      },
+      {
+       "link": {
+        "type": "web",
+        "page": "game_detail",
+        "ids": [
+         1115194
+        ]
+       },
+       "highlight": false,
+       "cells": [
+        {
+         "text": [
+          "27.09.2026",
+          "14:30"
+         ]
+        },
+        {
+         "text": [
+          "Aachtalhalle",
+          "Erlen"
+         ],
+         "link": {
+          "type": "map",
+          "x": 9.22209981282552,
+          "y": 47.54779866536458
+         }
+        },
+        {
+         "text": [
+          "Junioren E Regional",
+          "Gruppe 29"
+         ],
+         "link": {
+          "type": "web",
+          "page": "league_group_detail",
+          "ids": [
+           2026,
+           12,
+           35,
+           417378
+          ]
+         }
+        },
+        {
+         "text": [
+          "UHC F.P. Niederwil"
+         ],
+         "highlight": true
+        },
+        {
+         "text": [
+          "unihockey erlen I"
+         ]
+        },
+        {
+         "text": [
+          "2:17"
+         ]
+        }
+       ]
+      },
+      {
+       "link": {
+        "type": "web",
+        "page": "game_detail",
+        "ids": [
+         1101971
+        ]
+       },
+       "highlight": false,
+       "cells": [
+        {
+         "text": [
+          "27.09.2026",
+          "15:25"
+         ]
+        },
+        {
+         "text": [
+          "MZH Thurzelg",
+          "Oberbüren"
+         ],
+         "link": {
+          "type": "map",
+          "x": 9.1653025,
+          "y": 47.45300333333333
+         }
+        },
+        {
+         "text": [
+          "Junioren A Regional",
+          "Gruppe 5"
+         ],
+         "link": {
+          "type": "web",
+          "page": "league_group_detail",
+          "ids": [
+           2026,
+           12,
+           31,
+           417276
+          ]
+         }
+        },
+        {
+         "text": [
+          "UHC F.P. Niederwil"
+         ],
+         "highlight": true
+        },
+        {
+         "text": [
+          "UHC Speicher Bears"
+         ]
+        },
+        {
+         "text": [
+          "3:4"
+         ]
+        }
+       ]
+      },
+      {
+       "link": {
+        "type": "web",
+        "page": "game_detail",
+        "ids": [
+         1119167
+        ]
+       },
+       "highlight": false,
+       "cells": [
+        {
+         "text": [
+          "27.09.2026",
+          "15:25"
+         ]
+        },
+        {
+         "text": [
+          "Sporthalle Tal der Demut",
+          "St. Gallen"
+         ],
+         "link": {
+          "type": "map",
+          "x": 9.369409999999998,
+          "y": 47.41299
+         }
+        },
+        {
+         "text": [
+          "Junioren D Regional",
+          "Gruppe 31"
+         ],
+         "link": {
+          "type": "web",
+          "page": "league_group_detail",
+          "ids": [
+           2026,
+           12,
+           34,
+           417318
+          ]
+         }
+        },
+        {
+         "text": [
+          "UHC Herisau I"
+         ]
+        },
+        {
+         "text": [
+          "UHC F.P. Niederwil"
+         ],
+         "highlight": true
+        },
+        {
+         "text": [
+          "4:14"
+         ]
+        }
+       ]
+      },
+      {
+       "link": {
+        "type": "web",
+        "page": "game_detail",
+        "ids": [
+         1104000
+        ]
+       },
+       "highlight": false,
+       "cells": [
+        {
+         "text": [
+          "04.10.2026",
+          "10:50"
+         ]
+        },
+        {
+         "text": [
+          "Sporthalle Elsau",
+          "Elsau"
+         ],
+         "link": {
+          "type": "map",
+          "x": 8.799919999999998,
+          "y": 47.502489999999995
+         }
+        },
+        {
+         "text": [
+          "Herren Aktive KF 1. Liga",
+          "Gruppe 2"
+         ],
+         "link": {
+          "type": "web",
+          "page": "league_group_detail",
+          "ids": [
+           2026,
+           3,
+           12,
+           417096
+          ]
+         }
+        },
+        {
+         "text": [
+          "UHC F.P. Niederwil"
+         ],
+         "highlight": true
+        },
+        {
+         "text": [
+          "White Horse Lengnau"
+         ]
+        },
+        {
+         "text": [
+          "3:5"
+         ]
+        }
+       ]
+      },
+      {
+       "link": {
+        "type": "web",
+        "page": "game_detail",
+        "ids": [
+         1104003
+        ]
+       },
+       "highlight": false,
+       "cells": [
+        {
+         "text": [
+          "04.10.2026",
+          "13:35"
+         ]
+        },
+        {
+         "text": [
+          "Sporthalle Elsau",
+          "Elsau"
+         ],
+         "link": {
+          "type": "map",
+          "x": 8.799919999999998,
+          "y": 47.502489999999995
+         }
+        },
+        {
+         "text": [
+          "Herren Aktive KF 1. Liga",
+          "Gruppe 2"
+         ],
+         "link": {
+          "type": "web",
+          "page": "league_group_detail",
+          "ids": [
+           2026,
+           3,
+           12,
+           417096
+          ]
+         }
+        },
+        {
+         "text": [
+          "UHC F.P. Niederwil"
+         ],
+         "highlight": true
+        },
+        {
+         "text": [
+          "I. M. Davos-Klosters"
+         ]
+        },
+        {
+         "text": [
+          "7:7"
+         ]
+        }
+       ]
+      },
+      {
+       "link": {
+        "type": "web",
+        "page": "game_detail",
+        "ids": [
+         1105994
+        ]
+       },
+       "highlight": false,
+       "cells": [
+        {
+         "text": [
+          "04.10.2026",
+          "14:30"
+         ]
+        },
+        {
+         "text": [
+          "Sporthalle Rüdlingen-Buchberg",
+          "Rüdlingen"
+         ],
+         "link": {
+          "type": "map",
+          "x": 8.56766,
+          "y": 47.57864
+         }
+        },
+        {
+         "text": [
+          "Herren Aktive KF 4. Liga",
+          "Gruppe 10"
+         ],
+         "link": {
+          "type": "web",
+          "page": "league_group_detail",
+          "ids": [
+           2026,
+           6,
+           12,
+           417112
+          ]
+         }
+        },
+        {
+         "text": [
+          "UHC F.P. Niederwil II"
+         ],
+         "highlight": true
+        },
+        {
+         "text": [
+          "UHC Wängi"
+         ]
+        },
+        {
+         "text": [
+          "6:4"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "type": "table",
+  "subtype": "table",
+  "doc": "https://office.swissunihockey.ch/api/legacy/doc",
+  "data": {
+   "context": {
+    "tabs": "on",
+    "locale": "de_CH",
+    "season": 2026,
+    "club_id": 35311,
+    "view": "full",
+    "mode": "club",
+    "page": 3,
+    "games_per_page": 10,
+    "order": "natural",
+    "direction": "asc"
+   },
+   "headers": [
+    {
+     "text": "Datum / Zeit",
+     "short": "Dat / Zeit",
+     "prefer": "fit",
+     "align": "l",
+     "width": 3,
+     "long": "Datum / Zeit"
+    },
+    {
+     "text": "Ort",
+     "align": "l",
+     "width": 4,
+     "long": "Ort",
+     "short": "Ort",
+     "prefer": "fit"
+    },
+    {
+     "text": "Liga / Gruppe",
+     "short": "Liga",
+     "prefer": "fit",
+     "align": "l",
+     "width": 4,
+     "long": "Liga / Gruppe",
+     "link": {
+      "type": "reload",
+      "resource": "/games",
+      "set_in_context": {
+       "page": 1,
+       "order": "league",
+       "direction": "asc"
+      }
+     }
+    },
+    {
+     "text": "Heimteam",
+     "short": "Heim",
+     "prefer": "fit",
+     "align": "l",
+     "width": 4,
+     "long": "Heimteam"
+    },
+    {
+     "text": "Gastteam",
+     "short": "Gast",
+     "prefer": "fit",
+     "align": "l",
+     "width": 4,
+     "long": "Gastteam"
+    },
+    {
+     "text": "Resultat",
+     "align": "l",
+     "width": 2,
+     "long": "Resultat",
+     "short": "Resultat",
+     "prefer": "fit"
+    }
+   ],
+   "title": "Spielübersicht Flying Penguins, Saison 2026/27",
+   "subtitle": null,
+   "tabs": [],
+   "slider": {
+    "text": "",
+    "next": {
+     "type": "reload",
+     "set_in_context": {
+      "page": 4
+     },
+     "resource": "/games"
+    },
+    "prev": {
+     "type": "reload",
+     "set_in_context": {
+      "page": 2
+     },
+     "resource": "/games"
+    }
+   },
+   "regions": [
+    {
+     "text": null,
+     "rows": [
+      {
+       "link": {
+        "type": "web",
+        "page": "game_detail",
+        "ids": [
+         1105996
+        ]
+       },
+       "highlight": false,
+       "cells": [
+        {
+         "text": [
+          "04.10.2026",
+          "16:20"
+         ]
+        },
+        {
+         "text": [
+          "Sporthalle Rüdlingen-Buchberg",
+          "Rüdlingen"
+         ],
+         "link": {
+          "type": "map",
+          "x": 8.56766,
+          "y": 47.57864
+         }
+        },
+        {
+         "text": [
+          "Herren Aktive KF 4. Liga",
+          "Gruppe 10"
+         ],
+         "link": {
+          "type": "web",
+          "page": "league_group_detail",
+          "ids": [
+           2026,
+           6,
+           12,
+           417112
+          ]
+         }
+        },
+        {
+         "text": [
+          "UHC B.S. Embrach II"
+         ]
+        },
+        {
+         "text": [
+          "UHC F.P. Niederwil II"
+         ],
+         "highlight": true
+        },
+        {
+         "text": [
+          "11:1"
+         ]
+        }
+       ]
+      },
+      {
+       "link": {
+        "type": "web",
+        "page": "game_detail",
+        "ids": [
+         1096189
+        ]
+       },
+       "highlight": false,
+       "cells": [
+        {
+         "text": [
+          "10.10.2026",
+          "14:00"
+         ]
+        },
+        {
+         "text": [
+          "Klosi",
+          "Naters"
+         ],
+         "link": {
+          "type": "map",
+          "x": 7.986269666666667,
+          "y": 46.326998333333336
+         }
+        },
+        {
+         "text": [
+          "Mobiliar Ligacup Männer"
+         ]
+        },
+        {
+         "text": [
+          "UHC Naters-Brig"
+         ]
+        },
+        {
+         "text": [
+          "UHC F.P. Niederwil"
+         ],
+         "highlight": true
+        },
+        {
+         "text": [
+          "10:9",
+          "n.V."
+         ]
+        }
+       ]
+      },
+      {
+       "link": {
+        "type": "web",
+        "page": "game_detail",
+        "ids": [
+         1104009
+        ]
+       },
+       "highlight": false,
+       "cells": [
+        {
+         "text": [
+          "18.10.2026",
+          "09:55"
+         ]
+        },
+        {
+         "text": [
+          "MZH Thurzelg",
+          "Oberbüren"
+         ],
+         "link": {
+          "type": "map",
+          "x": 9.1653025,
+          "y": 47.45300333333333
+         }
+        },
+        {
+         "text": [
+          "Herren Aktive KF 1. Liga",
+          "Gruppe 2"
+         ],
+         "link": {
+          "type": "web",
+          "page": "league_group_detail",
+          "ids": [
+           2026,
+           3,
+           12,
+           417096
+          ]
+         }
+        },
+        {
+         "text": [
+          "UHC F.P. Niederwil"
+         ],
+         "highlight": true
+        },
+        {
+         "text": [
+          "Unihockey emotion Hinwil"
+         ]
+        },
+        {
+         "text": [
+          "7:3"
+         ]
+        }
+       ]
+      },
+      {
+       "link": {
+        "type": "web",
+        "page": "game_detail",
+        "ids": [
+         1104011
+        ]
+       },
+       "highlight": false,
+       "cells": [
+        {
+         "text": [
+          "18.10.2026",
+          "11:45"
+         ]
+        },
+        {
+         "text": [
+          "MZH Thurzelg",
+          "Oberbüren"
+         ],
+         "link": {
+          "type": "map",
+          "x": 9.1653025,
+          "y": 47.45300333333333
+         }
+        },
+        {
+         "text": [
+          "Herren Aktive KF 1. Liga",
+          "Gruppe 2"
+         ],
+         "link": {
+          "type": "web",
+          "page": "league_group_detail",
+          "ids": [
+           2026,
+           3,
+           12,
+           417096
+          ]
+         }
+        },
+        {
+         "text": [
+          "UHC F.P. Niederwil"
+         ],
+         "highlight": true
+        },
+        {
+         "text": [
+          "TSV Mörschwil Dragons"
+         ]
+        },
+        {
+         "text": [
+          "7:15"
+         ]
+        }
+       ]
+      },
+      {
+       "link": {
+        "type": "web",
+        "page": "game_detail",
+        "ids": [
+         1118208
+        ]
+       },
+       "highlight": false,
+       "cells": [
+        {
+         "text": [
+          "24.10.2026",
+          "11:45"
+         ]
+        },
+        {
+         "text": [
+          "MZH Berg",
+          "Berg TG"
+         ],
+         "link": {
+          "type": "map",
+          "x": 9.169375,
+          "y": 47.57863833333333
+         }
+        },
+        {
+         "text": [
+          "Junioren C Regional",
+          "Gruppe 17"
+         ],
+         "link": {
+          "type": "web",
+          "page": "league_group_detail",
+          "ids": [
+           2026,
+           12,
+           33,
+           417302
+          ]
+         }
+        },
+        {
+         "text": [
+          "UHC Tägerwilen"
+         ]
+        },
+        {
+         "text": [
+          "UHC F.P. Niederwil"
+         ],
+         "highlight": true
+        },
+        {
+         "text": [
+          "9:9"
+         ]
+        }
+       ]
+      },
+      {
+       "link": {
+        "type": "web",
+        "page": "game_detail",
+        "ids": [
+         1115202
+        ]
+       },
+       "highlight": false,
+       "cells": [
+        {
+         "text": [
+          "24.10.2026",
+          "12:30"
+         ]
+        },
+        {
+         "text": [
+          "OZ Degenau",
+          "Jonschwil"
+         ],
+         "link": {
+          "type": "map",
+          "x": 9.0808105,
+          "y": 47.42916666666667
+         }
+        },
+        {
+         "text": [
+          "Junioren E Regional",
+          "Gruppe 29"
+         ],
+         "link": {
+          "type": "web",
+          "page": "league_group_detail",
+          "ids": [
+           2026,
+           12,
+           35,
+           417378
+          ]
+         }
+        },
+        {
+         "text": [
+          "Floorball Thurgau II"
+         ]
+        },
+        {
+         "text": [
+          "UHC F.P. Niederwil"
+         ],
+         "highlight": true
+        },
+        {
+         "text": [
+          "5:4"
+         ]
+        }
+       ]
+      },
+      {
+       "link": {
+        "type": "web",
+        "page": "game_detail",
+        "ids": [
+         1115203
+        ]
+       },
+       "highlight": false,
+       "cells": [
+        {
+         "text": [
+          "24.10.2026",
+          "13:00"
+         ]
+        },
+        {
+         "text": [
+          "OZ Degenau",
+          "Jonschwil"
+         ],
+         "link": {
+          "type": "map",
+          "x": 9.0808105,
+          "y": 47.42916666666667
+         }
+        },
+        {
+         "text": [
+          "Junioren E Regional",
+          "Gruppe 29"
+         ],
+         "link": {
+          "type": "web",
+          "page": "league_group_detail",
+          "ids": [
+           2026,
+           12,
+           35,
+           417378
+          ]
+         }
+        },
+        {
+         "text": [
+          "UHC F.P. Niederwil"
+         ],
+         "highlight": true
+        },
+        {
+         "text": [
+          "UHC Jonschwil Vipers"
+         ]
+        },
+        {
+         "text": [
+          "5:3"
+         ]
+        }
+       ]
+      },
+      {
+       "link": {
+        "type": "web",
+        "page": "game_detail",
+        "ids": [
+         1116209
+        ]
+       },
+       "highlight": false,
+       "cells": [
+        {
+         "text": [
+          "24.10.2026",
+          "13:35"
+         ]
+        },
+        {
+         "text": [
+          "Schule Nordstern (Thurgauerstrasse)",
+          "Zürich"
+         ],
+         "link": {
+          "type": "map",
+          "x": 8.55123,
+          "y": 47.41538
+         }
+        },
+        {
+         "text": [
+          "Juniorinnen B Regional",
+          "Gruppe 3"
+         ],
+         "link": {
+          "type": "web",
+          "page": "league_group_detail",
+          "ids": [
+           2026,
+           12,
+           42,
+           417396
+          ]
+         }
+        },
+        {
+         "text": [
+          "UHCevi Gossau"
+         ]
+        },
+        {
+         "text": [
+          "UHC F.P. Niederwil"
+         ],
+         "highlight": true
+        },
+        {
+         "text": [
+          "15:2"
+         ]
+        }
+       ]
+      },
+      {
+       "link": {
+        "type": "web",
+        "page": "game_detail",
+        "ids": [
+         1115205
+        ]
+       },
+       "highlight": false,
+       "cells": [
+        {
+         "text": [
+          "24.10.2026",
+          "14:00"
+         ]
+        },
+        {
+         "text": [
+          "OZ Degenau",
+          "Jonschwil"
+         ],
+         "link": {
+          "type": "map",
+          "x": 9.0808105,
+          "y": 47.42916666666667
+         }
+        },
+        {
+         "text": [
+          "Junioren E Regional",
+          "Gruppe 29"
+         ],
+         "link": {
+          "type": "web",
+          "page": "league_group_detail",
+          "ids": [
+           2026,
+           12,
+           35,
+           417378
+          ]
+         }
+        },
+        {
+         "text": [
+          "UHC Mettlen United"
+         ]
+        },
+        {
+         "text": [
+          "UHC F.P. Niederwil"
+         ],
+         "highlight": true
+        },
+        {
+         "text": [
+          "4:3"
+         ]
+        }
+       ]
+      },
+      {
+       "link": {
+        "type": "web",
+        "page": "game_detail",
+        "ids": [
+         1118211
+        ]
+       },
+       "highlight": false,
+       "cells": [
+        {
+         "text": [
+          "Abgesagt"
+         ]
+        },
+        {
+         "text": [
+          "MZH Berg",
+          "Berg TG"
+         ],
+         "link": {
+          "type": "map",
+          "x": 9.169375,
+          "y": 47.57863833333333
+         }
+        },
+        {
+         "text": [
+          "Junioren C Regional",
+          "Gruppe 17"
+         ],
+         "link": {
+          "type": "web",
+          "page": "league_group_detail",
+          "ids": [
+           2026,
+           12,
+           33,
+           417302
+          ]
+         }
+        },
+        {
+         "text": [
+          "UHC F.P. Niederwil"
+         ],
+         "highlight": true
+        },
+        {
+         "text": [
+          "STV Berg"
+         ]
+        },
+        {
+         "text": [
+          "-:-"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "type": "table",
+  "subtype": "table",
+  "doc": "https://office.swissunihockey.ch/api/legacy/doc",
+  "data": {
+   "context": {
+    "tabs": "on",
+    "locale": "de_CH",
+    "season": 2026,
+    "club_id": 35311,
+    "view": "full",
+    "mode": "club",
+    "page": 4,
+    "games_per_page": 10,
+    "order": "natural",
+    "direction": "asc"
+   },
+   "headers": [
+    {
+     "text": "Datum / Zeit",
+     "short": "Dat / Zeit",
+     "prefer": "fit",
+     "align": "l",
+     "width": 3,
+     "long": "Datum / Zeit"
+    },
+    {
+     "text": "Ort",
+     "align": "l",
+     "width": 4,
+     "long": "Ort",
+     "short": "Ort",
+     "prefer": "fit"
+    },
+    {
+     "text": "Liga / Gruppe",
+     "short": "Liga",
+     "prefer": "fit",
+     "align": "l",
+     "width": 4,
+     "long": "Liga / Gruppe",
+     "link": {
+      "type": "reload",
+      "resource": "/games",
+      "set_in_context": {
+       "page": 1,
+       "order": "league",
+       "direction": "asc"
+      }
+     }
+    },
+    {
+     "text": "Heimteam",
+     "short": "Heim",
+     "prefer": "fit",
+     "align": "l",
+     "width": 4,
+     "long": "Heimteam"
+    },
+    {
+     "text": "Gastteam",
+     "short": "Gast",
+     "prefer": "fit",
+     "align": "l",
+     "width": 4,
+     "long": "Gastteam"
+    },
+    {
+     "text": "Resultat",
+     "align": "l",
+     "width": 2,
+     "long": "Resultat",
+     "short": "Resultat",
+     "prefer": "fit"
+    }
+   ],
+   "title": "Spielübersicht Flying Penguins, Saison 2026/27",
+   "subtitle": null,
+   "tabs": [],
+   "slider": {
+    "text": "",
+    "next": {
+     "type": "reload",
+     "set_in_context": {
+      "page": 5
+     },
+     "resource": "/games"
+    },
+    "prev": {
+     "type": "reload",
+     "set_in_context": {
+      "page": 3
+     },
+     "resource": "/games"
+    }
+   },
+   "regions": [
+    {
+     "text": null,
+     "rows": [
+      {
+       "link": {
+        "type": "web",
+        "page": "game_detail",
+        "ids": [
+         1116211
+        ]
+       },
+       "highlight": false,
+       "cells": [
+        {
+         "text": [
+          "24.10.2026",
+          "15:25"
+         ]
+        },
+        {
+         "text": [
+          "Schule Nordstern (Thurgauerstrasse)",
+          "Zürich"
+         ],
+         "link": {
+          "type": "map",
+          "x": 8.55123,
+          "y": 47.41538
+         }
+        },
+        {
+         "text": [
+          "Juniorinnen B Regional",
+          "Gruppe 3"
+         ],
+         "link": {
+          "type": "web",
+          "page": "league_group_detail",
+          "ids": [
+           2026,
+           12,
+           42,
+           417396
+          ]
+         }
+        },
+        {
+         "text": [
+          "UHC F.P. Niederwil"
+         ],
+         "highlight": true
+        },
+        {
+         "text": [
+          "Bülach Floorball"
+         ]
+        },
+        {
+         "text": [
+          "4:5"
+         ]
+        }
+       ]
+      },
+      {
+       "link": {
+        "type": "web",
+        "page": "game_detail",
+        "ids": [
+         1105999
+        ]
+       },
+       "highlight": false,
+       "cells": [
+        {
+         "text": [
+          "25.10.2026",
+          "09:55"
+         ]
+        },
+        {
+         "text": [
+          "MZH Thurzelg",
+          "Oberbüren"
+         ],
+         "link": {
+          "type": "map",
+          "x": 9.1653025,
+          "y": 47.45300333333333
+         }
+        },
+        {
+         "text": [
+          "Herren Aktive KF 4. Liga",
+          "Gruppe 10"
+         ],
+         "link": {
+          "type": "web",
+          "page": "league_group_detail",
+          "ids": [
+           2026,
+           6,
+           12,
+           417112
+          ]
+         }
+        },
+        {
+         "text": [
+          "UHC F.P. Niederwil II"
+         ],
+         "highlight": true
+        },
+        {
+         "text": [
+          "UHC Phantoms Rafzerfeld II"
+         ]
+        },
+        {
+         "text": [
+          "7:7"
+         ]
+        }
+       ]
+      },
+      {
+       "link": {
+        "type": "web",
+        "page": "game_detail",
+        "ids": [
+         1106002
+        ]
+       },
+       "highlight": false,
+       "cells": [
+        {
+         "text": [
+          "25.10.2026",
+          "12:40"
+         ]
+        },
+        {
+         "text": [
+          "MZH Thurzelg",
+          "Oberbüren"
+         ],
+         "link": {
+          "type": "map",
+          "x": 9.1653025,
+          "y": 47.45300333333333
+         }
+        },
+        {
+         "text": [
+          "Herren Aktive KF 4. Liga",
+          "Gruppe 10"
+         ],
+         "link": {
+          "type": "web",
+          "page": "league_group_detail",
+          "ids": [
+           2026,
+           6,
+           12,
+           417112
+          ]
+         }
+        },
+        {
+         "text": [
+          "UHC F.P. Niederwil II"
+         ],
+         "highlight": true
+        },
+        {
+         "text": [
+          "Blue Mavericks Hüttwilen"
+         ]
+        },
+        {
+         "text": [
+          "6:11"
+         ]
+        }
+       ]
+      },
+      {
+       "link": {
+        "type": "web",
+        "page": "game_detail",
+        "ids": [
+         1107740
+        ]
+       },
+       "highlight": false,
+       "cells": [
+        {
+         "text": [
+          "01.11.2026",
+          "12:40"
+         ]
+        },
+        {
+         "text": [
+          "Paul Reinhart Halle",
+          "Weinfelden"
+         ],
+         "link": {
+          "type": "map",
+          "x": 9.106678333333333,
+          "y": 47.56134
+         }
+        },
+        {
+         "text": [
+          "Junioren B  Regional",
+          "Gruppe 10"
+         ],
+         "link": {
+          "type": "web",
+          "page": "league_group_detail",
+          "ids": [
+           2026,
+           12,
+           32,
+           417283
+          ]
+         }
+        },
+        {
+         "text": [
+          "Blau-Gelb Cazis"
+         ]
+        },
+        {
+         "text": [
+          "UHC F.P. Niederwil"
+         ],
+         "highlight": true
+        },
+        {
+         "text": [
+          "3:5"
+         ]
+        }
+       ]
+      },
+      {
+       "link": {
+        "type": "web",
+        "page": "game_detail",
+        "ids": [
+         1101979
+        ]
+       },
+       "highlight": false,
+       "cells": [
+        {
+         "text": [
+          "01.11.2026",
+          "14:30"
+         ]
+        },
+        {
+         "text": [
+          "Dammbühlhalle",
+          "Wängi"
+         ],
+         "link": {
+          "type": "map",
+          "x": 8.9583455,
+          "y": 47.49799333333333
+         }
+        },
+        {
+         "text": [
+          "Junioren A Regional",
+          "Gruppe 5"
+         ],
+         "link": {
+          "type": "web",
+          "page": "league_group_detail",
+          "ids": [
+           2026,
+           12,
+           31,
+           417276
+          ]
+         }
+        },
+        {
+         "text": [
+          "TSV Fortitudo Gossau"
+         ]
+        },
+        {
+         "text": [
+          "UHC F.P. Niederwil"
+         ],
+         "highlight": true
+        },
+        {
+         "text": [
+          "6:4"
+         ]
+        }
+       ]
+      },
+      {
+       "link": {
+        "type": "web",
+        "page": "game_detail",
+        "ids": [
+         1119176
+        ]
+       },
+       "highlight": false,
+       "cells": [
+        {
+         "text": [
+          "01.11.2026",
+          "14:30"
+         ]
+        },
+        {
+         "text": [
+          "Bruggwiesenhalle",
+          "Sitterdorf"
+         ],
+         "link": {
+          "type": "map",
+          "x": 9.242700000000001,
+          "y": 47.499532
+         }
+        },
+        {
+         "text": [
+          "Junioren D Regional",
+          "Gruppe 31"
+         ],
+         "link": {
+          "type": "web",
+          "page": "league_group_detail",
+          "ids": [
+           2026,
+           12,
+           34,
+           417318
+          ]
+         }
+        },
+        {
+         "text": [
+          "UHC F.P. Niederwil"
+         ],
+         "highlight": true
+        },
+        {
+         "text": [
+          "Floorball Thurgau III"
+         ]
+        },
+        {
+         "text": [
+          "14:4"
+         ]
+        }
+       ]
+      },
+      {
+       "link": {
+        "type": "web",
+        "page": "game_detail",
+        "ids": [
+         1107743
+        ]
+       },
+       "highlight": false,
+       "cells": [
+        {
+         "text": [
+          "01.11.2026",
+          "15:25"
+         ]
+        },
+        {
+         "text": [
+          "Paul Reinhart Halle",
+          "Weinfelden"
+         ],
+         "link": {
+          "type": "map",
+          "x": 9.106678333333333,
+          "y": 47.56134
+         }
+        },
+        {
+         "text": [
+          "Junioren B  Regional",
+          "Gruppe 10"
+         ],
+         "link": {
+          "type": "web",
+          "page": "league_group_detail",
+          "ids": [
+           2026,
+           12,
+           32,
+           417283
+          ]
+         }
+        },
+        {
+         "text": [
+          "Floorball Thurgau"
+         ]
+        },
+        {
+         "text": [
+          "UHC F.P. Niederwil"
+         ],
+         "highlight": true
+        },
+        {
+         "text": [
+          "3:9"
+         ]
+        }
+       ]
+      },
+      {
+       "link": {
+        "type": "web",
+        "page": "game_detail",
+        "ids": [
+         1119178
+        ]
+       },
+       "highlight": false,
+       "cells": [
+        {
+         "text": [
+          "01.11.2026",
+          "16:20"
+         ]
+        },
+        {
+         "text": [
+          "Bruggwiesenhalle",
+          "Sitterdorf"
+         ],
+         "link": {
+          "type": "map",
+          "x": 9.242700000000001,
+          "y": 47.499532
+         }
+        },
+        {
+         "text": [
+          "Junioren D Regional",
+          "Gruppe 31"
+         ],
+         "link": {
+          "type": "web",
+          "page": "league_group_detail",
+          "ids": [
+           2026,
+           12,
+           34,
+           417318
+          ]
+         }
+        },
+        {
+         "text": [
+          "United Toggenburg Bazenheid II"
+         ]
+        },
+        {
+         "text": [
+          "UHC F.P. Niederwil"
+         ],
+         "highlight": true
+        },
+        {
+         "text": [
+          "4:11"
+         ]
+        }
+       ]
+      },
+      {
+       "link": {
+        "type": "web",
+        "page": "game_detail",
+        "ids": [
+         1101981
+        ]
+       },
+       "highlight": false,
+       "cells": [
+        {
+         "text": [
+          "01.11.2026",
+          "16:20"
+         ]
+        },
+        {
+         "text": [
+          "Dammbühlhalle",
+          "Wängi"
+         ],
+         "link": {
+          "type": "map",
+          "x": 8.9583455,
+          "y": 47.49799333333333
+         }
+        },
+        {
+         "text": [
+          "Junioren A Regional",
+          "Gruppe 5"
+         ],
+         "link": {
+          "type": "web",
+          "page": "league_group_detail",
+          "ids": [
+           2026,
+           12,
+           31,
+           417276
+          ]
+         }
+        },
+        {
+         "text": [
+          "UHC F.P. Niederwil"
+         ],
+         "highlight": true
+        },
+        {
+         "text": [
+          "Barracudas Oberthurgau"
+         ]
+        },
+        {
+         "text": [
+          "3:10"
+         ]
+        }
+       ]
+      },
+      {
+       "link": {
+        "type": "web",
+        "page": "game_detail",
+        "ids": [
+         1115208
+        ]
+       },
+       "highlight": false,
+       "cells": [
+        {
+         "text": [
+          "07.11.2026",
+          "09:30"
+         ]
+        },
+        {
+         "text": [
+          "Ifang",
+          "Bazenheid"
+         ],
+         "link": {
+          "type": "map",
+          "x": 9.063778333333333,
+          "y": 47.4145
+         }
+        },
+        {
+         "text": [
+          "Junioren E Regional",
+          "Gruppe 29"
+         ],
+         "link": {
+          "type": "web",
+          "page": "league_group_detail",
+          "ids": [
+           2026,
+           12,
+           35,
+           417378
+          ]
+         }
+        },
+        {
+         "text": [
+          "UHC F.P. Niederwil"
+         ],
+         "highlight": true
+        },
+        {
+         "text": [
+          "Red Lions Frauenfeld III"
+         ]
+        },
+        {
+         "text": [
+          "1:9"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "type": "table",
+  "subtype": "table",
+  "doc": "https://office.swissunihockey.ch/api/legacy/doc",
+  "data": {
+   "context": {
+    "tabs": "on",
+    "locale": "de_CH",
+    "season": 2026,
+    "club_id": 35311,
+    "view": "full",
+    "mode": "club",
+    "page": 5,
+    "games_per_page": 10,
+    "order": "natural",
+    "direction": "asc"
+   },
+   "headers": [
+    {
+     "text": "Datum / Zeit",
+     "short": "Dat / Zeit",
+     "prefer": "fit",
+     "align": "l",
+     "width": 3,
+     "long": "Datum / Zeit"
+    },
+    {
+     "text": "Ort",
+     "align": "l",
+     "width": 4,
+     "long": "Ort",
+     "short": "Ort",
+     "prefer": "fit"
+    },
+    {
+     "text": "Liga / Gruppe",
+     "short": "Liga",
+     "prefer": "fit",
+     "align": "l",
+     "width": 4,
+     "long": "Liga / Gruppe",
+     "link": {
+      "type": "reload",
+      "resource": "/games",
+      "set_in_context": {
+       "page": 1,
+       "order": "league",
+       "direction": "asc"
+      }
+     }
+    },
+    {
+     "text": "Heimteam",
+     "short": "Heim",
+     "prefer": "fit",
+     "align": "l",
+     "width": 4,
+     "long": "Heimteam"
+    },
+    {
+     "text": "Gastteam",
+     "short": "Gast",
+     "prefer": "fit",
+     "align": "l",
+     "width": 4,
+     "long": "Gastteam"
+    },
+    {
+     "text": "Resultat",
+     "align": "l",
+     "width": 2,
+     "long": "Resultat",
+     "short": "Resultat",
+     "prefer": "fit"
+    }
+   ],
+   "title": "Spielübersicht Flying Penguins, Saison 2026/27",
+   "subtitle": null,
+   "tabs": [],
+   "slider": {
+    "text": "",
+    "next": {
+     "type": "reload",
+     "set_in_context": {
+      "page": 6
+     },
+     "resource": "/games"
+    },
+    "prev": {
+     "type": "reload",
+     "set_in_context": {
+      "page": 4
+     },
+     "resource": "/games"
+    }
+   },
+   "regions": [
+    {
+     "text": null,
+     "rows": [
+      {
+       "link": {
+        "type": "web",
+        "page": "game_detail",
+        "ids": [
+         1115210
+        ]
+       },
+       "highlight": false,
+       "cells": [
+        {
+         "text": [
+          "07.11.2026",
+          "10:30"
+         ]
+        },
+        {
+         "text": [
+          "Ifang",
+          "Bazenheid"
+         ],
+         "link": {
+          "type": "map",
+          "x": 9.063778333333333,
+          "y": 47.4145
+         }
+        },
+        {
+         "text": [
+          "Junioren E Regional",
+          "Gruppe 29"
+         ],
+         "link": {
+          "type": "web",
+          "page": "league_group_detail",
+          "ids": [
+           2026,
+           12,
+           35,
+           417378
+          ]
+         }
+        },
+        {
+         "text": [
+          "UHC F.P. Niederwil"
+         ],
+         "highlight": true
+        },
+        {
+         "text": [
+          "Floorball Thurgau II"
+         ]
+        },
+        {
+         "text": [
+          "8:6"
+         ]
+        }
+       ]
+      },
+      {
+       "link": {
+        "type": "web",
+        "page": "game_detail",
+        "ids": [
+         1115212
+        ]
+       },
+       "highlight": false,
+       "cells": [
+        {
+         "text": [
+          "07.11.2026",
+          "11:30"
+         ]
+        },
+        {
+         "text": [
+          "Ifang",
+          "Bazenheid"
+         ],
+         "link": {
+          "type": "map",
+          "x": 9.063778333333333,
+          "y": 47.4145
+         }
+        },
+        {
+         "text": [
+          "Junioren E Regional",
+          "Gruppe 29"
+         ],
+         "link": {
+          "type": "web",
+          "page": "league_group_detail",
+          "ids": [
+           2026,
+           12,
+           35,
+           417378
+          ]
+         }
+        },
+        {
+         "text": [
+          "UHC Mettlen United"
+         ]
+        },
+        {
+         "text": [
+          "UHC F.P. Niederwil"
+         ],
+         "highlight": true
+        },
+        {
+         "text": [
+          "4:4"
+         ]
+        }
+       ]
+      },
+      {
+       "link": {
+        "type": "web",
+        "page": "game_detail",
+        "ids": [
+         1104022
+        ]
+       },
+       "highlight": false,
+       "cells": [
+        {
+         "text": [
+          "08.11.2026",
+          "12:40"
+         ]
+        },
+        {
+         "text": [
+          "AL arena",
+          "Gossau ZH"
+         ],
+         "link": {
+          "type": "map",
+          "x": 8.768488,
+          "y": 47.299515
+         }
+        },
+        {
+         "text": [
+          "Herren Aktive KF 1. Liga",
+          "Gruppe 2"
+         ],
+         "link": {
+          "type": "web",
+          "page": "league_group_detail",
+          "ids": [
+           2026,
+           3,
+           12,
+           417096
+          ]
+         }
+        },
+        {
+         "text": [
+          "UHC Löwen Bürglen"
+         ]
+        },
+        {
+         "text": [
+          "UHC F.P. Niederwil"
+         ],
+         "highlight": true
+        },
+        {
+         "text": [
+          "6:7"
+         ]
+        }
+       ]
+      },
+      {
+       "link": {
+        "type": "web",
+        "page": "game_detail",
+        "ids": [
+         1104025
+        ]
+       },
+       "highlight": false,
+       "cells": [
+        {
+         "text": [
+          "08.11.2026",
+          "15:25"
+         ]
+        },
+        {
+         "text": [
+          "AL arena",
+          "Gossau ZH"
+         ],
+         "link": {
+          "type": "map",
+          "x": 8.768488,
+          "y": 47.299515
+         }
+        },
+        {
+         "text": [
+          "Herren Aktive KF 1. Liga",
+          "Gruppe 2"
+         ],
+         "link": {
+          "type": "web",
+          "page": "league_group_detail",
+          "ids": [
+           2026,
+           3,
+           12,
+           417096
+          ]
+         }
+        },
+        {
+         "text": [
+          "UHC Elgg"
+         ]
+        },
+        {
+         "text": [
+          "UHC F.P. Niederwil"
+         ],
+         "highlight": true
+        },
+        {
+         "text": [
+          "12:6"
+         ]
+        }
+       ]
+      },
+      {
+       "link": {
+        "type": "web",
+        "page": "game_detail",
+        "ids": [
+         1116214
+        ]
+       },
+       "highlight": false,
+       "cells": [
+        {
+         "text": [
+          "14.11.2026",
+          "09:55"
+         ]
+        },
+        {
+         "text": [
+          "Sporthalle Seeblick",
+          "Mörschwil"
+         ],
+         "link": {
+          "type": "map",
+          "x": 9.425282796223959,
+          "y": 47.469486490885416
+         }
+        },
+        {
+         "text": [
+          "Juniorinnen B Regional",
+          "Gruppe 3"
+         ],
+         "link": {
+          "type": "web",
+          "page": "league_group_detail",
+          "ids": [
+           2026,
+           12,
+           42,
+           417396
+          ]
+         }
+        },
+        {
+         "text": [
+          "UHC F.P. Niederwil"
+         ],
+         "highlight": true
+        },
+        {
+         "text": [
+          "Jona-Uznach Flames"
+         ]
+        },
+        {
+         "text": [
+          "4:4"
+         ]
+        }
+       ]
+      },
+      {
+       "link": {
+        "type": "web",
+        "page": "game_detail",
+        "ids": [
+         1116216
+        ]
+       },
+       "highlight": false,
+       "cells": [
+        {
+         "text": [
+          "14.11.2026",
+          "11:45"
+         ]
+        },
+        {
+         "text": [
+          "Sporthalle Seeblick",
+          "Mörschwil"
+         ],
+         "link": {
+          "type": "map",
+          "x": 9.425282796223959,
+          "y": 47.469486490885416
+         }
+        },
+        {
+         "text": [
+          "Juniorinnen B Regional",
+          "Gruppe 3"
+         ],
+         "link": {
+          "type": "web",
+          "page": "league_group_detail",
+          "ids": [
+           2026,
+           12,
+           42,
+           417396
+          ]
+         }
+        },
+        {
+         "text": [
+          "Traktor Buchberg-Rüdl."
+         ]
+        },
+        {
+         "text": [
+          "UHC F.P. Niederwil"
+         ],
+         "highlight": true
+        },
+        {
+         "text": [
+          "5:6"
+         ]
+        }
+       ]
+      },
+      {
+       "link": {
+        "type": "web",
+        "page": "game_detail",
+        "ids": [
+         1118217
+        ]
+       },
+       "highlight": false,
+       "cells": [
+        {
+         "text": [
+          "14.11.2026",
+          "12:40"
+         ]
+        },
+        {
+         "text": [
+          "Paul Reinhart Halle",
+          "Weinfelden"
+         ],
+         "link": {
+          "type": "map",
+          "x": 9.106678333333333,
+          "y": 47.56134
+         }
+        },
+        {
+         "text": [
+          "Junioren C Regional",
+          "Gruppe 17"
+         ],
+         "link": {
+          "type": "web",
+          "page": "league_group_detail",
+          "ids": [
+           2026,
+           12,
+           33,
+           417302
+          ]
+         }
+        },
+        {
+         "text": [
+          "UHC F.P. Niederwil"
+         ],
+         "highlight": true
+        },
+        {
+         "text": [
+          "unihockey erlen"
+         ]
+        },
+        {
+         "text": [
+          "12:13"
+         ]
+        }
+       ]
+      },
+      {
+       "link": {
+        "type": "web",
+        "page": "game_detail",
+        "ids": [
+         1119181
+        ]
+       },
+       "highlight": false,
+       "cells": [
+        {
+         "text": [
+          "15.11.2026",
+          "09:55"
+         ]
+        },
+        {
+         "text": [
+          "Sporthalle Seeblick",
+          "Mörschwil"
+         ],
+         "link": {
+          "type": "map",
+          "x": 9.425282796223959,
+          "y": 47.469486490885416
+         }
+        },
+        {
+         "text": [
+          "Junioren D Regional",
+          "Gruppe 31"
+         ],
+         "link": {
+          "type": "web",
+          "page": "league_group_detail",
+          "ids": [
+           2026,
+           12,
+           34,
+           417318
+          ]
+         }
+        },
+        {
+         "text": [
+          "UHC F.P. Niederwil"
+         ],
+         "highlight": true
+        },
+        {
+         "text": [
+          "WASA St. Gallen II"
+         ]
+        },
+        {
+         "text": [
+          "10:5"
+         ]
+        }
+       ]
+      },
+      {
+       "link": {
+        "type": "web",
+        "page": "game_detail",
+        "ids": [
+         1107747
+        ]
+       },
+       "highlight": false,
+       "cells": [
+        {
+         "text": [
+          "15.11.2026",
+          "09:55"
+         ]
+        },
+        {
+         "text": [
+          "MZH Thurzelg",
+          "Oberbüren"
+         ],
+         "link": {
+          "type": "map",
+          "x": 9.1653025,
+          "y": 47.45300333333333
+         }
+        },
+        {
+         "text": [
+          "Junioren B  Regional",
+          "Gruppe 10"
+         ],
+         "link": {
+          "type": "web",
+          "page": "league_group_detail",
+          "ids": [
+           2026,
+           12,
+           32,
+           417283
+          ]
+         }
+        },
+        {
+         "text": [
+          "UHC D.B. Disentis"
+         ]
+        },
+        {
+         "text": [
+          "UHC F.P. Niederwil"
+         ],
+         "highlight": true
+        },
+        {
+         "text": [
+          "2:18"
+         ]
+        }
+       ]
+      },
+      {
+       "link": {
+        "type": "web",
+        "page": "game_detail",
+        "ids": [
+         1107749
+        ]
+       },
+       "highlight": false,
+       "cells": [
+        {
+         "text": [
+          "15.11.2026",
+          "11:45"
+         ]
+        },
+        {
+         "text": [
+          "MZH Thurzelg",
+          "Oberbüren"
+         ],
+         "link": {
+          "type": "map",
+          "x": 9.1653025,
+          "y": 47.45300333333333
+         }
+        },
+        {
+         "text": [
+          "Junioren B  Regional",
+          "Gruppe 10"
+         ],
+         "link": {
+          "type": "web",
+          "page": "league_group_detail",
+          "ids": [
+           2026,
+           12,
+           32,
+           417283
+          ]
+         }
+        },
+        {
+         "text": [
+          "UHCevi Gossau II"
+         ]
+        },
+        {
+         "text": [
+          "UHC F.P. Niederwil"
+         ],
+         "highlight": true
+        },
+        {
+         "text": [
+          "8:6"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "type": "table",
+  "subtype": "table",
+  "doc": "https://office.swissunihockey.ch/api/legacy/doc",
+  "data": {
+   "context": {
+    "tabs": "on",
+    "locale": "de_CH",
+    "season": 2026,
+    "club_id": 35311,
+    "view": "full",
+    "mode": "club",
+    "page": 6,
+    "games_per_page": 10,
+    "order": "natural",
+    "direction": "asc"
+   },
+   "headers": [
+    {
+     "text": "Datum / Zeit",
+     "short": "Dat / Zeit",
+     "prefer": "fit",
+     "align": "l",
+     "width": 3,
+     "long": "Datum / Zeit"
+    },
+    {
+     "text": "Ort",
+     "align": "l",
+     "width": 4,
+     "long": "Ort",
+     "short": "Ort",
+     "prefer": "fit"
+    },
+    {
+     "text": "Liga / Gruppe",
+     "short": "Liga",
+     "prefer": "fit",
+     "align": "l",
+     "width": 4,
+     "long": "Liga / Gruppe",
+     "link": {
+      "type": "reload",
+      "resource": "/games",
+      "set_in_context": {
+       "page": 1,
+       "order": "league",
+       "direction": "asc"
+      }
+     }
+    },
+    {
+     "text": "Heimteam",
+     "short": "Heim",
+     "prefer": "fit",
+     "align": "l",
+     "width": 4,
+     "long": "Heimteam"
+    },
+    {
+     "text": "Gastteam",
+     "short": "Gast",
+     "prefer": "fit",
+     "align": "l",
+     "width": 4,
+     "long": "Gastteam"
+    },
+    {
+     "text": "Resultat",
+     "align": "l",
+     "width": 2,
+     "long": "Resultat",
+     "short": "Resultat",
+     "prefer": "fit"
+    }
+   ],
+   "title": "Spielübersicht Flying Penguins, Saison 2026/27",
+   "subtitle": null,
+   "tabs": [],
+   "slider": {
+    "text": "",
+    "next": {
+     "type": "reload",
+     "set_in_context": {
+      "page": 7
+     },
+     "resource": "/games"
+    },
+    "prev": {
+     "type": "reload",
+     "set_in_context": {
+      "page": 5
+     },
+     "resource": "/games"
+    }
+   },
+   "regions": [
+    {
+     "text": null,
+     "rows": [
+      {
+       "link": {
+        "type": "web",
+        "page": "game_detail",
+        "ids": [
+         1106012
+        ]
+       },
+       "highlight": false,
+       "cells": [
+        {
+         "text": [
+          "15.11.2026",
+          "12:40"
+         ]
+        },
+        {
+         "text": [
+          "Saalsporthalle Schalmenacker",
+          "Rafz"
+         ],
+         "link": {
+          "type": "map",
+          "x": 8.538810000000002,
+          "y": 47.605940000000004
+         }
+        },
+        {
+         "text": [
+          "Herren Aktive KF 4. Liga",
+          "Gruppe 10"
+         ],
+         "link": {
+          "type": "web",
+          "page": "league_group_detail",
+          "ids": [
+           2026,
+           6,
+           12,
+           417112
+          ]
+         }
+        },
+        {
+         "text": [
+          "UHC F.P. Niederwil II"
+         ],
+         "highlight": true
+        },
+        {
+         "text": [
+          "UHC Jonschwil Vipers"
+         ]
+        },
+        {
+         "text": [
+          "4:2"
+         ]
+        }
+       ]
+      },
+      {
+       "link": {
+        "type": "web",
+        "page": "game_detail",
+        "ids": [
+         1119184
+        ]
+       },
+       "highlight": false,
+       "cells": [
+        {
+         "text": [
+          "15.11.2026",
+          "12:40"
+         ]
+        },
+        {
+         "text": [
+          "Sporthalle Seeblick",
+          "Mörschwil"
+         ],
+         "link": {
+          "type": "map",
+          "x": 9.425282796223959,
+          "y": 47.469486490885416
+         }
+        },
+        {
+         "text": [
+          "Junioren D Regional",
+          "Gruppe 31"
+         ],
+         "link": {
+          "type": "web",
+          "page": "league_group_detail",
+          "ids": [
+           2026,
+           12,
+           34,
+           417318
+          ]
+         }
+        },
+        {
+         "text": [
+          "Unihockey Wölfe Bischofszell"
+         ]
+        },
+        {
+         "text": [
+          "UHC F.P. Niederwil"
+         ],
+         "highlight": true
+        },
+        {
+         "text": [
+          "3:14"
+         ]
+        }
+       ]
+      },
+      {
+       "link": {
+        "type": "web",
+        "page": "game_detail",
+        "ids": [
+         1106015
+        ]
+       },
+       "highlight": false,
+       "cells": [
+        {
+         "text": [
+          "15.11.2026",
+          "15:25"
+         ]
+        },
+        {
+         "text": [
+          "Saalsporthalle Schalmenacker",
+          "Rafz"
+         ],
+         "link": {
+          "type": "map",
+          "x": 8.538810000000002,
+          "y": 47.605940000000004
+         }
+        },
+        {
+         "text": [
+          "Herren Aktive KF 4. Liga",
+          "Gruppe 10"
+         ],
+         "link": {
+          "type": "web",
+          "page": "league_group_detail",
+          "ids": [
+           2026,
+           6,
+           12,
+           417112
+          ]
+         }
+        },
+        {
+         "text": [
+          "Wolves Züri Unterland II"
+         ]
+        },
+        {
+         "text": [
+          "UHC F.P. Niederwil II"
+         ],
+         "highlight": true
+        },
+        {
+         "text": [
+          "6:3"
+         ]
+        }
+       ]
+      },
+      {
+       "link": {
+        "type": "web",
+        "page": "game_detail",
+        "ids": [
+         1101982
+        ]
+       },
+       "highlight": false,
+       "cells": [
+        {
+         "text": [
+          "22.11.2026",
+          "09:00"
+         ]
+        },
+        {
+         "text": [
+          "AL arena",
+          "Gossau ZH"
+         ],
+         "link": {
+          "type": "map",
+          "x": 8.768488,
+          "y": 47.299515
+         }
+        },
+        {
+         "text": [
+          "Junioren A Regional",
+          "Gruppe 5"
+         ],
+         "link": {
+          "type": "web",
+          "page": "league_group_detail",
+          "ids": [
+           2026,
+           12,
+           31,
+           417276
+          ]
+         }
+        },
+        {
+         "text": [
+          "UHC F.P. Niederwil"
+         ],
+         "highlight": true
+        },
+        {
+         "text": [
+          "UHCevi Gossau II"
+         ]
+        },
+        {
+         "text": [
+          "4:13"
+         ]
+        }
+       ]
+      },
+      {
+       "link": {
+        "type": "web",
+        "page": "game_detail",
+        "ids": [
+         1101984
+        ]
+       },
+       "highlight": false,
+       "cells": [
+        {
+         "text": [
+          "22.11.2026",
+          "10:50"
+         ]
+        },
+        {
+         "text": [
+          "AL arena",
+          "Gossau ZH"
+         ],
+         "link": {
+          "type": "map",
+          "x": 8.768488,
+          "y": 47.299515
+         }
+        },
+        {
+         "text": [
+          "Junioren A Regional",
+          "Gruppe 5"
+         ],
+         "link": {
+          "type": "web",
+          "page": "league_group_detail",
+          "ids": [
+           2026,
+           12,
+           31,
+           417276
+          ]
+         }
+        },
+        {
+         "text": [
+          "UHC Wängi"
+         ]
+        },
+        {
+         "text": [
+          "UHC F.P. Niederwil"
+         ],
+         "highlight": true
+        },
+        {
+         "text": [
+          "3:11"
+         ]
+        }
+       ]
+      },
+      {
+       "link": {
+        "type": "web",
+        "page": "game_detail",
+        "ids": [
+         1115225
+        ]
+       },
+       "highlight": false,
+       "cells": [
+        {
+         "text": [
+          "22.11.2026",
+          "12:00"
+         ]
+        },
+        {
+         "text": [
+          "Turnhalle Ebnet-Saal",
+          "Bronschhofen"
+         ],
+         "link": {
+          "type": "map",
+          "x": 9.033493333333332,
+          "y": 47.474666666666664
+         }
+        },
+        {
+         "text": [
+          "Junioren E Regional",
+          "Gruppe 29"
+         ],
+         "link": {
+          "type": "web",
+          "page": "league_group_detail",
+          "ids": [
+           2026,
+           12,
+           35,
+           417378
+          ]
+         }
+        },
+        {
+         "text": [
+          "Floorball Thurgau II"
+         ]
+        },
+        {
+         "text": [
+          "UHC F.P. Niederwil"
+         ],
+         "highlight": true
+        },
+        {
+         "text": [
+          "12:5"
+         ]
+        }
+       ]
+      },
+      {
+       "link": {
+        "type": "web",
+        "page": "game_detail",
+        "ids": [
+         1115228
+        ]
+       },
+       "highlight": false,
+       "cells": [
+        {
+         "text": [
+          "22.11.2026",
+          "13:30"
+         ]
+        },
+        {
+         "text": [
+          "Turnhalle Ebnet-Saal",
+          "Bronschhofen"
+         ],
+         "link": {
+          "type": "map",
+          "x": 9.033493333333332,
+          "y": 47.474666666666664
+         }
+        },
+        {
+         "text": [
+          "Junioren E Regional",
+          "Gruppe 29"
+         ],
+         "link": {
+          "type": "web",
+          "page": "league_group_detail",
+          "ids": [
+           2026,
+           12,
+           35,
+           417378
+          ]
+         }
+        },
+        {
+         "text": [
+          "Red Lions Frauenfeld III"
+         ]
+        },
+        {
+         "text": [
+          "UHC F.P. Niederwil"
+         ],
+         "highlight": true
+        },
+        {
+         "text": [
+          "5:4"
+         ]
+        }
+       ]
+      },
+      {
+       "link": {
+        "type": "web",
+        "page": "game_detail",
+        "ids": [
+         1115229
+        ]
+       },
+       "highlight": false,
+       "cells": [
+        {
+         "text": [
+          "22.11.2026",
+          "14:00"
+         ]
+        },
+        {
+         "text": [
+          "Turnhalle Ebnet-Saal",
+          "Bronschhofen"
+         ],
+         "link": {
+          "type": "map",
+          "x": 9.033493333333332,
+          "y": 47.474666666666664
+         }
+        },
+        {
+         "text": [
+          "Junioren E Regional",
+          "Gruppe 29"
+         ],
+         "link": {
+          "type": "web",
+          "page": "league_group_detail",
+          "ids": [
+           2026,
+           12,
+           35,
+           417378
+          ]
+         }
+        },
+        {
+         "text": [
+          "UHC F.P. Niederwil"
+         ],
+         "highlight": true
+        },
+        {
+         "text": [
+          "unihockey erlen I"
+         ]
+        },
+        {
+         "text": [
+          "1:5"
+         ]
+        }
+       ]
+      },
+      {
+       "link": {
+        "type": "web",
+        "page": "game_detail",
+        "ids": [
+         1119196
+        ]
+       },
+       "highlight": false,
+       "cells": [
+        {
+         "text": [
+          "heute",
+          "14:30"
+         ]
+        },
+        {
+         "text": [
+          "Ifang",
+          "Bazenheid"
+         ],
+         "link": {
+          "type": "map",
+          "x": 9.063778333333333,
+          "y": 47.4145
+         }
+        },
+        {
+         "text": [
+          "Junioren D Regional",
+          "Gruppe 31"
+         ],
+         "link": {
+          "type": "web",
+          "page": "league_group_detail",
+          "ids": [
+           2026,
+           12,
+           34,
+           417318
+          ]
+         }
+        },
+        {
+         "text": [
+          "UHC F.P. Niederwil"
+         ],
+         "highlight": true
+        },
+        {
+         "text": [
+          "UHT H.S. Bronschhofen IV"
+         ]
+        },
+        {
+         "text": [
+          "4:8"
+         ]
+        }
+       ]
+      },
+      {
+       "link": {
+        "type": "web",
+        "page": "game_detail",
+        "ids": [
+         1119199
+        ]
+       },
+       "highlight": false,
+       "cells": [
+        {
+         "text": [
+          "heute",
+          "17:15"
+         ]
+        },
+        {
+         "text": [
+          "Ifang",
+          "Bazenheid"
+         ],
+         "link": {
+          "type": "map",
+          "x": 9.063778333333333,
+          "y": 47.4145
+         }
+        },
+        {
+         "text": [
+          "Junioren D Regional",
+          "Gruppe 31"
+         ],
+         "link": {
+          "type": "web",
+          "page": "league_group_detail",
+          "ids": [
+           2026,
+           12,
+           34,
+           417318
+          ]
+         }
+        },
+        {
+         "text": [
+          "WASA St. Gallen I"
+         ]
+        },
+        {
+         "text": [
+          "UHC F.P. Niederwil"
+         ],
+         "highlight": true
+        },
+        {
+         "text": [
+          ""
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "type": "table",
+  "subtype": "table",
+  "doc": "https://office.swissunihockey.ch/api/legacy/doc",
+  "data": {
+   "context": {
+    "tabs": "on",
+    "locale": "de_CH",
+    "season": 2026,
+    "club_id": 35311,
+    "view": "full",
+    "mode": "club",
+    "page": 7,
+    "games_per_page": 10,
+    "order": "natural",
+    "direction": "asc"
+   },
+   "headers": [
+    {
+     "text": "Datum / Zeit",
+     "short": "Dat / Zeit",
+     "prefer": "fit",
+     "align": "l",
+     "width": 3,
+     "long": "Datum / Zeit"
+    },
+    {
+     "text": "Ort",
+     "align": "l",
+     "width": 4,
+     "long": "Ort",
+     "short": "Ort",
+     "prefer": "fit"
+    },
+    {
+     "text": "Liga / Gruppe",
+     "short": "Liga",
+     "prefer": "fit",
+     "align": "l",
+     "width": 4,
+     "long": "Liga / Gruppe",
+     "link": {
+      "type": "reload",
+      "resource": "/games",
+      "set_in_context": {
+       "page": 1,
+       "order": "league",
+       "direction": "asc"
+      }
+     }
+    },
+    {
+     "text": "Heimteam",
+     "short": "Heim",
+     "prefer": "fit",
+     "align": "l",
+     "width": 4,
+     "long": "Heimteam"
+    },
+    {
+     "text": "Gastteam",
+     "short": "Gast",
+     "prefer": "fit",
+     "align": "l",
+     "width": 4,
+     "long": "Gastteam"
+    },
+    {
+     "text": "Resultat",
+     "align": "l",
+     "width": 2,
+     "long": "Resultat",
+     "short": "Resultat",
+     "prefer": "fit"
+    }
+   ],
+   "title": "Spielübersicht Flying Penguins, Saison 2026/27",
+   "subtitle": null,
+   "tabs": [],
+   "slider": {
+    "text": "",
+    "next": {
+     "type": "reload",
+     "set_in_context": {
+      "page": 8
+     },
+     "resource": "/games"
+    },
+    "prev": {
+     "type": "reload",
+     "set_in_context": {
+      "page": 6
+     },
+     "resource": "/games"
+    }
+   },
+   "regions": [
+    {
+     "text": null,
+     "rows": [
+      {
+       "link": {
+        "type": "web",
+        "page": "game_detail",
+        "ids": [
+         1104028
+        ]
+       },
+       "highlight": false,
+       "cells": [
+        {
+         "text": [
+          "29.11.2026",
+          "09:00"
+         ]
+        },
+        {
+         "text": [
+          "Sportzentrum Arkaden",
+          "Davos Platz"
+         ],
+         "link": {
+          "type": "map",
+          "x": 9.822258333333334,
+          "y": 46.79649666666667
+         }
+        },
+        {
+         "text": [
+          "Herren Aktive KF 1. Liga",
+          "Gruppe 2"
+         ],
+         "link": {
+          "type": "web",
+          "page": "league_group_detail",
+          "ids": [
+           2026,
+           3,
+           12,
+           417096
+          ]
+         }
+        },
+        {
+         "text": [
+          "Traktor Buchberg-Rüdl."
+         ]
+        },
+        {
+         "text": [
+          "UHC F.P. Niederwil"
+         ],
+         "highlight": true
+        },
+        {
+         "text": [
+          ""
+         ]
+        }
+       ]
+      },
+      {
+       "link": {
+        "type": "web",
+        "page": "game_detail",
+        "ids": [
+         1107756
+        ]
+       },
+       "highlight": false,
+       "cells": [
+        {
+         "text": [
+          "29.11.2026",
+          "09:00"
+         ]
+        },
+        {
+         "text": [
+          "Sportzentrum Acla da Font.",
+          "Disentis/Mustér"
+         ],
+         "link": {
+          "type": "map",
+          "x": 8.845044,
+          "y": 46.699486666666665
+         }
+        },
+        {
+         "text": [
+          "Junioren B  Regional",
+          "Gruppe 10"
+         ],
+         "link": {
+          "type": "web",
+          "page": "league_group_detail",
+          "ids": [
+           2026,
+           12,
+           32,
+           417283
+          ]
+         }
+        },
+        {
+         "text": [
+          "UHC F.P. Niederwil"
+         ],
+         "highlight": true
+        },
+        {
+         "text": [
+          "UHC Speicher Bears"
+         ]
+        },
+        {
+         "text": [
+          ""
+         ]
+        }
+       ]
+      },
+      {
+       "link": {
+        "type": "web",
+        "page": "game_detail",
+        "ids": [
+         1107758
+        ]
+       },
+       "highlight": false,
+       "cells": [
+        {
+         "text": [
+          "29.11.2026",
+          "10:50"
+         ]
+        },
+        {
+         "text": [
+          "Sportzentrum Acla da Font.",
+          "Disentis/Mustér"
+         ],
+         "link": {
+          "type": "map",
+          "x": 8.845044,
+          "y": 46.699486666666665
+         }
+        },
+        {
+         "text": [
+          "Junioren B  Regional",
+          "Gruppe 10"
+         ],
+         "link": {
+          "type": "web",
+          "page": "league_group_detail",
+          "ids": [
+           2026,
+           12,
+           32,
+           417283
+          ]
+         }
+        },
+        {
+         "text": [
+          "Unihockey emotion Hinwil"
+         ]
+        },
+        {
+         "text": [
+          "UHC F.P. Niederwil"
+         ],
+         "highlight": true
+        },
+        {
+         "text": [
+          ""
+         ]
+        }
+       ]
+      },
+      {
+       "link": {
+        "type": "web",
+        "page": "game_detail",
+        "ids": [
+         1104031
+        ]
+       },
+       "highlight": false,
+       "cells": [
+        {
+         "text": [
+          "29.11.2026",
+          "11:45"
+         ]
+        },
+        {
+         "text": [
+          "Sportzentrum Arkaden",
+          "Davos Platz"
+         ],
+         "link": {
+          "type": "map",
+          "x": 9.822258333333334,
+          "y": 46.79649666666667
+         }
+        },
+        {
+         "text": [
+          "Herren Aktive KF 1. Liga",
+          "Gruppe 2"
+         ],
+         "link": {
+          "type": "web",
+          "page": "league_group_detail",
+          "ids": [
+           2026,
+           3,
+           12,
+           417096
+          ]
+         }
+        },
+        {
+         "text": [
+          "UHCevi Gossau"
+         ]
+        },
+        {
+         "text": [
+          "UHC F.P. Niederwil"
+         ],
+         "highlight": true
+        },
+        {
+         "text": [
+          ""
+         ]
+        }
+       ]
+      },
+      {
+       "link": {
+        "type": "web",
+        "page": "game_detail",
+        "ids": [
+         1118219
+        ]
+       },
+       "highlight": false,
+       "cells": [
+        {
+         "text": [
+          "05.12.2026",
+          "09:00"
+         ]
+        },
+        {
+         "text": [
+          "Kantihalle Frauenfeld",
+          "Frauenfeld"
+         ],
+         "link": {
+          "type": "map",
+          "x": 8.905145000000001,
+          "y": 47.55433333333334
+         }
+        },
+        {
+         "text": [
+          "Junioren C Regional",
+          "Gruppe 17"
+         ],
+         "link": {
+          "type": "web",
+          "page": "league_group_detail",
+          "ids": [
+           2026,
+           12,
+           33,
+           417302
+          ]
+         }
+        },
+        {
+         "text": [
+          "UHC F.P. Niederwil"
+         ],
+         "highlight": true
+        },
+        {
+         "text": [
+          "unihockeyaltnau"
+         ]
+        },
+        {
+         "text": [
+          ""
+         ]
+        }
+       ]
+      },
+      {
+       "link": {
+        "type": "web",
+        "page": "game_detail",
+        "ids": [
+         1118223
+        ]
+       },
+       "highlight": false,
+       "cells": [
+        {
+         "text": [
+          "05.12.2026",
+          "11:45"
+         ]
+        },
+        {
+         "text": [
+          "Kantihalle Frauenfeld",
+          "Frauenfeld"
+         ],
+         "link": {
+          "type": "map",
+          "x": 8.905145000000001,
+          "y": 47.55433333333334
+         }
+        },
+        {
+         "text": [
+          "Junioren C Regional",
+          "Gruppe 17"
+         ],
+         "link": {
+          "type": "web",
+          "page": "league_group_detail",
+          "ids": [
+           2026,
+           12,
+           33,
+           417302
+          ]
+         }
+        },
+        {
+         "text": [
+          "Floorball Thurgau"
+         ]
+        },
+        {
+         "text": [
+          "UHC F.P. Niederwil"
+         ],
+         "highlight": true
+        },
+        {
+         "text": [
+          ""
+         ]
+        }
+       ]
+      },
+      {
+       "link": {
+        "type": "web",
+        "page": "game_detail",
+        "ids": [
+         1106018
+        ]
+       },
+       "highlight": false,
+       "cells": [
+        {
+         "text": [
+          "06.12.2026",
+          "09:00"
+         ]
+        },
+        {
+         "text": [
+          "OZ Degenau",
+          "Jonschwil"
+         ],
+         "link": {
+          "type": "map",
+          "x": 9.0808105,
+          "y": 47.42916666666667
+         }
+        },
+        {
+         "text": [
+          "Herren Aktive KF 4. Liga",
+          "Gruppe 10"
+         ],
+         "link": {
+          "type": "web",
+          "page": "league_group_detail",
+          "ids": [
+           2026,
+           6,
+           12,
+           417112
+          ]
+         }
+        },
+        {
+         "text": [
+          "UHC F.P. Niederwil II"
+         ],
+         "highlight": true
+        },
+        {
+         "text": [
+          "Traktor Buchberg-Rüdl. II"
+         ]
+        },
+        {
+         "text": [
+          ""
+         ]
+        }
+       ]
+      },
+      {
+       "link": {
+        "type": "web",
+        "page": "game_detail",
+        "ids": [
+         1106020
+        ]
+       },
+       "highlight": false,
+       "cells": [
+        {
+         "text": [
+          "06.12.2026",
+          "10:50"
+         ]
+        },
+        {
+         "text": [
+          "OZ Degenau",
+          "Jonschwil"
+         ],
+         "link": {
+          "type": "map",
+          "x": 9.0808105,
+          "y": 47.42916666666667
+         }
+        },
+        {
+         "text": [
+          "Herren Aktive KF 4. Liga",
+          "Gruppe 10"
+         ],
+         "link": {
+          "type": "web",
+          "page": "league_group_detail",
+          "ids": [
+           2026,
+           6,
+           12,
+           417112
+          ]
+         }
+        },
+        {
+         "text": [
+          "TV Hemmental"
+         ]
+        },
+        {
+         "text": [
+          "UHC F.P. Niederwil II"
+         ],
+         "highlight": true
+        },
+        {
+         "text": [
+          ""
+         ]
+        }
+       ]
+      },
+      {
+       "link": {
+        "type": "web",
+        "page": "game_detail",
+        "ids": [
+         1115237
+        ]
+       },
+       "highlight": false,
+       "cells": [
+        {
+         "text": [
+          "06.12.2026",
+          "12:00"
+         ]
+        },
+        {
+         "text": [
+          "Paul Reinhart Halle",
+          "Weinfelden"
+         ],
+         "link": {
+          "type": "map",
+          "x": 9.106678333333333,
+          "y": 47.56134
+         }
+        },
+        {
+         "text": [
+          "Junioren E Regional",
+          "Gruppe 29"
+         ],
+         "link": {
+          "type": "web",
+          "page": "league_group_detail",
+          "ids": [
+           2026,
+           12,
+           35,
+           417378
+          ]
+         }
+        },
+        {
+         "text": [
+          "UHC F.P. Niederwil"
+         ],
+         "highlight": true
+        },
+        {
+         "text": [
+          "unihockey erlen I"
+         ]
+        },
+        {
+         "text": [
+          ""
+         ]
+        }
+       ]
+      },
+      {
+       "link": {
+        "type": "web",
+        "page": "game_detail",
+        "ids": [
+         1115239
+        ]
+       },
+       "highlight": false,
+       "cells": [
+        {
+         "text": [
+          "06.12.2026",
+          "13:00"
+         ]
+        },
+        {
+         "text": [
+          "Paul Reinhart Halle",
+          "Weinfelden"
+         ],
+         "link": {
+          "type": "map",
+          "x": 9.106678333333333,
+          "y": 47.56134
+         }
+        },
+        {
+         "text": [
+          "Junioren E Regional",
+          "Gruppe 29"
+         ],
+         "link": {
+          "type": "web",
+          "page": "league_group_detail",
+          "ids": [
+           2026,
+           12,
+           35,
+           417378
+          ]
+         }
+        },
+        {
+         "text": [
+          "UHC Mettlen United"
+         ]
+        },
+        {
+         "text": [
+          "UHC F.P. Niederwil"
+         ],
+         "highlight": true
+        },
+        {
+         "text": [
+          ""
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "type": "table",
+  "subtype": "table",
+  "doc": "https://office.swissunihockey.ch/api/legacy/doc",
+  "data": {
+   "context": {
+    "tabs": "on",
+    "locale": "de_CH",
+    "season": 2026,
+    "club_id": 35311,
+    "view": "full",
+    "mode": "club",
+    "page": 8,
+    "games_per_page": 10,
+    "order": "natural",
+    "direction": "asc"
+   },
+   "headers": [
+    {
+     "text": "Datum / Zeit",
+     "short": "Dat / Zeit",
+     "prefer": "fit",
+     "align": "l",
+     "width": 3,
+     "long": "Datum / Zeit"
+    },
+    {
+     "text": "Ort",
+     "align": "l",
+     "width": 4,
+     "long": "Ort",
+     "short": "Ort",
+     "prefer": "fit"
+    },
+    {
+     "text": "Liga / Gruppe",
+     "short": "Liga",
+     "prefer": "fit",
+     "align": "l",
+     "width": 4,
+     "long": "Liga / Gruppe",
+     "link": {
+      "type": "reload",
+      "resource": "/games",
+      "set_in_context": {
+       "page": 1,
+       "order": "league",
+       "direction": "asc"
+      }
+     }
+    },
+    {
+     "text": "Heimteam",
+     "short": "Heim",
+     "prefer": "fit",
+     "align": "l",
+     "width": 4,
+     "long": "Heimteam"
+    },
+    {
+     "text": "Gastteam",
+     "short": "Gast",
+     "prefer": "fit",
+     "align": "l",
+     "width": 4,
+     "long": "Gastteam"
+    },
+    {
+     "text": "Resultat",
+     "align": "l",
+     "width": 2,
+     "long": "Resultat",
+     "short": "Resultat",
+     "prefer": "fit"
+    }
+   ],
+   "title": "Spielübersicht Flying Penguins, Saison 2026/27",
+   "subtitle": null,
+   "tabs": [],
+   "slider": {
+    "text": "",
+    "next": {
+     "type": "reload",
+     "set_in_context": {
+      "page": 9
+     },
+     "resource": "/games"
+    },
+    "prev": {
+     "type": "reload",
+     "set_in_context": {
+      "page": 7
+     },
+     "resource": "/games"
+    }
+   },
+   "regions": [
+    {
+     "text": null,
+     "rows": [
+      {
+       "link": {
+        "type": "web",
+        "page": "game_detail",
+        "ids": [
+         1115242
+        ]
+       },
+       "highlight": false,
+       "cells": [
+        {
+         "text": [
+          "06.12.2026",
+          "14:30"
+         ]
+        },
+        {
+         "text": [
+          "Paul Reinhart Halle",
+          "Weinfelden"
+         ],
+         "link": {
+          "type": "map",
+          "x": 9.106678333333333,
+          "y": 47.56134
+         }
+        },
+        {
+         "text": [
+          "Junioren E Regional",
+          "Gruppe 29"
+         ],
+         "link": {
+          "type": "web",
+          "page": "league_group_detail",
+          "ids": [
+           2026,
+           12,
+           35,
+           417378
+          ]
+         }
+        },
+        {
+         "text": [
+          "UHC F.P. Niederwil"
+         ],
+         "highlight": true
+        },
+        {
+         "text": [
+          "UHT H.S. Bronschhofen I"
+         ]
+        },
+        {
+         "text": [
+          ""
+         ]
+        }
+       ]
+      },
+      {
+       "link": {
+        "type": "web",
+        "page": "game_detail",
+        "ids": [
+         1101991
+        ]
+       },
+       "highlight": false,
+       "cells": [
+        {
+         "text": [
+          "13.12.2026",
+          "09:00"
+         ]
+        },
+        {
+         "text": [
+          "MZH Dorf",
+          "Bäretswil"
+         ],
+         "link": {
+          "type": "map",
+          "x": 8.85489501953125,
+          "y": 47.336177571614584
+         }
+        },
+        {
+         "text": [
+          "Junioren A Regional",
+          "Gruppe 5"
+         ],
+         "link": {
+          "type": "web",
+          "page": "league_group_detail",
+          "ids": [
+           2026,
+           12,
+           31,
+           417276
+          ]
+         }
+        },
+        {
+         "text": [
+          "UHC F.P. Niederwil"
+         ],
+         "highlight": true
+        },
+        {
+         "text": [
+          "UHC Jonschwil Vipers"
+         ]
+        },
+        {
+         "text": [
+          ""
+         ]
+        }
+       ]
+      },
+      {
+       "link": {
+        "type": "web",
+        "page": "game_detail",
+        "ids": [
+         1101993
+        ]
+       },
+       "highlight": false,
+       "cells": [
+        {
+         "text": [
+          "13.12.2026",
+          "10:50"
+         ]
+        },
+        {
+         "text": [
+          "MZH Dorf",
+          "Bäretswil"
+         ],
+         "link": {
+          "type": "map",
+          "x": 8.85489501953125,
+          "y": 47.336177571614584
+         }
+        },
+        {
+         "text": [
+          "Junioren A Regional",
+          "Gruppe 5"
+         ],
+         "link": {
+          "type": "web",
+          "page": "league_group_detail",
+          "ids": [
+           2026,
+           12,
+           31,
+           417276
+          ]
+         }
+        },
+        {
+         "text": [
+          "emotion weinfelden"
+         ]
+        },
+        {
+         "text": [
+          "UHC F.P. Niederwil"
+         ],
+         "highlight": true
+        },
+        {
+         "text": [
+          ""
+         ]
+        }
+       ]
+      },
+      {
+       "link": {
+        "type": "web",
+        "page": "game_detail",
+        "ids": [
+         1116222
+        ]
+       },
+       "highlight": false,
+       "cells": [
+        {
+         "text": [
+          "19.12.2026",
+          "09:00"
+         ]
+        },
+        {
+         "text": [
+          "AL arena",
+          "Gossau ZH"
+         ],
+         "link": {
+          "type": "map",
+          "x": 8.768488,
+          "y": 47.299515
+         }
+        },
+        {
+         "text": [
+          "Juniorinnen B Regional",
+          "Gruppe 3"
+         ],
+         "link": {
+          "type": "web",
+          "page": "league_group_detail",
+          "ids": [
+           2026,
+           12,
+           42,
+           417396
+          ]
+         }
+        },
+        {
+         "text": [
+          "FB Riders DBR"
+         ]
+        },
+        {
+         "text": [
+          "UHC F.P. Niederwil"
+         ],
+         "highlight": true
+        },
+        {
+         "text": [
+          ""
+         ]
+        }
+       ]
+      },
+      {
+       "link": {
+        "type": "web",
+        "page": "game_detail",
+        "ids": [
+         1116225
+        ]
+       },
+       "highlight": false,
+       "cells": [
+        {
+         "text": [
+          "19.12.2026",
+          "11:45"
+         ]
+        },
+        {
+         "text": [
+          "AL arena",
+          "Gossau ZH"
+         ],
+         "link": {
+          "type": "map",
+          "x": 8.768488,
+          "y": 47.299515
+         }
+        },
+        {
+         "text": [
+          "Juniorinnen B Regional",
+          "Gruppe 3"
+         ],
+         "link": {
+          "type": "web",
+          "page": "league_group_detail",
+          "ids": [
+           2026,
+           12,
+           42,
+           417396
+          ]
+         }
+        },
+        {
+         "text": [
+          "UHC F.P. Niederwil"
+         ],
+         "highlight": true
+        },
+        {
+         "text": [
+          "TSV Mörschwil Dragons"
+         ]
+        },
+        {
+         "text": [
+          ""
+         ]
+        }
+       ]
+      },
+      {
+       "link": {
+        "type": "web",
+        "page": "game_detail",
+        "ids": [
+         1119200
+        ]
+       },
+       "highlight": false,
+       "cells": [
+        {
+         "text": [
+          "20.12.2026",
+          "09:00"
+         ]
+        },
+        {
+         "text": [
+          "MZH Thurzelg",
+          "Oberbüren"
+         ],
+         "link": {
+          "type": "map",
+          "x": 9.1653025,
+          "y": 47.45300333333333
+         }
+        },
+        {
+         "text": [
+          "Junioren D Regional",
+          "Gruppe 31"
+         ],
+         "link": {
+          "type": "web",
+          "page": "league_group_detail",
+          "ids": [
+           2026,
+           12,
+           34,
+           417318
+          ]
+         }
+        },
+        {
+         "text": [
+          "UHC F.P. Niederwil"
+         ],
+         "highlight": true
+        },
+        {
+         "text": [
+          "TSV Mörschwil Dragons"
+         ]
+        },
+        {
+         "text": [
+          ""
+         ]
+        }
+       ]
+      },
+      {
+       "link": {
+        "type": "web",
+        "page": "game_detail",
+        "ids": [
+         1107772
+        ]
+       },
+       "highlight": false,
+       "cells": [
+        {
+         "text": [
+          "20.12.2026",
+          "14:30"
+         ]
+        },
+        {
+         "text": [
+          "AL arena",
+          "Gossau ZH"
+         ],
+         "link": {
+          "type": "map",
+          "x": 8.768488,
+          "y": 47.299515
+         }
+        },
+        {
+         "text": [
+          "Junioren B  Regional",
+          "Gruppe 10"
+         ],
+         "link": {
+          "type": "web",
+          "page": "league_group_detail",
+          "ids": [
+           2026,
+           12,
+           32,
+           417283
+          ]
+         }
+        },
+        {
+         "text": [
+          "UHC Eschenbach"
+         ]
+        },
+        {
+         "text": [
+          "UHC F.P. Niederwil"
+         ],
+         "highlight": true
+        },
+        {
+         "text": [
+          ""
+         ]
+        }
+       ]
+      },
+      {
+       "link": {
+        "type": "web",
+        "page": "game_detail",
+        "ids": [
+         1107775
+        ]
+       },
+       "highlight": false,
+       "cells": [
+        {
+         "text": [
+          "20.12.2026",
+          "17:15"
+         ]
+        },
+        {
+         "text": [
+          "AL arena",
+          "Gossau ZH"
+         ],
+         "link": {
+          "type": "map",
+          "x": 8.768488,
+          "y": 47.299515
+         }
+        },
+        {
+         "text": [
+          "Junioren B  Regional",
+          "Gruppe 10"
+         ],
+         "link": {
+          "type": "web",
+          "page": "league_group_detail",
+          "ids": [
+           2026,
+           12,
+           32,
+           417283
+          ]
+         }
+        },
+        {
+         "text": [
+          "UHC F.P. Niederwil"
+         ],
+         "highlight": true
+        },
+        {
+         "text": [
+          "Unihockey Tösstal"
+         ]
+        },
+        {
+         "text": [
+          ""
+         ]
+        }
+       ]
+      },
+      {
+       "link": {
+        "type": "web",
+        "page": "game_detail",
+        "ids": [
+         1115243
+        ]
+       },
+       "highlight": false,
+       "cells": [
+        {
+         "text": [
+          "09.01.2027",
+          "09:00"
+         ]
+        },
+        {
+         "text": [
+          "Kantihalle Frauenfeld",
+          "Frauenfeld"
+         ],
+         "link": {
+          "type": "map",
+          "x": 8.905145000000001,
+          "y": 47.55433333333334
+         }
+        },
+        {
+         "text": [
+          "Junioren E Regional",
+          "Gruppe 29"
+         ],
+         "link": {
+          "type": "web",
+          "page": "league_group_detail",
+          "ids": [
+           2026,
+           12,
+           35,
+           417378
+          ]
+         }
+        },
+        {
+         "text": [
+          "UHC F.P. Niederwil"
+         ],
+         "highlight": true
+        },
+        {
+         "text": [
+          "Red Lions Frauenfeld III"
+         ]
+        },
+        {
+         "text": [
+          ""
+         ]
+        }
+       ]
+      },
+      {
+       "link": {
+        "type": "web",
+        "page": "game_detail",
+        "ids": [
+         1116232
+        ]
+       },
+       "highlight": false,
+       "cells": [
+        {
+         "text": [
+          "09.01.2027",
+          "09:55"
+         ]
+        },
+        {
+         "text": [
+          "Sporthalle Hirslen",
+          "Bülach"
+         ],
+         "link": {
+          "type": "map",
+          "x": 8.525657,
+          "y": 47.521932
+         }
+        },
+        {
+         "text": [
+          "Juniorinnen B Regional",
+          "Gruppe 3"
+         ],
+         "link": {
+          "type": "web",
+          "page": "league_group_detail",
+          "ids": [
+           2026,
+           12,
+           42,
+           417396
+          ]
+         }
+        },
+        {
+         "text": [
+          "UHC F.P. Niederwil"
+         ],
+         "highlight": true
+        },
+        {
+         "text": [
+          "Pfannenstiel Egg"
+         ]
+        },
+        {
+         "text": [
+          ""
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "type": "table",
+  "subtype": "table",
+  "doc": "https://office.swissunihockey.ch/api/legacy/doc",
+  "data": {
+   "context": {
+    "tabs": "on",
+    "locale": "de_CH",
+    "season": 2026,
+    "club_id": 35311,
+    "view": "full",
+    "mode": "club",
+    "page": 9,
+    "games_per_page": 10,
+    "order": "natural",
+    "direction": "asc"
+   },
+   "headers": [
+    {
+     "text": "Datum / Zeit",
+     "short": "Dat / Zeit",
+     "prefer": "fit",
+     "align": "l",
+     "width": 3,
+     "long": "Datum / Zeit"
+    },
+    {
+     "text": "Ort",
+     "align": "l",
+     "width": 4,
+     "long": "Ort",
+     "short": "Ort",
+     "prefer": "fit"
+    },
+    {
+     "text": "Liga / Gruppe",
+     "short": "Liga",
+     "prefer": "fit",
+     "align": "l",
+     "width": 4,
+     "long": "Liga / Gruppe",
+     "link": {
+      "type": "reload",
+      "resource": "/games",
+      "set_in_context": {
+       "page": 1,
+       "order": "league",
+       "direction": "asc"
+      }
+     }
+    },
+    {
+     "text": "Heimteam",
+     "short": "Heim",
+     "prefer": "fit",
+     "align": "l",
+     "width": 4,
+     "long": "Heimteam"
+    },
+    {
+     "text": "Gastteam",
+     "short": "Gast",
+     "prefer": "fit",
+     "align": "l",
+     "width": 4,
+     "long": "Gastteam"
+    },
+    {
+     "text": "Resultat",
+     "align": "l",
+     "width": 2,
+     "long": "Resultat",
+     "short": "Resultat",
+     "prefer": "fit"
+    }
+   ],
+   "title": "Spielübersicht Flying Penguins, Saison 2026/27",
+   "subtitle": null,
+   "tabs": [],
+   "slider": {
+    "text": "",
+    "next": {
+     "type": "reload",
+     "set_in_context": {
+      "page": 10
+     },
+     "resource": "/games"
+    },
+    "prev": {
+     "type": "reload",
+     "set_in_context": {
+      "page": 8
+     },
+     "resource": "/games"
+    }
+   },
+   "regions": [
+    {
+     "text": null,
+     "rows": [
+      {
+       "link": {
+        "type": "web",
+        "page": "game_detail",
+        "ids": [
+         1115245
+        ]
+       },
+       "highlight": false,
+       "cells": [
+        {
+         "text": [
+          "09.01.2027",
+          "10:00"
+         ]
+        },
+        {
+         "text": [
+          "Kantihalle Frauenfeld",
+          "Frauenfeld"
+         ],
+         "link": {
+          "type": "map",
+          "x": 8.905145000000001,
+          "y": 47.55433333333334
+         }
+        },
+        {
+         "text": [
+          "Junioren E Regional",
+          "Gruppe 29"
+         ],
+         "link": {
+          "type": "web",
+          "page": "league_group_detail",
+          "ids": [
+           2026,
+           12,
+           35,
+           417378
+          ]
+         }
+        },
+        {
+         "text": [
+          "UHC Jonschwil Vipers"
+         ]
+        },
+        {
+         "text": [
+          "UHC F.P. Niederwil"
+         ],
+         "highlight": true
+        },
+        {
+         "text": [
+          ""
+         ]
+        }
+       ]
+      },
+      {
+       "link": {
+        "type": "web",
+        "page": "game_detail",
+        "ids": [
+         1115248
+        ]
+       },
+       "highlight": false,
+       "cells": [
+        {
+         "text": [
+          "09.01.2027",
+          "11:30"
+         ]
+        },
+        {
+         "text": [
+          "Kantihalle Frauenfeld",
+          "Frauenfeld"
+         ],
+         "link": {
+          "type": "map",
+          "x": 8.905145000000001,
+          "y": 47.55433333333334
+         }
+        },
+        {
+         "text": [
+          "Junioren E Regional",
+          "Gruppe 29"
+         ],
+         "link": {
+          "type": "web",
+          "page": "league_group_detail",
+          "ids": [
+           2026,
+           12,
+           35,
+           417378
+          ]
+         }
+        },
+        {
+         "text": [
+          "UHC F.P. Niederwil"
+         ],
+         "highlight": true
+        },
+        {
+         "text": [
+          "UHT H.S. Bronschhofen I"
+         ]
+        },
+        {
+         "text": [
+          ""
+         ]
+        }
+       ]
+      },
+      {
+       "link": {
+        "type": "web",
+        "page": "game_detail",
+        "ids": [
+         1116234
+        ]
+       },
+       "highlight": false,
+       "cells": [
+        {
+         "text": [
+          "09.01.2027",
+          "11:45"
+         ]
+        },
+        {
+         "text": [
+          "Sporthalle Hirslen",
+          "Bülach"
+         ],
+         "link": {
+          "type": "map",
+          "x": 8.525657,
+          "y": 47.521932
+         }
+        },
+        {
+         "text": [
+          "Juniorinnen B Regional",
+          "Gruppe 3"
+         ],
+         "link": {
+          "type": "web",
+          "page": "league_group_detail",
+          "ids": [
+           2026,
+           12,
+           42,
+           417396
+          ]
+         }
+        },
+        {
+         "text": [
+          "Floorball Zurich Lioness"
+         ]
+        },
+        {
+         "text": [
+          "UHC F.P. Niederwil"
+         ],
+         "highlight": true
+        },
+        {
+         "text": [
+          ""
+         ]
+        }
+       ]
+      },
+      {
+       "link": {
+        "type": "web",
+        "page": "game_detail",
+        "ids": [
+         1104042
+        ]
+       },
+       "highlight": false,
+       "cells": [
+        {
+         "text": [
+          "10.01.2027",
+          "12:40"
+         ]
+        },
+        {
+         "text": [
+          "Sporthalle Rüdlingen-Buchberg",
+          "Rüdlingen"
+         ],
+         "link": {
+          "type": "map",
+          "x": 8.56766,
+          "y": 47.57864
+         }
+        },
+        {
+         "text": [
+          "Herren Aktive KF 1. Liga",
+          "Gruppe 2"
+         ],
+         "link": {
+          "type": "web",
+          "page": "league_group_detail",
+          "ids": [
+           2026,
+           3,
+           12,
+           417096
+          ]
+         }
+        },
+        {
+         "text": [
+          "DT Bäretswil"
+         ]
+        },
+        {
+         "text": [
+          "UHC F.P. Niederwil"
+         ],
+         "highlight": true
+        },
+        {
+         "text": [
+          ""
+         ]
+        }
+       ]
+      },
+      {
+       "link": {
+        "type": "web",
+        "page": "game_detail",
+        "ids": [
+         1104045
+        ]
+       },
+       "highlight": false,
+       "cells": [
+        {
+         "text": [
+          "10.01.2027",
+          "15:25"
+         ]
+        },
+        {
+         "text": [
+          "Sporthalle Rüdlingen-Buchberg",
+          "Rüdlingen"
+         ],
+         "link": {
+          "type": "map",
+          "x": 8.56766,
+          "y": 47.57864
+         }
+        },
+        {
+         "text": [
+          "Herren Aktive KF 1. Liga",
+          "Gruppe 2"
+         ],
+         "link": {
+          "type": "web",
+          "page": "league_group_detail",
+          "ids": [
+           2026,
+           3,
+           12,
+           417096
+          ]
+         }
+        },
+        {
+         "text": [
+          "I. M. Davos-Klosters"
+         ]
+        },
+        {
+         "text": [
+          "UHC F.P. Niederwil"
+         ],
+         "highlight": true
+        },
+        {
+         "text": [
+          ""
+         ]
+        }
+       ]
+      },
+      {
+       "link": {
+        "type": "web",
+        "page": "game_detail",
+        "ids": [
+         1102004
+        ]
+       },
+       "highlight": false,
+       "cells": [
+        {
+         "text": [
+          "17.01.2027",
+          "12:40"
+         ]
+        },
+        {
+         "text": [
+          "OZ Degenau",
+          "Jonschwil"
+         ],
+         "link": {
+          "type": "map",
+          "x": 9.0808105,
+          "y": 47.42916666666667
+         }
+        },
+        {
+         "text": [
+          "Junioren A Regional",
+          "Gruppe 5"
+         ],
+         "link": {
+          "type": "web",
+          "page": "league_group_detail",
+          "ids": [
+           2026,
+           12,
+           31,
+           417276
+          ]
+         }
+        },
+        {
+         "text": [
+          "UHC Speicher Bears"
+         ]
+        },
+        {
+         "text": [
+          "UHC F.P. Niederwil"
+         ],
+         "highlight": true
+        },
+        {
+         "text": [
+          ""
+         ]
+        }
+       ]
+      },
+      {
+       "link": {
+        "type": "web",
+        "page": "game_detail",
+        "ids": [
+         1107783
+        ]
+       },
+       "highlight": false,
+       "cells": [
+        {
+         "text": [
+          "17.01.2027",
+          "15:25"
+         ]
+        },
+        {
+         "text": [
+          "Zentralturnhalle Speicher",
+          "Speicher"
+         ],
+         "link": {
+          "type": "map",
+          "x": 9.445465087890625,
+          "y": 47.409423828125
+         }
+        },
+        {
+         "text": [
+          "Junioren B  Regional",
+          "Gruppe 10"
+         ],
+         "link": {
+          "type": "web",
+          "page": "league_group_detail",
+          "ids": [
+           2026,
+           12,
+           32,
+           417283
+          ]
+         }
+        },
+        {
+         "text": [
+          "UHC F.P. Niederwil"
+         ],
+         "highlight": true
+        },
+        {
+         "text": [
+          "Blau-Gelb Cazis"
+         ]
+        },
+        {
+         "text": [
+          ""
+         ]
+        }
+       ]
+      },
+      {
+       "link": {
+        "type": "web",
+        "page": "game_detail",
+        "ids": [
+         1102007
+        ]
+       },
+       "highlight": false,
+       "cells": [
+        {
+         "text": [
+          "17.01.2027",
+          "15:25"
+         ]
+        },
+        {
+         "text": [
+          "OZ Degenau",
+          "Jonschwil"
+         ],
+         "link": {
+          "type": "map",
+          "x": 9.0808105,
+          "y": 47.42916666666667
+         }
+        },
+        {
+         "text": [
+          "Junioren A Regional",
+          "Gruppe 5"
+         ],
+         "link": {
+          "type": "web",
+          "page": "league_group_detail",
+          "ids": [
+           2026,
+           12,
+           31,
+           417276
+          ]
+         }
+        },
+        {
+         "text": [
+          "UHC F.P. Niederwil"
+         ],
+         "highlight": true
+        },
+        {
+         "text": [
+          "DT Bäretswil"
+         ]
+        },
+        {
+         "text": [
+          ""
+         ]
+        }
+       ]
+      },
+      {
+       "link": {
+        "type": "web",
+        "page": "game_detail",
+        "ids": [
+         1107785
+        ]
+       },
+       "highlight": false,
+       "cells": [
+        {
+         "text": [
+          "17.01.2027",
+          "17:15"
+         ]
+        },
+        {
+         "text": [
+          "Zentralturnhalle Speicher",
+          "Speicher"
+         ],
+         "link": {
+          "type": "map",
+          "x": 9.445465087890625,
+          "y": 47.409423828125
+         }
+        },
+        {
+         "text": [
+          "Junioren B  Regional",
+          "Gruppe 10"
+         ],
+         "link": {
+          "type": "web",
+          "page": "league_group_detail",
+          "ids": [
+           2026,
+           12,
+           32,
+           417283
+          ]
+         }
+        },
+        {
+         "text": [
+          "STV Walzenhausen"
+         ]
+        },
+        {
+         "text": [
+          "UHC F.P. Niederwil"
+         ],
+         "highlight": true
+        },
+        {
+         "text": [
+          ""
+         ]
+        }
+       ]
+      },
+      {
+       "link": {
+        "type": "web",
+        "page": "game_detail",
+        "ids": [
+         1116241
+        ]
+       },
+       "highlight": false,
+       "cells": [
+        {
+         "text": [
+          "23.01.2027",
+          "09:55"
+         ]
+        },
+        {
+         "text": [
+          "Kirchwies",
+          "Egg b. Zürich"
+         ],
+         "link": {
+          "type": "map",
+          "x": 8.693046666666667,
+          "y": 47.299675
+         }
+        },
+        {
+         "text": [
+          "Juniorinnen B Regional",
+          "Gruppe 3"
+         ],
+         "link": {
+          "type": "web",
+          "page": "league_group_detail",
+          "ids": [
+           2026,
+           12,
+           42,
+           417396
+          ]
+         }
+        },
+        {
+         "text": [
+          "UHC F.P. Niederwil"
+         ],
+         "highlight": true
+        },
+        {
+         "text": [
+          "UHCevi Gossau"
+         ]
+        },
+        {
+         "text": [
+          ""
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "type": "table",
+  "subtype": "table",
+  "doc": "https://office.swissunihockey.ch/api/legacy/doc",
+  "data": {
+   "context": {
+    "tabs": "on",
+    "locale": "de_CH",
+    "season": 2026,
+    "club_id": 35311,
+    "view": "full",
+    "mode": "club",
+    "page": 10,
+    "games_per_page": 10,
+    "order": "natural",
+    "direction": "asc"
+   },
+   "headers": [
+    {
+     "text": "Datum / Zeit",
+     "short": "Dat / Zeit",
+     "prefer": "fit",
+     "align": "l",
+     "width": 3,
+     "long": "Datum / Zeit"
+    },
+    {
+     "text": "Ort",
+     "align": "l",
+     "width": 4,
+     "long": "Ort",
+     "short": "Ort",
+     "prefer": "fit"
+    },
+    {
+     "text": "Liga / Gruppe",
+     "short": "Liga",
+     "prefer": "fit",
+     "align": "l",
+     "width": 4,
+     "long": "Liga / Gruppe",
+     "link": {
+      "type": "reload",
+      "resource": "/games",
+      "set_in_context": {
+       "page": 1,
+       "order": "league",
+       "direction": "asc"
+      }
+     }
+    },
+    {
+     "text": "Heimteam",
+     "short": "Heim",
+     "prefer": "fit",
+     "align": "l",
+     "width": 4,
+     "long": "Heimteam"
+    },
+    {
+     "text": "Gastteam",
+     "short": "Gast",
+     "prefer": "fit",
+     "align": "l",
+     "width": 4,
+     "long": "Gastteam"
+    },
+    {
+     "text": "Resultat",
+     "align": "l",
+     "width": 2,
+     "long": "Resultat",
+     "short": "Resultat",
+     "prefer": "fit"
+    }
+   ],
+   "title": "Spielübersicht Flying Penguins, Saison 2026/27",
+   "subtitle": null,
+   "tabs": [],
+   "slider": {
+    "text": "",
+    "next": {
+     "type": "reload",
+     "set_in_context": {
+      "page": 11
+     },
+     "resource": "/games"
+    },
+    "prev": {
+     "type": "reload",
+     "set_in_context": {
+      "page": 9
+     },
+     "resource": "/games"
+    }
+   },
+   "regions": [
+    {
+     "text": null,
+     "rows": [
+      {
+       "link": {
+        "type": "web",
+        "page": "game_detail",
+        "ids": [
+         1115262
+        ]
+       },
+       "highlight": false,
+       "cells": [
+        {
+         "text": [
+          "23.01.2027",
+          "12:30"
+         ]
+        },
+        {
+         "text": [
+          "MZH Thurzelg",
+          "Oberbüren"
+         ],
+         "link": {
+          "type": "map",
+          "x": 9.1653025,
+          "y": 47.45300333333333
+         }
+        },
+        {
+         "text": [
+          "Junioren E Regional",
+          "Gruppe 29"
+         ],
+         "link": {
+          "type": "web",
+          "page": "league_group_detail",
+          "ids": [
+           2026,
+           12,
+           35,
+           417378
+          ]
+         }
+        },
+        {
+         "text": [
+          "Floorball Thurgau II"
+         ]
+        },
+        {
+         "text": [
+          "UHC F.P. Niederwil"
+         ],
+         "highlight": true
+        },
+        {
+         "text": [
+          ""
+         ]
+        }
+       ]
+      },
+      {
+       "link": {
+        "type": "web",
+        "page": "game_detail",
+        "ids": [
+         1116244
+        ]
+       },
+       "highlight": false,
+       "cells": [
+        {
+         "text": [
+          "23.01.2027",
+          "12:40"
+         ]
+        },
+        {
+         "text": [
+          "Kirchwies",
+          "Egg b. Zürich"
+         ],
+         "link": {
+          "type": "map",
+          "x": 8.693046666666667,
+          "y": 47.299675
+         }
+        },
+        {
+         "text": [
+          "Juniorinnen B Regional",
+          "Gruppe 3"
+         ],
+         "link": {
+          "type": "web",
+          "page": "league_group_detail",
+          "ids": [
+           2026,
+           12,
+           42,
+           417396
+          ]
+         }
+        },
+        {
+         "text": [
+          "Bülach Floorball"
+         ]
+        },
+        {
+         "text": [
+          "UHC F.P. Niederwil"
+         ],
+         "highlight": true
+        },
+        {
+         "text": [
+          ""
+         ]
+        }
+       ]
+      },
+      {
+       "link": {
+        "type": "web",
+        "page": "game_detail",
+        "ids": [
+         1115263
+        ]
+       },
+       "highlight": false,
+       "cells": [
+        {
+         "text": [
+          "23.01.2027",
+          "13:00"
+         ]
+        },
+        {
+         "text": [
+          "MZH Thurzelg",
+          "Oberbüren"
+         ],
+         "link": {
+          "type": "map",
+          "x": 9.1653025,
+          "y": 47.45300333333333
+         }
+        },
+        {
+         "text": [
+          "Junioren E Regional",
+          "Gruppe 29"
+         ],
+         "link": {
+          "type": "web",
+          "page": "league_group_detail",
+          "ids": [
+           2026,
+           12,
+           35,
+           417378
+          ]
+         }
+        },
+        {
+         "text": [
+          "UHC F.P. Niederwil"
+         ],
+         "highlight": true
+        },
+        {
+         "text": [
+          "Red Lions Frauenfeld III"
+         ]
+        },
+        {
+         "text": [
+          ""
+         ]
+        }
+       ]
+      },
+      {
+       "link": {
+        "type": "web",
+        "page": "game_detail",
+        "ids": [
+         1115265
+        ]
+       },
+       "highlight": false,
+       "cells": [
+        {
+         "text": [
+          "23.01.2027",
+          "14:00"
+         ]
+        },
+        {
+         "text": [
+          "MZH Thurzelg",
+          "Oberbüren"
+         ],
+         "link": {
+          "type": "map",
+          "x": 9.1653025,
+          "y": 47.45300333333333
+         }
+        },
+        {
+         "text": [
+          "Junioren E Regional",
+          "Gruppe 29"
+         ],
+         "link": {
+          "type": "web",
+          "page": "league_group_detail",
+          "ids": [
+           2026,
+           12,
+           35,
+           417378
+          ]
+         }
+        },
+        {
+         "text": [
+          "UHT H.S. Bronschhofen I"
+         ]
+        },
+        {
+         "text": [
+          "UHC F.P. Niederwil"
+         ],
+         "highlight": true
+        },
+        {
+         "text": [
+          ""
+         ]
+        }
+       ]
+      },
+      {
+       "link": {
+        "type": "web",
+        "page": "game_detail",
+        "ids": [
+         1106028
+        ]
+       },
+       "highlight": false,
+       "cells": [
+        {
+         "text": [
+          "24.01.2027",
+          "09:00"
+         ]
+        },
+        {
+         "text": [
+          "Kanti Halle Wil",
+          "Wil SG"
+         ],
+         "link": {
+          "type": "map",
+          "x": 9.033249918619791,
+          "y": 47.45933430989583
+         }
+        },
+        {
+         "text": [
+          "Herren Aktive KF 4. Liga",
+          "Gruppe 10"
+         ],
+         "link": {
+          "type": "web",
+          "page": "league_group_detail",
+          "ids": [
+           2026,
+           6,
+           12,
+           417112
+          ]
+         }
+        },
+        {
+         "text": [
+          "UHC F.P. Niederwil II"
+         ],
+         "highlight": true
+        },
+        {
+         "text": [
+          "UHC B.S. Embrach II"
+         ]
+        },
+        {
+         "text": [
+          ""
+         ]
+        }
+       ]
+      },
+      {
+       "link": {
+        "type": "web",
+        "page": "game_detail",
+        "ids": [
+         1106031
+        ]
+       },
+       "highlight": false,
+       "cells": [
+        {
+         "text": [
+          "24.01.2027",
+          "11:45"
+         ]
+        },
+        {
+         "text": [
+          "Kanti Halle Wil",
+          "Wil SG"
+         ],
+         "link": {
+          "type": "map",
+          "x": 9.033249918619791,
+          "y": 47.45933430989583
+         }
+        },
+        {
+         "text": [
+          "Herren Aktive KF 4. Liga",
+          "Gruppe 10"
+         ],
+         "link": {
+          "type": "web",
+          "page": "league_group_detail",
+          "ids": [
+           2026,
+           6,
+           12,
+           417112
+          ]
+         }
+        },
+        {
+         "text": [
+          "UHC F.P. Niederwil II"
+         ],
+         "highlight": true
+        },
+        {
+         "text": [
+          "Black Barons Wil"
+         ]
+        },
+        {
+         "text": [
+          ""
+         ]
+        }
+       ]
+      },
+      {
+       "link": {
+        "type": "web",
+        "page": "game_detail",
+        "ids": [
+         1104054
+        ]
+       },
+       "highlight": false,
+       "cells": [
+        {
+         "text": [
+          "24.01.2027",
+          "14:30"
+         ]
+        },
+        {
+         "text": [
+          "MZH Dorf",
+          "Bäretswil"
+         ],
+         "link": {
+          "type": "map",
+          "x": 8.85489501953125,
+          "y": 47.336177571614584
+         }
+        },
+        {
+         "text": [
+          "Herren Aktive KF 1. Liga",
+          "Gruppe 2"
+         ],
+         "link": {
+          "type": "web",
+          "page": "league_group_detail",
+          "ids": [
+           2026,
+           3,
+           12,
+           417096
+          ]
+         }
+        },
+        {
+         "text": [
+          "TSV Mörschwil Dragons"
+         ]
+        },
+        {
+         "text": [
+          "UHC F.P. Niederwil"
+         ],
+         "highlight": true
+        },
+        {
+         "text": [
+          ""
+         ]
+        }
+       ]
+      },
+      {
+       "link": {
+        "type": "web",
+        "page": "game_detail",
+        "ids": [
+         1104056
+        ]
+       },
+       "highlight": false,
+       "cells": [
+        {
+         "text": [
+          "24.01.2027",
+          "16:20"
+         ]
+        },
+        {
+         "text": [
+          "MZH Dorf",
+          "Bäretswil"
+         ],
+         "link": {
+          "type": "map",
+          "x": 8.85489501953125,
+          "y": 47.336177571614584
+         }
+        },
+        {
+         "text": [
+          "Herren Aktive KF 1. Liga",
+          "Gruppe 2"
+         ],
+         "link": {
+          "type": "web",
+          "page": "league_group_detail",
+          "ids": [
+           2026,
+           3,
+           12,
+           417096
+          ]
+         }
+        },
+        {
+         "text": [
+          "White Horse Lengnau"
+         ]
+        },
+        {
+         "text": [
+          "UHC F.P. Niederwil"
+         ],
+         "highlight": true
+        },
+        {
+         "text": [
+          ""
+         ]
+        }
+       ]
+      },
+      {
+       "link": {
+        "type": "web",
+        "page": "game_detail",
+        "ids": [
+         1102009
+        ]
+       },
+       "highlight": false,
+       "cells": [
+        {
+         "text": [
+          "07.02.2027",
+          "09:00"
+         ]
+        },
+        {
+         "text": [
+          "Zentralturnhalle Speicher",
+          "Speicher"
+         ],
+         "link": {
+          "type": "map",
+          "x": 9.445465087890625,
+          "y": 47.409423828125
+         }
+        },
+        {
+         "text": [
+          "Junioren A Regional",
+          "Gruppe 5"
+         ],
+         "link": {
+          "type": "web",
+          "page": "league_group_detail",
+          "ids": [
+           2026,
+           12,
+           31,
+           417276
+          ]
+         }
+        },
+        {
+         "text": [
+          "UHC F.P. Niederwil"
+         ],
+         "highlight": true
+        },
+        {
+         "text": [
+          "TSV Fortitudo Gossau"
+         ]
+        },
+        {
+         "text": [
+          ""
+         ]
+        }
+       ]
+      },
+      {
+       "link": {
+        "type": "web",
+        "page": "game_detail",
+        "ids": [
+         1104059
+        ]
+       },
+       "highlight": false,
+       "cells": [
+        {
+         "text": [
+          "07.02.2027",
+          "09:55"
+         ]
+        },
+        {
+         "text": [
+          "Sporthalle Seeblick",
+          "Mörschwil"
+         ],
+         "link": {
+          "type": "map",
+          "x": 9.425282796223959,
+          "y": 47.469486490885416
+         }
+        },
+        {
+         "text": [
+          "Herren Aktive KF 1. Liga",
+          "Gruppe 2"
+         ],
+         "link": {
+          "type": "web",
+          "page": "league_group_detail",
+          "ids": [
+           2026,
+           3,
+           12,
+           417096
+          ]
+         }
+        },
+        {
+         "text": [
+          "Unihockey emotion Hinwil"
+         ]
+        },
+        {
+         "text": [
+          "UHC F.P. Niederwil"
+         ],
+         "highlight": true
+        },
+        {
+         "text": [
+          ""
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "type": "table",
+  "subtype": "table",
+  "doc": "https://office.swissunihockey.ch/api/legacy/doc",
+  "data": {
+   "context": {
+    "tabs": "on",
+    "locale": "de_CH",
+    "season": 2026,
+    "club_id": 35311,
+    "view": "full",
+    "mode": "club",
+    "page": 11,
+    "games_per_page": 10,
+    "order": "natural",
+    "direction": "asc"
+   },
+   "headers": [
+    {
+     "text": "Datum / Zeit",
+     "short": "Dat / Zeit",
+     "prefer": "fit",
+     "align": "l",
+     "width": 3,
+     "long": "Datum / Zeit"
+    },
+    {
+     "text": "Ort",
+     "align": "l",
+     "width": 4,
+     "long": "Ort",
+     "short": "Ort",
+     "prefer": "fit"
+    },
+    {
+     "text": "Liga / Gruppe",
+     "short": "Liga",
+     "prefer": "fit",
+     "align": "l",
+     "width": 4,
+     "long": "Liga / Gruppe",
+     "link": {
+      "type": "reload",
+      "resource": "/games",
+      "set_in_context": {
+       "page": 1,
+       "order": "league",
+       "direction": "asc"
+      }
+     }
+    },
+    {
+     "text": "Heimteam",
+     "short": "Heim",
+     "prefer": "fit",
+     "align": "l",
+     "width": 4,
+     "long": "Heimteam"
+    },
+    {
+     "text": "Gastteam",
+     "short": "Gast",
+     "prefer": "fit",
+     "align": "l",
+     "width": 4,
+     "long": "Gastteam"
+    },
+    {
+     "text": "Resultat",
+     "align": "l",
+     "width": 2,
+     "long": "Resultat",
+     "short": "Resultat",
+     "prefer": "fit"
+    }
+   ],
+   "title": "Spielübersicht Flying Penguins, Saison 2026/27",
+   "subtitle": null,
+   "tabs": [],
+   "slider": {
+    "text": "",
+    "next": {
+     "type": "reload",
+     "set_in_context": {
+      "page": 12
+     },
+     "resource": "/games"
+    },
+    "prev": {
+     "type": "reload",
+     "set_in_context": {
+      "page": 10
+     },
+     "resource": "/games"
+    }
+   },
+   "regions": [
+    {
+     "text": null,
+     "rows": [
+      {
+       "link": {
+        "type": "web",
+        "page": "game_detail",
+        "ids": [
+         1102012
+        ]
+       },
+       "highlight": false,
+       "cells": [
+        {
+         "text": [
+          "07.02.2027",
+          "11:45"
+         ]
+        },
+        {
+         "text": [
+          "Zentralturnhalle Speicher",
+          "Speicher"
+         ],
+         "link": {
+          "type": "map",
+          "x": 9.445465087890625,
+          "y": 47.409423828125
+         }
+        },
+        {
+         "text": [
+          "Junioren A Regional",
+          "Gruppe 5"
+         ],
+         "link": {
+          "type": "web",
+          "page": "league_group_detail",
+          "ids": [
+           2026,
+           12,
+           31,
+           417276
+          ]
+         }
+        },
+        {
+         "text": [
+          "Barracudas Oberthurgau"
+         ]
+        },
+        {
+         "text": [
+          "UHC F.P. Niederwil"
+         ],
+         "highlight": true
+        },
+        {
+         "text": [
+          ""
+         ]
+        }
+       ]
+      },
+      {
+       "link": {
+        "type": "web",
+        "page": "game_detail",
+        "ids": [
+         1104062
+        ]
+       },
+       "highlight": false,
+       "cells": [
+        {
+         "text": [
+          "07.02.2027",
+          "12:40"
+         ]
+        },
+        {
+         "text": [
+          "Sporthalle Seeblick",
+          "Mörschwil"
+         ],
+         "link": {
+          "type": "map",
+          "x": 9.425282796223959,
+          "y": 47.469486490885416
+         }
+        },
+        {
+         "text": [
+          "Herren Aktive KF 1. Liga",
+          "Gruppe 2"
+         ],
+         "link": {
+          "type": "web",
+          "page": "league_group_detail",
+          "ids": [
+           2026,
+           3,
+           12,
+           417096
+          ]
+         }
+        },
+        {
+         "text": [
+          "UHC F.P. Niederwil"
+         ],
+         "highlight": true
+        },
+        {
+         "text": [
+          "UHC Elgg"
+         ]
+        },
+        {
+         "text": [
+          ""
+         ]
+        }
+       ]
+      },
+      {
+       "link": {
+        "type": "web",
+        "page": "game_detail",
+        "ids": [
+         1107793
+        ]
+       },
+       "highlight": false,
+       "cells": [
+        {
+         "text": [
+          "07.02.2027",
+          "15:25"
+         ]
+        },
+        {
+         "text": [
+          "Grosshalle Tösstal",
+          "Turbenthal"
+         ],
+         "link": {
+          "type": "map",
+          "x": 8.8356689453125,
+          "y": 47.44165852864583
+         }
+        },
+        {
+         "text": [
+          "Junioren B  Regional",
+          "Gruppe 10"
+         ],
+         "link": {
+          "type": "web",
+          "page": "league_group_detail",
+          "ids": [
+           2026,
+           12,
+           32,
+           417283
+          ]
+         }
+        },
+        {
+         "text": [
+          "UHC F.P. Niederwil"
+         ],
+         "highlight": true
+        },
+        {
+         "text": [
+          "Floorball Thurgau"
+         ]
+        },
+        {
+         "text": [
+          ""
+         ]
+        }
+       ]
+      },
+      {
+       "link": {
+        "type": "web",
+        "page": "game_detail",
+        "ids": [
+         1107795
+        ]
+       },
+       "highlight": false,
+       "cells": [
+        {
+         "text": [
+          "07.02.2027",
+          "17:15"
+         ]
+        },
+        {
+         "text": [
+          "Grosshalle Tösstal",
+          "Turbenthal"
+         ],
+         "link": {
+          "type": "map",
+          "x": 8.8356689453125,
+          "y": 47.44165852864583
+         }
+        },
+        {
+         "text": [
+          "Junioren B  Regional",
+          "Gruppe 10"
+         ],
+         "link": {
+          "type": "web",
+          "page": "league_group_detail",
+          "ids": [
+           2026,
+           12,
+           32,
+           417283
+          ]
+         }
+        },
+        {
+         "text": [
+          "UHC F.P. Niederwil"
+         ],
+         "highlight": true
+        },
+        {
+         "text": [
+          "UHC D.B. Disentis"
+         ]
+        },
+        {
+         "text": [
+          ""
+         ]
+        }
+       ]
+      },
+      {
+       "link": {
+        "type": "web",
+        "page": "game_detail",
+        "ids": [
+         1106044
+        ]
+       },
+       "highlight": false,
+       "cells": [
+        {
+         "text": [
+          "14.02.2027",
+          "14:30"
+         ]
+        },
+        {
+         "text": [
+          "Seehalde",
+          "Niederhasli"
+         ],
+         "link": {
+          "type": "map",
+          "x": 8.493841666666667,
+          "y": 47.47316
+         }
+        },
+        {
+         "text": [
+          "Herren Aktive KF 4. Liga",
+          "Gruppe 10"
+         ],
+         "link": {
+          "type": "web",
+          "page": "league_group_detail",
+          "ids": [
+           2026,
+           6,
+           12,
+           417112
+          ]
+         }
+        },
+        {
+         "text": [
+          "UHC Wängi"
+         ]
+        },
+        {
+         "text": [
+          "UHC F.P. Niederwil II"
+         ],
+         "highlight": true
+        },
+        {
+         "text": [
+          ""
+         ]
+        }
+       ]
+      },
+      {
+       "link": {
+        "type": "web",
+        "page": "game_detail",
+        "ids": [
+         1106047
+        ]
+       },
+       "highlight": false,
+       "cells": [
+        {
+         "text": [
+          "14.02.2027",
+          "17:15"
+         ]
+        },
+        {
+         "text": [
+          "Seehalde",
+          "Niederhasli"
+         ],
+         "link": {
+          "type": "map",
+          "x": 8.493841666666667,
+          "y": 47.47316
+         }
+        },
+        {
+         "text": [
+          "Herren Aktive KF 4. Liga",
+          "Gruppe 10"
+         ],
+         "link": {
+          "type": "web",
+          "page": "league_group_detail",
+          "ids": [
+           2026,
+           6,
+           12,
+           417112
+          ]
+         }
+        },
+        {
+         "text": [
+          "UHC Phantoms Rafzerfeld II"
+         ]
+        },
+        {
+         "text": [
+          "UHC F.P. Niederwil II"
+         ],
+         "highlight": true
+        },
+        {
+         "text": [
+          ""
+         ]
+        }
+       ]
+      },
+      {
+       "link": {
+        "type": "web",
+        "page": "game_detail",
+        "ids": [
+         1115268
+        ]
+       },
+       "highlight": false,
+       "cells": [
+        {
+         "text": [
+          "20.02.2027",
+          "09:30"
+         ]
+        },
+        {
+         "text": [
+          "Aachtalhalle",
+          "Erlen"
+         ],
+         "link": {
+          "type": "map",
+          "x": 9.22209981282552,
+          "y": 47.54779866536458
+         }
+        },
+        {
+         "text": [
+          "Junioren E Regional",
+          "Gruppe 29"
+         ],
+         "link": {
+          "type": "web",
+          "page": "league_group_detail",
+          "ids": [
+           2026,
+           12,
+           35,
+           417378
+          ]
+         }
+        },
+        {
+         "text": [
+          "UHC F.P. Niederwil"
+         ],
+         "highlight": true
+        },
+        {
+         "text": [
+          "United Toggenburg Bazenheid I"
+         ]
+        },
+        {
+         "text": [
+          ""
+         ]
+        }
+       ]
+      },
+      {
+       "link": {
+        "type": "web",
+        "page": "game_detail",
+        "ids": [
+         1115270
+        ]
+       },
+       "highlight": false,
+       "cells": [
+        {
+         "text": [
+          "20.02.2027",
+          "10:30"
+         ]
+        },
+        {
+         "text": [
+          "Aachtalhalle",
+          "Erlen"
+         ],
+         "link": {
+          "type": "map",
+          "x": 9.22209981282552,
+          "y": 47.54779866536458
+         }
+        },
+        {
+         "text": [
+          "Junioren E Regional",
+          "Gruppe 29"
+         ],
+         "link": {
+          "type": "web",
+          "page": "league_group_detail",
+          "ids": [
+           2026,
+           12,
+           35,
+           417378
+          ]
+         }
+        },
+        {
+         "text": [
+          "Floorball Thurgau II"
+         ]
+        },
+        {
+         "text": [
+          "UHC F.P. Niederwil"
+         ],
+         "highlight": true
+        },
+        {
+         "text": [
+          ""
+         ]
+        }
+       ]
+      },
+      {
+       "link": {
+        "type": "web",
+        "page": "game_detail",
+        "ids": [
+         1115272
+        ]
+       },
+       "highlight": false,
+       "cells": [
+        {
+         "text": [
+          "20.02.2027",
+          "11:30"
+         ]
+        },
+        {
+         "text": [
+          "Aachtalhalle",
+          "Erlen"
+         ],
+         "link": {
+          "type": "map",
+          "x": 9.22209981282552,
+          "y": 47.54779866536458
+         }
+        },
+        {
+         "text": [
+          "Junioren E Regional",
+          "Gruppe 29"
+         ],
+         "link": {
+          "type": "web",
+          "page": "league_group_detail",
+          "ids": [
+           2026,
+           12,
+           35,
+           417378
+          ]
+         }
+        },
+        {
+         "text": [
+          "UHT H.S. Bronschhofen I"
+         ]
+        },
+        {
+         "text": [
+          "UHC F.P. Niederwil"
+         ],
+         "highlight": true
+        },
+        {
+         "text": [
+          ""
+         ]
+        }
+       ]
+      },
+      {
+       "link": {
+        "type": "web",
+        "page": "game_detail",
+        "ids": [
+         1104073
+        ]
+       },
+       "highlight": false,
+       "cells": [
+        {
+         "text": [
+          "21.02.2027",
+          "13:35"
+         ]
+        },
+        {
+         "text": [
+          "Aachtalhalle",
+          "Erlen"
+         ],
+         "link": {
+          "type": "map",
+          "x": 9.22209981282552,
+          "y": 47.54779866536458
+         }
+        },
+        {
+         "text": [
+          "Herren Aktive KF 1. Liga",
+          "Gruppe 2"
+         ],
+         "link": {
+          "type": "web",
+          "page": "league_group_detail",
+          "ids": [
+           2026,
+           3,
+           12,
+           417096
+          ]
+         }
+        },
+        {
+         "text": [
+          "UHC F.P. Niederwil"
+         ],
+         "highlight": true
+        },
+        {
+         "text": [
+          "UHC Löwen Bürglen"
+         ]
+        },
+        {
+         "text": [
+          ""
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "type": "table",
+  "subtype": "table",
+  "doc": "https://office.swissunihockey.ch/api/legacy/doc",
+  "data": {
+   "context": {
+    "tabs": "on",
+    "locale": "de_CH",
+    "season": 2026,
+    "club_id": 35311,
+    "view": "full",
+    "mode": "club",
+    "page": 12,
+    "games_per_page": 10,
+    "order": "natural",
+    "direction": "asc"
+   },
+   "headers": [
+    {
+     "text": "Datum / Zeit",
+     "short": "Dat / Zeit",
+     "prefer": "fit",
+     "align": "l",
+     "width": 3,
+     "long": "Datum / Zeit"
+    },
+    {
+     "text": "Ort",
+     "align": "l",
+     "width": 4,
+     "long": "Ort",
+     "short": "Ort",
+     "prefer": "fit"
+    },
+    {
+     "text": "Liga / Gruppe",
+     "short": "Liga",
+     "prefer": "fit",
+     "align": "l",
+     "width": 4,
+     "long": "Liga / Gruppe",
+     "link": {
+      "type": "reload",
+      "resource": "/games",
+      "set_in_context": {
+       "page": 1,
+       "order": "league",
+       "direction": "asc"
+      }
+     }
+    },
+    {
+     "text": "Heimteam",
+     "short": "Heim",
+     "prefer": "fit",
+     "align": "l",
+     "width": 4,
+     "long": "Heimteam"
+    },
+    {
+     "text": "Gastteam",
+     "short": "Gast",
+     "prefer": "fit",
+     "align": "l",
+     "width": 4,
+     "long": "Gastteam"
+    },
+    {
+     "text": "Resultat",
+     "align": "l",
+     "width": 2,
+     "long": "Resultat",
+     "short": "Resultat",
+     "prefer": "fit"
+    }
+   ],
+   "title": "Spielübersicht Flying Penguins, Saison 2026/27",
+   "subtitle": null,
+   "tabs": [],
+   "slider": {
+    "text": "",
+    "next": {
+     "type": "reload",
+     "set_in_context": {
+      "page": 13
+     },
+     "resource": "/games"
+    },
+    "prev": {
+     "type": "reload",
+     "set_in_context": {
+      "page": 11
+     },
+     "resource": "/games"
+    }
+   },
+   "regions": [
+    {
+     "text": null,
+     "rows": [
+      {
+       "link": {
+        "type": "web",
+        "page": "game_detail",
+        "ids": [
+         1104076
+        ]
+       },
+       "highlight": false,
+       "cells": [
+        {
+         "text": [
+          "21.02.2027",
+          "16:20"
+         ]
+        },
+        {
+         "text": [
+          "Aachtalhalle",
+          "Erlen"
+         ],
+         "link": {
+          "type": "map",
+          "x": 9.22209981282552,
+          "y": 47.54779866536458
+         }
+        },
+        {
+         "text": [
+          "Herren Aktive KF 1. Liga",
+          "Gruppe 2"
+         ],
+         "link": {
+          "type": "web",
+          "page": "league_group_detail",
+          "ids": [
+           2026,
+           3,
+           12,
+           417096
+          ]
+         }
+        },
+        {
+         "text": [
+          "UHC F.P. Niederwil"
+         ],
+         "highlight": true
+        },
+        {
+         "text": [
+          "UHCevi Gossau"
+         ]
+        },
+        {
+         "text": [
+          ""
+         ]
+        }
+       ]
+      },
+      {
+       "link": {
+        "type": "web",
+        "page": "game_detail",
+        "ids": [
+         1116251
+        ]
+       },
+       "highlight": false,
+       "cells": [
+        {
+         "text": [
+          "13.03.2027",
+          "10:50"
+         ]
+        },
+        {
+         "text": [
+          "MZH Schwarz",
+          "Rüti ZH"
+         ],
+         "link": {
+          "type": "map",
+          "x": 8.84495,
+          "y": 47.261026666666666
+         }
+        },
+        {
+         "text": [
+          "Juniorinnen B Regional",
+          "Gruppe 3"
+         ],
+         "link": {
+          "type": "web",
+          "page": "league_group_detail",
+          "ids": [
+           2026,
+           12,
+           42,
+           417396
+          ]
+         }
+        },
+        {
+         "text": [
+          "Jona-Uznach Flames"
+         ]
+        },
+        {
+         "text": [
+          "UHC F.P. Niederwil"
+         ],
+         "highlight": true
+        },
+        {
+         "text": [
+          ""
+         ]
+        }
+       ]
+      },
+      {
+       "link": {
+        "type": "web",
+        "page": "game_detail",
+        "ids": [
+         1116255
+        ]
+       },
+       "highlight": false,
+       "cells": [
+        {
+         "text": [
+          "13.03.2027",
+          "14:30"
+         ]
+        },
+        {
+         "text": [
+          "MZH Schwarz",
+          "Rüti ZH"
+         ],
+         "link": {
+          "type": "map",
+          "x": 8.84495,
+          "y": 47.261026666666666
+         }
+        },
+        {
+         "text": [
+          "Juniorinnen B Regional",
+          "Gruppe 3"
+         ],
+         "link": {
+          "type": "web",
+          "page": "league_group_detail",
+          "ids": [
+           2026,
+           12,
+           42,
+           417396
+          ]
+         }
+        },
+        {
+         "text": [
+          "UHC F.P. Niederwil"
+         ],
+         "highlight": true
+        },
+        {
+         "text": [
+          "Traktor Buchberg-Rüdl."
+         ]
+        },
+        {
+         "text": [
+          ""
+         ]
+        }
+       ]
+      },
+      {
+       "link": {
+        "type": "web",
+        "page": "game_detail",
+        "ids": [
+         1104079
+        ]
+       },
+       "highlight": false,
+       "cells": [
+        {
+         "text": [
+          "14.03.2027",
+          "09:55"
+         ]
+        },
+        {
+         "text": [
+          "Sportanlage Hüssenbüel",
+          "Hinwil"
+         ],
+         "link": {
+          "type": "map",
+          "x": 8.849286666666666,
+          "y": 47.29654333333334
+         }
+        },
+        {
+         "text": [
+          "Herren Aktive KF 1. Liga",
+          "Gruppe 2"
+         ],
+         "link": {
+          "type": "web",
+          "page": "league_group_detail",
+          "ids": [
+           2026,
+           3,
+           12,
+           417096
+          ]
+         }
+        },
+        {
+         "text": [
+          "UHC F.P. Niederwil"
+         ],
+         "highlight": true
+        },
+        {
+         "text": [
+          "Traktor Buchberg-Rüdl."
+         ]
+        },
+        {
+         "text": [
+          ""
+         ]
+        }
+       ]
+      },
+      {
+       "link": {
+        "type": "web",
+        "page": "game_detail",
+        "ids": [
+         1106050
+        ]
+       },
+       "highlight": false,
+       "cells": [
+        {
+         "text": [
+          "14.03.2027",
+          "10:50"
+         ]
+        },
+        {
+         "text": [
+          "Sporthalle Breiti",
+          "Embrach"
+         ],
+         "link": {
+          "type": "map",
+          "x": 8.59658,
+          "y": 47.50386666666667
+         }
+        },
+        {
+         "text": [
+          "Herren Aktive KF 4. Liga",
+          "Gruppe 10"
+         ],
+         "link": {
+          "type": "web",
+          "page": "league_group_detail",
+          "ids": [
+           2026,
+           6,
+           12,
+           417112
+          ]
+         }
+        },
+        {
+         "text": [
+          "UHC Jonschwil Vipers"
+         ]
+        },
+        {
+         "text": [
+          "UHC F.P. Niederwil II"
+         ],
+         "highlight": true
+        },
+        {
+         "text": [
+          ""
+         ]
+        }
+       ]
+      },
+      {
+       "link": {
+        "type": "web",
+        "page": "game_detail",
+        "ids": [
+         1104081
+        ]
+       },
+       "highlight": false,
+       "cells": [
+        {
+         "text": [
+          "14.03.2027",
+          "11:45"
+         ]
+        },
+        {
+         "text": [
+          "Sportanlage Hüssenbüel",
+          "Hinwil"
+         ],
+         "link": {
+          "type": "map",
+          "x": 8.849286666666666,
+          "y": 47.29654333333334
+         }
+        },
+        {
+         "text": [
+          "Herren Aktive KF 1. Liga",
+          "Gruppe 2"
+         ],
+         "link": {
+          "type": "web",
+          "page": "league_group_detail",
+          "ids": [
+           2026,
+           3,
+           12,
+           417096
+          ]
+         }
+        },
+        {
+         "text": [
+          "UHC F.P. Niederwil"
+         ],
+         "highlight": true
+        },
+        {
+         "text": [
+          "DT Bäretswil"
+         ]
+        },
+        {
+         "text": [
+          ""
+         ]
+        }
+       ]
+      },
+      {
+       "link": {
+        "type": "web",
+        "page": "game_detail",
+        "ids": [
+         1106053
+        ]
+       },
+       "highlight": false,
+       "cells": [
+        {
+         "text": [
+          "14.03.2027",
+          "13:35"
+         ]
+        },
+        {
+         "text": [
+          "Sporthalle Breiti",
+          "Embrach"
+         ],
+         "link": {
+          "type": "map",
+          "x": 8.59658,
+          "y": 47.50386666666667
+         }
+        },
+        {
+         "text": [
+          "Herren Aktive KF 4. Liga",
+          "Gruppe 10"
+         ],
+         "link": {
+          "type": "web",
+          "page": "league_group_detail",
+          "ids": [
+           2026,
+           6,
+           12,
+           417112
+          ]
+         }
+        },
+        {
+         "text": [
+          "Blue Mavericks Hüttwilen"
+         ]
+        },
+        {
+         "text": [
+          "UHC F.P. Niederwil II"
+         ],
+         "highlight": true
+        },
+        {
+         "text": [
+          ""
+         ]
+        }
+       ]
+      },
+      {
+       "link": {
+        "type": "web",
+        "page": "game_detail",
+        "ids": [
+         1107802
+        ]
+       },
+       "highlight": false,
+       "cells": [
+        {
+         "text": [
+          "14.03.2027",
+          "14:30"
+         ]
+        },
+        {
+         "text": [
+          "Dorftreff",
+          "Eschenbach SG"
+         ],
+         "link": {
+          "type": "map",
+          "x": 8.917153333333333,
+          "y": 47.23616166666667
+         }
+        },
+        {
+         "text": [
+          "Junioren B  Regional",
+          "Gruppe 10"
+         ],
+         "link": {
+          "type": "web",
+          "page": "league_group_detail",
+          "ids": [
+           2026,
+           12,
+           32,
+           417283
+          ]
+         }
+        },
+        {
+         "text": [
+          "UHC F.P. Niederwil"
+         ],
+         "highlight": true
+        },
+        {
+         "text": [
+          "UHCevi Gossau II"
+         ]
+        },
+        {
+         "text": [
+          ""
+         ]
+        }
+       ]
+      },
+      {
+       "link": {
+        "type": "web",
+        "page": "game_detail",
+        "ids": [
+         1107805
+        ]
+       },
+       "highlight": false,
+       "cells": [
+        {
+         "text": [
+          "14.03.2027",
+          "17:15"
+         ]
+        },
+        {
+         "text": [
+          "Dorftreff",
+          "Eschenbach SG"
+         ],
+         "link": {
+          "type": "map",
+          "x": 8.917153333333333,
+          "y": 47.23616166666667
+         }
+        },
+        {
+         "text": [
+          "Junioren B  Regional",
+          "Gruppe 10"
+         ],
+         "link": {
+          "type": "web",
+          "page": "league_group_detail",
+          "ids": [
+           2026,
+           12,
+           32,
+           417283
+          ]
+         }
+        },
+        {
+         "text": [
+          "UHC F.P. Niederwil"
+         ],
+         "highlight": true
+        },
+        {
+         "text": [
+          "Unihockey emotion Hinwil"
+         ]
+        },
+        {
+         "text": [
+          ""
+         ]
+        }
+       ]
+      },
+      {
+       "link": {
+        "type": "web",
+        "page": "game_detail",
+        "ids": [
+         1115285
+        ]
+       },
+       "highlight": false,
+       "cells": [
+        {
+         "text": [
+          "20.03.2027",
+          "12:00"
+         ]
+        },
+        {
+         "text": [
+          "Kantihalle Frauenfeld",
+          "Frauenfeld"
+         ],
+         "link": {
+          "type": "map",
+          "x": 8.905145000000001,
+          "y": 47.55433333333334
+         }
+        },
+        {
+         "text": [
+          "Junioren E Regional",
+          "Gruppe 29"
+         ],
+         "link": {
+          "type": "web",
+          "page": "league_group_detail",
+          "ids": [
+           2026,
+           12,
+           35,
+           417378
+          ]
+         }
+        },
+        {
+         "text": [
+          "UHT H.S. Bronschhofen I"
+         ]
+        },
+        {
+         "text": [
+          "UHC F.P. Niederwil"
+         ],
+         "highlight": true
+        },
+        {
+         "text": [
+          ""
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "type": "table",
+  "subtype": "table",
+  "doc": "https://office.swissunihockey.ch/api/legacy/doc",
+  "data": {
+   "context": {
+    "tabs": "on",
+    "locale": "de_CH",
+    "season": 2026,
+    "club_id": 35311,
+    "view": "full",
+    "mode": "club",
+    "page": 13,
+    "games_per_page": 10,
+    "order": "natural",
+    "direction": "asc"
+   },
+   "headers": [
+    {
+     "text": "Datum / Zeit",
+     "short": "Dat / Zeit",
+     "prefer": "fit",
+     "align": "l",
+     "width": 3,
+     "long": "Datum / Zeit"
+    },
+    {
+     "text": "Ort",
+     "align": "l",
+     "width": 4,
+     "long": "Ort",
+     "short": "Ort",
+     "prefer": "fit"
+    },
+    {
+     "text": "Liga / Gruppe",
+     "short": "Liga",
+     "prefer": "fit",
+     "align": "l",
+     "width": 4,
+     "long": "Liga / Gruppe",
+     "link": {
+      "type": "reload",
+      "resource": "/games",
+      "set_in_context": {
+       "page": 1,
+       "order": "league",
+       "direction": "asc"
+      }
+     }
+    },
+    {
+     "text": "Heimteam",
+     "short": "Heim",
+     "prefer": "fit",
+     "align": "l",
+     "width": 4,
+     "long": "Heimteam"
+    },
+    {
+     "text": "Gastteam",
+     "short": "Gast",
+     "prefer": "fit",
+     "align": "l",
+     "width": 4,
+     "long": "Gastteam"
+    },
+    {
+     "text": "Resultat",
+     "align": "l",
+     "width": 2,
+     "long": "Resultat",
+     "short": "Resultat",
+     "prefer": "fit"
+    }
+   ],
+   "title": "Spielübersicht Flying Penguins, Saison 2026/27",
+   "subtitle": null,
+   "tabs": [],
+   "slider": {
+    "text": "",
+    "next": {
+     "type": "reload",
+     "set_in_context": {
+      "page": 14
+     },
+     "resource": "/games"
+    },
+    "prev": {
+     "type": "reload",
+     "set_in_context": {
+      "page": 12
+     },
+     "resource": "/games"
+    }
+   },
+   "regions": [
+    {
+     "text": null,
+     "rows": [
+      {
+       "link": {
+        "type": "web",
+        "page": "game_detail",
+        "ids": [
+         1115288
+        ]
+       },
+       "highlight": false,
+       "cells": [
+        {
+         "text": [
+          "20.03.2027",
+          "13:30"
+         ]
+        },
+        {
+         "text": [
+          "Kantihalle Frauenfeld",
+          "Frauenfeld"
+         ],
+         "link": {
+          "type": "map",
+          "x": 8.905145000000001,
+          "y": 47.55433333333334
+         }
+        },
+        {
+         "text": [
+          "Junioren E Regional",
+          "Gruppe 29"
+         ],
+         "link": {
+          "type": "web",
+          "page": "league_group_detail",
+          "ids": [
+           2026,
+           12,
+           35,
+           417378
+          ]
+         }
+        },
+        {
+         "text": [
+          "UHC Jonschwil Vipers"
+         ]
+        },
+        {
+         "text": [
+          "UHC F.P. Niederwil"
+         ],
+         "highlight": true
+        },
+        {
+         "text": [
+          ""
+         ]
+        }
+       ]
+      },
+      {
+       "link": {
+        "type": "web",
+        "page": "game_detail",
+        "ids": [
+         1115289
+        ]
+       },
+       "highlight": false,
+       "cells": [
+        {
+         "text": [
+          "20.03.2027",
+          "14:00"
+         ]
+        },
+        {
+         "text": [
+          "Kantihalle Frauenfeld",
+          "Frauenfeld"
+         ],
+         "link": {
+          "type": "map",
+          "x": 8.905145000000001,
+          "y": 47.55433333333334
+         }
+        },
+        {
+         "text": [
+          "Junioren E Regional",
+          "Gruppe 29"
+         ],
+         "link": {
+          "type": "web",
+          "page": "league_group_detail",
+          "ids": [
+           2026,
+           12,
+           35,
+           417378
+          ]
+         }
+        },
+        {
+         "text": [
+          "UHC F.P. Niederwil"
+         ],
+         "highlight": true
+        },
+        {
+         "text": [
+          "United Toggenburg Bazenheid I"
+         ]
+        },
+        {
+         "text": [
+          ""
+         ]
+        }
+       ]
+      },
+      {
+       "link": {
+        "type": "web",
+        "page": "game_detail",
+        "ids": [
+         1102023
+        ]
+       },
+       "highlight": false,
+       "cells": [
+        {
+         "text": [
+          "21.03.2027",
+          "13:35"
+         ]
+        },
+        {
+         "text": [
+          "Sporthalle Buechenwald",
+          "Gossau SG"
+         ],
+         "link": {
+          "type": "map",
+          "x": 9.254264322916667,
+          "y": 47.40941569010417
+         }
+        },
+        {
+         "text": [
+          "Junioren A Regional",
+          "Gruppe 5"
+         ],
+         "link": {
+          "type": "web",
+          "page": "league_group_detail",
+          "ids": [
+           2026,
+           12,
+           31,
+           417276
+          ]
+         }
+        },
+        {
+         "text": [
+          "UHC F.P. Niederwil"
+         ],
+         "highlight": true
+        },
+        {
+         "text": [
+          "UHC Wängi"
+         ]
+        },
+        {
+         "text": [
+          ""
+         ]
+        }
+       ]
+      },
+      {
+       "link": {
+        "type": "web",
+        "page": "game_detail",
+        "ids": [
+         1102026
+        ]
+       },
+       "highlight": false,
+       "cells": [
+        {
+         "text": [
+          "21.03.2027",
+          "16:20"
+         ]
+        },
+        {
+         "text": [
+          "Sporthalle Buechenwald",
+          "Gossau SG"
+         ],
+         "link": {
+          "type": "map",
+          "x": 9.254264322916667,
+          "y": 47.40941569010417
+         }
+        },
+        {
+         "text": [
+          "Junioren A Regional",
+          "Gruppe 5"
+         ],
+         "link": {
+          "type": "web",
+          "page": "league_group_detail",
+          "ids": [
+           2026,
+           12,
+           31,
+           417276
+          ]
+         }
+        },
+        {
+         "text": [
+          "UHCevi Gossau II"
+         ]
+        },
+        {
+         "text": [
+          "UHC F.P. Niederwil"
+         ],
+         "highlight": true
+        },
+        {
+         "text": [
+          ""
+         ]
+        }
+       ]
+      },
+      {
+       "link": {
+        "type": "web",
+        "page": "game_detail",
+        "ids": [
+         1116264
+        ]
+       },
+       "highlight": false,
+       "cells": [
+        {
+         "text": [
+          "03.04.2027",
+          "14:30"
+         ]
+        },
+        {
+         "text": [
+          "Sporthalle Rüdlingen-Buchberg",
+          "Rüdlingen"
+         ],
+         "link": {
+          "type": "map",
+          "x": 8.56766,
+          "y": 47.57864
+         }
+        },
+        {
+         "text": [
+          "Juniorinnen B Regional",
+          "Gruppe 3"
+         ],
+         "link": {
+          "type": "web",
+          "page": "league_group_detail",
+          "ids": [
+           2026,
+           12,
+           42,
+           417396
+          ]
+         }
+        },
+        {
+         "text": [
+          "UHC F.P. Niederwil"
+         ],
+         "highlight": true
+        },
+        {
+         "text": [
+          "FB Riders DBR"
+         ]
+        },
+        {
+         "text": [
+          ""
+         ]
+        }
+       ]
+      },
+      {
+       "link": {
+        "type": "web",
+        "page": "game_detail",
+        "ids": [
+         1116266
+        ]
+       },
+       "highlight": false,
+       "cells": [
+        {
+         "text": [
+          "03.04.2027",
+          "16:20"
+         ]
+        },
+        {
+         "text": [
+          "Sporthalle Rüdlingen-Buchberg",
+          "Rüdlingen"
+         ],
+         "link": {
+          "type": "map",
+          "x": 8.56766,
+          "y": 47.57864
+         }
+        },
+        {
+         "text": [
+          "Juniorinnen B Regional",
+          "Gruppe 3"
+         ],
+         "link": {
+          "type": "web",
+          "page": "league_group_detail",
+          "ids": [
+           2026,
+           12,
+           42,
+           417396
+          ]
+         }
+        },
+        {
+         "text": [
+          "TSV Mörschwil Dragons"
+         ]
+        },
+        {
+         "text": [
+          "UHC F.P. Niederwil"
+         ],
+         "highlight": true
+        },
+        {
+         "text": [
+          ""
+         ]
+        }
+       ]
+      },
+      {
+       "link": {
+        "type": "web",
+        "page": "game_detail",
+        "ids": [
+         1102029
+        ]
+       },
+       "highlight": false,
+       "cells": [
+        {
+         "text": [
+          "04.04.2027",
+          "10:50"
+         ]
+        },
+        {
+         "text": [
+          "Sporthalle Arbon",
+          "Arbon"
+         ],
+         "link": {
+          "type": "map",
+          "x": 9.421565,
+          "y": 47.509107
+         }
+        },
+        {
+         "text": [
+          "Junioren A Regional",
+          "Gruppe 5"
+         ],
+         "link": {
+          "type": "web",
+          "page": "league_group_detail",
+          "ids": [
+           2026,
+           12,
+           31,
+           417276
+          ]
+         }
+        },
+        {
+         "text": [
+          "UHC F.P. Niederwil"
+         ],
+         "highlight": true
+        },
+        {
+         "text": [
+          "emotion weinfelden"
+         ]
+        },
+        {
+         "text": [
+          ""
+         ]
+        }
+       ]
+      },
+      {
+       "link": {
+        "type": "web",
+        "page": "game_detail",
+        "ids": [
+         1102033
+        ]
+       },
+       "highlight": false,
+       "cells": [
+        {
+         "text": [
+          "04.04.2027",
+          "14:30"
+         ]
+        },
+        {
+         "text": [
+          "Sporthalle Arbon",
+          "Arbon"
+         ],
+         "link": {
+          "type": "map",
+          "x": 9.421565,
+          "y": 47.509107
+         }
+        },
+        {
+         "text": [
+          "Junioren A Regional",
+          "Gruppe 5"
+         ],
+         "link": {
+          "type": "web",
+          "page": "league_group_detail",
+          "ids": [
+           2026,
+           12,
+           31,
+           417276
+          ]
+         }
+        },
+        {
+         "text": [
+          "UHC Jonschwil Vipers"
+         ]
+        },
+        {
+         "text": [
+          "UHC F.P. Niederwil"
+         ],
+         "highlight": true
+        },
+        {
+         "text": [
+          ""
+         ]
+        }
+       ]
+      },
+      {
+       "link": {
+        "type": "web",
+        "page": "game_detail",
+        "ids": [
+         1107807
+        ]
+       },
+       "highlight": false,
+       "cells": [
+        {
+         "text": [
+          "11.04.2027",
+          "09:55"
+         ]
+        },
+        {
+         "text": [
+          "MZA Walzenhausen",
+          "Walzenhausen"
+         ],
+         "link": {
+          "type": "map",
+          "x": 9.603129,
+          "y": 47.451350000000005
+         }
+        },
+        {
+         "text": [
+          "Junioren B  Regional",
+          "Gruppe 10"
+         ],
+         "link": {
+          "type": "web",
+          "page": "league_group_detail",
+          "ids": [
+           2026,
+           12,
+           32,
+           417283
+          ]
+         }
+        },
+        {
+         "text": [
+          "UHC Speicher Bears"
+         ]
+        },
+        {
+         "text": [
+          "UHC F.P. Niederwil"
+         ],
+         "highlight": true
+        },
+        {
+         "text": [
+          ""
+         ]
+        }
+       ]
+      },
+      {
+       "link": {
+        "type": "web",
+        "page": "game_detail",
+        "ids": [
+         1107810
+        ]
+       },
+       "highlight": false,
+       "cells": [
+        {
+         "text": [
+          "11.04.2027",
+          "12:40"
+         ]
+        },
+        {
+         "text": [
+          "MZA Walzenhausen",
+          "Walzenhausen"
+         ],
+         "link": {
+          "type": "map",
+          "x": 9.603129,
+          "y": 47.451350000000005
+         }
+        },
+        {
+         "text": [
+          "Junioren B  Regional",
+          "Gruppe 10"
+         ],
+         "link": {
+          "type": "web",
+          "page": "league_group_detail",
+          "ids": [
+           2026,
+           12,
+           32,
+           417283
+          ]
+         }
+        },
+        {
+         "text": [
+          "Unihockey Tösstal"
+         ]
+        },
+        {
+         "text": [
+          "UHC F.P. Niederwil"
+         ],
+         "highlight": true
+        },
+        {
+         "text": [
+          ""
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "type": "table",
+  "subtype": "table",
+  "doc": "https://office.swissunihockey.ch/api/legacy/doc",
+  "data": {
+   "context": {
+    "tabs": "on",
+    "locale": "de_CH",
+    "season": 2026,
+    "club_id": 35311,
+    "view": "full",
+    "mode": "club",
+    "page": 14,
+    "games_per_page": 10,
+    "order": "natural",
+    "direction": "asc"
+   },
+   "headers": [
+    {
+     "text": "Datum / Zeit",
+     "short": "Dat / Zeit",
+     "prefer": "fit",
+     "align": "l",
+     "width": 3,
+     "long": "Datum / Zeit"
+    },
+    {
+     "text": "Ort",
+     "align": "l",
+     "width": 4,
+     "long": "Ort",
+     "short": "Ort",
+     "prefer": "fit"
+    },
+    {
+     "text": "Liga / Gruppe",
+     "short": "Liga",
+     "prefer": "fit",
+     "align": "l",
+     "width": 4,
+     "long": "Liga / Gruppe",
+     "link": {
+      "type": "reload",
+      "resource": "/games",
+      "set_in_context": {
+       "page": 1,
+       "order": "league",
+       "direction": "asc"
+      }
+     }
+    },
+    {
+     "text": "Heimteam",
+     "short": "Heim",
+     "prefer": "fit",
+     "align": "l",
+     "width": 4,
+     "long": "Heimteam"
+    },
+    {
+     "text": "Gastteam",
+     "short": "Gast",
+     "prefer": "fit",
+     "align": "l",
+     "width": 4,
+     "long": "Gastteam"
+    },
+    {
+     "text": "Resultat",
+     "align": "l",
+     "width": 2,
+     "long": "Resultat",
+     "short": "Resultat",
+     "prefer": "fit"
+    }
+   ],
+   "title": "Spielübersicht Flying Penguins, Saison 2026/27",
+   "subtitle": null,
+   "tabs": [],
+   "slider": {
+    "text": "",
+    "prev": {
+     "type": "reload",
+     "set_in_context": {
+      "page": 13
+     },
+     "resource": "/games"
+    }
+   },
+   "regions": [
+    {
+     "text": null,
+     "rows": [
+      {
+       "link": {
+        "type": "web",
+        "page": "game_detail",
+        "ids": [
+         1106064
+        ]
+       },
+       "highlight": false,
+       "cells": [
+        {
+         "text": [
+          "11.04.2027",
+          "14:30"
+         ]
+        },
+        {
+         "text": [
+          "Sporthalle Burgweg",
+          "Hüttwilen"
+         ],
+         "link": {
+          "type": "map",
+          "x": 8.867799,
+          "y": 47.609445
+         }
+        },
+        {
+         "text": [
+          "Herren Aktive KF 4. Liga",
+          "Gruppe 10"
+         ],
+         "link": {
+          "type": "web",
+          "page": "league_group_detail",
+          "ids": [
+           2026,
+           6,
+           12,
+           417112
+          ]
+         }
+        },
+        {
+         "text": [
+          "UHC F.P. Niederwil II"
+         ],
+         "highlight": true
+        },
+        {
+         "text": [
+          "Wolves Züri Unterland II"
+         ]
+        },
+        {
+         "text": [
+          ""
+         ]
+        }
+       ]
+      },
+      {
+       "link": {
+        "type": "web",
+        "page": "game_detail",
+        "ids": [
+         1106066
+        ]
+       },
+       "highlight": false,
+       "cells": [
+        {
+         "text": [
+          "11.04.2027",
+          "16:20"
+         ]
+        },
+        {
+         "text": [
+          "Sporthalle Burgweg",
+          "Hüttwilen"
+         ],
+         "link": {
+          "type": "map",
+          "x": 8.867799,
+          "y": 47.609445
+         }
+        },
+        {
+         "text": [
+          "Herren Aktive KF 4. Liga",
+          "Gruppe 10"
+         ],
+         "link": {
+          "type": "web",
+          "page": "league_group_detail",
+          "ids": [
+           2026,
+           6,
+           12,
+           417112
+          ]
+         }
+        },
+        {
+         "text": [
+          "UHC F.P. Niederwil II"
+         ],
+         "highlight": true
+        },
+        {
+         "text": [
+          "TV Hemmental"
+         ]
+        },
+        {
+         "text": [
+          ""
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ }
+]
