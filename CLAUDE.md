@@ -38,12 +38,17 @@ src/
   dates.ts            # Datum parsen (inkl. „heute“/„gestern“), Saison bestimmen
   swissunihockey.ts   # API-Abruf + Mapping auf eigene Typen (Zod)
   weekend.ts          # Wochenend-Filter in Europe/Zurich, Publikationsstunde
-  templates/          # JSX-Slides für Satori
+  slides.ts           # View-Modelle der Slides (Penguins-Sicht, Kurznamen, Datum)
+  carousel.ts         # Reihenfolge + 10-Bilder-Limit mit Weglass-Priorität
+  collect.ts          # Daten eines Wochenendes laden → geplantes Karussell
+  assets.ts           # Statische Assets als Data-URI
+  templates/          # JSX-Slides für Satori (FinalScore, Goals, Table, Juniors)
   render.ts           # Satori → resvg → JPEG
   storage.ts          # Upload Object Storage, öffentliche URLs
   instagram.ts        # Container, Karussell, Publish, Token-Refresh
   job.ts              # Orchestrierung + Idempotenz
-assets/               # Schriften (TTF/OTF), Grunge-Textur, Vereinslogo, Sponsorenlogos
+assets/               # Schriften, generierte Texturen, Vereinslogo, Sponsorenlogos (optimierte Kopien)
+docs/logo, docs/sponsor # Originaldateien der Logos
 fixtures/             # Echte API-Antworten als JSON für Tests und Preview
 docs/reference/       # Referenzbild des bestehenden Instagram-Posts
 out/                  # Lokale Preview-Renderings (in .gitignore)
@@ -51,7 +56,9 @@ neon.ts               # Neon-Konfiguration inkl. Schedule-Trigger
 ```
 
 Scripts: `npm test`, `npm run typecheck`, `npm run weekend [-- yyyy-MM-dd]` (Spiele eines Wochenendes live aus der API).
-Geplant: `npm run preview` (alle Slides aus Fixtures nach `out/` rendern).
+`npm run preview` (Beispiel-Slides aus Fixtures nach `out/`), `npm run preview -- --live [yyyy-MM-dd]`
+(ganzes Karussell eines Wochenendes aus der Live-API), Option `--png` zum schnellen Iterieren.
+`npm run textures` erzeugt die Grunge-Texturen neu (deterministisch, fester Seed).
 
 Hinweis: npm 10.9 bricht bei `npm i vitest` mit „Cannot read properties of null (reading 'edgesOut')“ ab →
 Pakete mit `npx npm@11 i …` installieren.
@@ -122,6 +129,22 @@ Farben (aus Referenz abgeschätzt, mit Vereins-CI abgleichen): Rot ca. `#C8392B`
 Schrift: freie Alternative wie Bebas Neue oder Anton; Used-Look über PNG-Textur-Overlay
 (Satori kann keine Filter/Blend-Modes). Falls der Verein die Originalschrift lizenziert hat, diese einbinden.
 
+Umsetzung (Phase 3, 28.11.2026):
+- **Format 1:1, 1080×1080** (Entscheid). JPEG Qualität 90, ca. 150–260 KB pro Slide, Rendering < 1 s.
+- Schriften (OFL, in `assets/fonts/`): **Bebas Neue** für Titel/Zahlen, **Barlow Condensed** (500/600) für Namen und Kleintext.
+- Used-Look: Sprenkel-Texturen in Hintergrundfarbe (`distress-red.png`, `distress-dark.png`) liegen über der weissen Schrift;
+  `background-red.png` für die fleckigen Bereiche oben, `brush.png` als Unterstreichung. Alles generiert (`npm run textures`).
+- Überschriften deutsch („TORE“, „TABELLE“, „JUNIOREN“), nur „FINAL SCORE“ wie in der Referenz englisch.
+- Linke Spalte der Final-Score-Slide: Logos auf weissen Kacheln (dunkle Logos bleiben sichtbar), Sponsorenband leicht schräg,
+  darunter Datum, Zeit, Halle, Ort. Gegnerlogos von der API, eigenes Logo aus `assets/logos/penguins.png`.
+- Gegner-Kurzname: letztes Wort ohne römische Ziffer („UHC Löwen Bürglen“ → „BÜRGLEN“, „WASA St. Gallen II“ → „ST. GALLEN“);
+  Ausnahmen in `NAME_OVERRIDES` (`src/slides.ts`).
+- Kleinfeld: leerer dritter Abschnitt („0:0“) wird bei den Drittelresultaten weggelassen, wenn der Rest das Resultat ergibt.
+- Unbekannte Torschützen („???“) erscheinen als „–“. Keine Torschützen → keine Tore-Slide.
+- Junioren-Slide: Kategorie, „VS“ (Heim) bzw. „@“ (auswärts) + Gegner, Resultat-Kachel (weiss = Sieg, dunkel = Niederlage,
+  Rahmen = Unentschieden), Sponsorenband unten. Max. 8 Spiele pro Slide, sonst gleichmässig auf zwei verteilt.
+- Tabelle zeigt den Stand beim Abruf (im Sonntagsjob = Stand nach dem Wochenende).
+
 ### Karussell-Struktur
 
 1. **Final Score** (pro Spiel): rechts „FINAL SCORE“, Resultat, Teamnamen, Liga im dunklen Balken;
@@ -191,6 +214,6 @@ Jede Phase mit Plan beginnen, nach jeder Phase committen.
 
 - Bietet Neon Object Storage öffentliche oder presigned URLs? Sonst Bilder über eigenen Function-Endpunkt ausliefern
 - Laufen Satori/resvg-wasm/jsquash problemlos in der Neon-Function-Runtime?
-- Bildformat: 1:1 (1080×1080, wie Referenz) oder 4:5 (1080×1350)
-- Endgültige Schrift und exakte Vereinsfarben
+- Endgültige Schrift (aktuell Bebas Neue) und exakte Vereinsfarben
+- Assets in der Neon-Function: werden lokal per `fs` gelesen, für den Deploy evtl. bündeln
 

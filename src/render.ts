@@ -1,0 +1,50 @@
+import { createRequire } from "node:module";
+import { readFileSync } from "node:fs";
+import type { ReactNode } from "react";
+import satori from "satori";
+import { initWasm, Resvg } from "@resvg/resvg-wasm";
+import encodeJpeg, { init as initJpeg } from "@jsquash/jpeg/encode.js";
+import { assetBytes } from "./assets.js";
+import { FONTS, SIZE } from "./templates/theme.js";
+
+const require = createRequire(import.meta.url);
+let ready: Promise<void> | undefined;
+
+/** WASM-Module (resvg, mozjpeg) einmal initialisieren. */
+export function initRenderer(): Promise<void> {
+  ready ??= (async () => {
+    await initWasm(readFileSync(require.resolve("@resvg/resvg-wasm/index_bg.wasm")));
+    const jpegWasm = await WebAssembly.compile(readFileSync(require.resolve("@jsquash/jpeg/codec/enc/mozjpeg_enc.wasm")));
+    await initJpeg(jpegWasm);
+  })();
+  return ready;
+}
+
+function fonts() {
+  return [
+    { name: FONTS.display, data: assetBytes("fonts/BebasNeue-Regular.ttf"), weight: 400 as const, style: "normal" as const },
+    { name: FONTS.text, data: assetBytes("fonts/BarlowCondensed-Medium.ttf"), weight: 500 as const, style: "normal" as const },
+    { name: FONTS.text, data: assetBytes("fonts/BarlowCondensed-SemiBold.ttf"), weight: 600 as const, style: "normal" as const },
+  ];
+}
+
+export async function toSvg(element: ReactNode, size = SIZE): Promise<string> {
+  return satori(element, { width: size, height: size, fonts: fonts() });
+}
+
+export function svgToPng(svg: string): Uint8Array {
+  return new Resvg(svg, { fitTo: { mode: "original" } }).render().asPng();
+}
+
+export async function renderPng(element: ReactNode): Promise<Uint8Array> {
+  await initRenderer();
+  return svgToPng(await toSvg(element));
+}
+
+/** Slide als JPEG (Instagram verlangt JPEG). */
+export async function renderJpeg(element: ReactNode, quality = 90): Promise<Uint8Array> {
+  await initRenderer();
+  const img = new Resvg(await toSvg(element), { fitTo: { mode: "original" } }).render();
+  const data = { data: new Uint8ClampedArray(img.pixels), width: img.width, height: img.height } as ImageData;
+  return new Uint8Array(await encodeJpeg(data, { quality }));
+}
