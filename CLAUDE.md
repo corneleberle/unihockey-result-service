@@ -120,8 +120,17 @@ Schrift: freie Alternative wie Bebas Neue oder Anton; Used-Look über PNG-Textur
    Penguins-Tore weiss, Gegentore abgeschwächt.
 3. **Tabelle** (pro Gruppe): Rang, Team, Spiele, Punkte; Penguins-Zeile hervorgehoben.
 
-Mehrere Spiele am Wochenende: pro Spiel Slide 1 (+2), Tabellen am Schluss.
-Bei mehr als drei Spielen vorne eine Übersichtsslide „WEEKEND RESULTS“. Maximal 10 Bilder pro Karussell.
+4. **Junioren-Resultate** (gesammelt, 1–2 Slides): pro Spiel Teamkategorie, Gegner, Resultat (Penguins-Seite betont);
+   keine Torschützen, keine Tabellen. Passen die Spiele nicht auf eine Slide, auf zwei aufteilen.
+
+Entscheid (28.11.2026): **Alle Teams werden gepostet, aber abgestuft.**
+- **Herren** (KF 1. Liga, KF 4. Liga): volle Darstellung, also Final Score (+ Tore) pro Spiel und Tabelle pro Gruppe.
+- **Junioren/Juniorinnen**: nur auf den gesammelten Junioren-Slides. Damit erscheinen nie Namen minderjähriger Spieler.
+- Reihenfolge im Karussell: Herren 1. Liga, Herren 4. Liga, Junioren-Slides, Tabellen am Schluss.
+- Maximal 10 Bilder pro Karussell. Wird es mehr, in dieser Reihenfolge weglassen, bis es passt:
+  Tore-Slides 4. Liga → Tabelle 4. Liga → Tore-Slides 1. Liga → Tabelle 1. Liga.
+  Final-Score-Slides der Herren und die Junioren-Slides fallen nie weg.
+- Die frühere Übersichtsslide „WEEKEND RESULTS“ entfällt; die Junioren-Slides übernehmen diese Rolle.
 
 ## Instagram
 
@@ -144,7 +153,7 @@ Bei mehr als drei Spielen vorne eine Übersichtsslide „WEEKEND RESULTS“. Max
 
 - **Freigabeschritt in der Anfangsphase:** Vorschau per Mail/Slack mit „Veröffentlichen“-Link,
   erst danach posten. Vollautomatik erst, wenn es einige Wochen sauber lief.
-- **Junioren:** Namen minderjähriger Torschützen nur mit Einwilligung des Vereins; sonst für diese Teams weglassen.
+- **Junioren:** Keine Namen von Spielern (siehe Karussell-Struktur, Junioren nur gesammelt mit Resultaten).
 - **Idempotenz:** Kein Spiel darf doppelt gepostet werden (Spiel-IDs in Postgres).
 - **Secrets** (Instagram-Token, App-Secret, Neon-Credentials) nur in `.env` bzw. Neon-Secrets, nie im Repo oder in dieser Datei.
 - Logo und Sponsorenlogos als statische Assets im Repo, nicht über die API.
@@ -175,5 +184,4 @@ Jede Phase mit Plan beginnen, nach jeder Phase committen.
 - Laufen Satori/resvg-wasm/jsquash problemlos in der Neon-Function-Runtime?
 - Bildformat: 1:1 (1080×1080, wie Referenz) oder 4:5 (1080×1350)
 - Endgültige Schrift und exakte Vereinsfarben
-- Welche Teams werden gepostet (alle oder nur ausgewählte)?
 
