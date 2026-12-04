@@ -241,11 +241,15 @@ Entscheid (28.11.2026): **Alle Teams werden gepostet, aber abgestuft.**
   nicht auflisten, die numerische IG_ID muss von Hand gesetzt werden (nicht der Benutzername).
 - **Erster echter Post 28.11.2026** auf `@uhcflyingpenguins_test` (Resultate 14./15.11., Media 18150509722579895):
   ganzer Ablauf Neon → Vorschau-Mail → Klick → Instagram → Erfolgsmail funktioniert. Danach Sponsor-Zähler auf 0
-  zurückgesetzt und alte Test-Runs verworfen. Neon-Secrets zeigen aktuell auf das **Test-Konto**.
+  zurückgesetzt und alte Test-Runs verworfen.
 - 28.11.2026 ausserdem erfolgreich über Neon: Resultat-Beitrag 07./08.11. (Feed, Media 17929288734202413) und
   Weekend-Vorschau 14./15.11. als **Story** (Media 18105496163374184). Sponsor-Zähler danach wieder auf 0.
-- Test-Konto: `@uhcflyingpenguins_test`. Vereins-Token existiert, gehört **nicht** in `.env` (sonst landet es beim
-  `neon deploy` in den Secrets und ein Klick auf „Veröffentlichen“ postet auf dem Vereinskonto).
+- **Live seit 04.12.2026: Neon-Secrets zeigen auf das Vereinskonto `@uhcflyingpenguins`** (Token und IG_ID in `.env`,
+  geprüft mit `npm run instagram-check`). Ein Klick auf „Veröffentlichen“ postet dort. Freigabe per Mail bleibt Pflicht.
+  Beim Wechsel: Test-Run der Vorschau 05./06.12. verworfen, Sponsor-Zähler auf 0 (Rotation beginnt mit Raiffeisen).
+  Erster echter Lauf: Sa 05.12. 08:00 Vorschau, So 06.12. 20:00 Resultate.
+  **Keine Test-Runs mehr über `/admin/run` für laufende Wochenenden** (blockiert den Trigger und postet live).
+- Test-Konto: `@uhcflyingpenguins_test` (für Tests `.env` vorübergehend auf dessen Token/IG_ID umstellen und deployen).
 
 Ursprünglicher Plan (zur Einordnung):
 
