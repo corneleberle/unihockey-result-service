@@ -5,6 +5,7 @@
  * GET  /runs/:id?token=…    Freigabe-Seite (siehe src/app.ts), POST …/publish bzw. …/reject
  * POST /admin/run?kind=…&date=…  Beitrag (preview|results|detailed) für das Wochenende von date auslösen (Bearer ADMIN_TOKEN)
  * GET  /admin               Sponsoren-Verwaltung mit Login per Mail-Link (siehe src/admin.ts)
+ * GET  /                    Weiterleitung auf /admin
  * GET  /health              Lebenszeichen
  */
 import { timingSafeEqual } from "node:crypto";
@@ -108,6 +109,8 @@ if (sessionSecret) {
       config: { baseUrl: deps.config.baseUrl, adminEmails: adminEmailsFromEnv(env), sessionSecret, secureCookie: true },
     }),
   );
+  // Startseite → Sponsoren-Verwaltung (POST / bleibt der Schedule-Trigger)
+  app.get("/", (c) => c.redirect("/admin", 302));
 } else {
   console.warn("Sponsoren-Verwaltung aus: SESSION_SECRET oder ADMIN_TOKEN fehlt");
 }

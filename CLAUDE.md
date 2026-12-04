@@ -288,7 +288,8 @@ Umsetzung (Schritt 1 von Phase 4/5, 28.11.2026):
   `npx neon config plan` (Trockenlauf), `npx neon deploy --no-env-pull`.
 - **Function `job`** (`functions/job.ts`): https://br-royal-leaf-bh1g53ec-job.compute.c-10.eu-central-1.aws.neon.tech/
   - `POST /` Schedule-Trigger (nur mit Header `x-neon-trigger-invocation-id`), Freigabe-Seiten aus `src/app.ts`,
-    `POST /admin/run?date=yyyy-MM-dd` (Bearer `ADMIN_TOKEN`) löst den Job für ein Wochenende aus, `GET /health`.
+    `POST /admin/run?date=yyyy-MM-dd` (Bearer `ADMIN_TOKEN`) löst den Job für ein Wochenende aus, `GET /health`,
+    `GET /admin` Sponsoren-Verwaltung, `GET /` leitet auf `/admin` weiter.
   - Store: `PgStore` (`src/pg-store.ts`, Tabellen `runs`, `posted_games`, `instagram_token`, Schema wird beim ersten
     Zugriff angelegt). Bilder: `S3ImageStorage` (`src/s3-storage.ts`) im Bucket `slides`.
   - Env aus `.env` beim Deploy (`npx neon deploy --env .env --no-env-pull`): `RESEND_API_KEY`, `MAIL_FROM`, `MAIL_TO`,
