@@ -38,6 +38,8 @@ export function assetDataUri(path: string): string {
 
 export const ASSETS = {
   penguinsLogo: () => assetDataUri("logos/penguins.png"),
+  /** Vereinslogo vorab sauber auf 132×100 verkleinert (npm run scale-logo), für die Weekend-Posts */
+  penguinsLogoSmall: () => assetDataUri("logos/penguins-small.png"),
   raiffeisen: () => assetDataUri("sponsors/raiffeisen.png"),
   hilpertshauser: () => assetDataUri("sponsors/hilpertshauser.png"),
   distressRed: () => assetDataUri("textures/distress-red.png"),

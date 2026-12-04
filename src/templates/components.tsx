@@ -202,7 +202,7 @@ export function LogoTile({ src, size, label }: { src: string | null; size: numbe
 }
 
 /** Grundrahmen: rot, Textur, Streifen links. */
-export function Frame({ children, height = SIZE }: { children: ReactNode; height?: number }) {
+export function Frame({ children, height = SIZE, stripes = true }: { children: ReactNode; height?: number; stripes?: boolean }) {
   return (
     <div
       style={{
@@ -216,7 +216,7 @@ export function Frame({ children, height = SIZE }: { children: ReactNode; height
       }}
     >
       <RedBackground height={height} />
-      <Stripes height={height} />
+      {stripes ? <Stripes height={height} /> : null}
       {children}
     </div>
   );

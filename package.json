@@ -16,7 +16,8 @@
     "local": "tsx scripts/local.ts",
     "check-bundle": "tsx scripts/check-bundle.ts",
     "instagram-check": "tsx scripts/instagram-check.ts",
-    "import-logo": "tsx scripts/import-logo.ts"
+    "import-logo": "tsx scripts/import-logo.ts",
+    "scale-logo": "tsx scripts/scale-logo.ts"
   },
   "dependencies": {
     "@jsquash/jpeg": "^1.6.0",

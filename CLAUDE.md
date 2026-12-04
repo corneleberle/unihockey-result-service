@@ -15,12 +15,18 @@ sind **deaktiviert, nicht gelöscht** (`"detailed"` schaltet sie wieder ein, Cod
 | Sonntag 20:00 | **Resultate** | alle Spiele mit Schlussresultat: Team · Resultat aus Penguins-Sicht · Gegner; Vereinslogo oben links, **ein** Sponsor (Rotation) unten |
 
 - **Vorschau = Story** (Entscheid 28.11.2026): nur Story, kein Feed-Beitrag; 1080×1920, Inhalt in der sicheren Zone
-  (oben/unten je 250 px frei für Instagram-Bedienelemente); `publishStory` (`media_type=STORIES`), keine Caption.
+  (oben/unten je 250 px frei für Instagram-Bedienelemente; Ausnahme: Vereinslogo ganz oben und Sponsorenband ganz unten,
+  bewusst am Rand, auch wenn Instagram sie teilweise überdeckt – Entscheid 04.12.2026). Titel, Datum und Spiele bilden
+  einen Block, der zwischen Logo und Sponsorenband vertikal eingemittet ist und dabei in der sicheren Zone bleibt
+  (bei vielen Spielen werden die Zeilen enger); `publishStory` (`media_type=STORIES`), keine Caption.
   Bleibt bei Samstag 08:00, auch wenn die Story vor den Sonntagsspielen abläuft (bewusst so entschieden).
 - Resultate: Feed-Beitrag **4:5 (1080×1350)**. **Je eine Slide** für Vorschau und Resultate (Entscheid 28.11.2026). Ab 7 Spielen
   kompaktes Layout (einzeiliger Titel, kleinere Fusszeile, Ort/Zeit/VS zweizeilig). Getestet bis 11 Spiele
   (Saison-Maximum 26./27.9.); erst ab 13 Spielen entsteht als Notlösung eine zweite Slide.
-- Gestaltung in Penguins-CI (Rot, Textur, Diagonalstreifen, Anthrazit, Bebas Neue). Aufbau „eine Zeile pro Spiel“,
+- Gestaltung in Penguins-CI (Rot, Textur, Anthrazit, Bebas Neue), **ohne** rot-weisse Diagonalstreifen links
+  (Entscheid 04.12.2026, `Frame stripes={false}`; die Detailed-Slides behalten sie). Vereinslogo bündig am oberen
+  Bildrand, ohne weisse Kachel, als vorab verkleinerte Kopie `assets/logos/penguins-small.png` (132×100,
+  `npm run scale-logo -- <quelle> <ziel> <b> <h>`; resvg verkleinert grosse Bilder treppig); Sponsorenband volle Breite ganz unten. Aufbau „eine Zeile pro Spiel“,
   aber bewusst **ohne Rundungen**: Zeilen als Parallelogramme mit schrägen Kanten, weisses Mittelstück
   (nicht wie das Design von UHCevi Gossau, das als Inspiration diente).
 - **Sponsoren** (`src/config.ts`): `SPONSORS` (ID → Name für die Caption), Logos in `assets/sponsors/<id>.png`,
