@@ -89,7 +89,7 @@ function setup(overrides: Partial<AdminDeps> = {}) {
     store,
     sponsors,
     mail: { send: async (m) => void mails.push(m) },
-    config: { baseUrl: BASE, adminEmails: [ADMIN], sessionSecret: SECRET, secureCookie: true },
+    config: { baseUrl: BASE, extraOrigins: ["https://native.neon.example"], adminEmails: [ADMIN], sessionSecret: SECRET, secureCookie: true },
     now: () => clock,
     log: (s) => logs.push(s),
     prepareLogo: fakeLogo,
@@ -186,6 +186,9 @@ describe("Admin-Login per Mail-Link", () => {
     const foreign = await req("/lists/main/zueger/deactivate", { method: "POST", headers: { origin: "https://evil.example", cookie } });
     expect(foreign.status).toBe(403);
     expect((await sponsors.entries("main")).find((e) => e.sponsorId === "zueger")?.active).toBe(true);
+    // Zweite eigene Adresse (Neon-Adresse neben der eigenen Domain) ist erlaubt
+    const native = await req("/lists/main/zueger/deactivate", { method: "POST", headers: { origin: "https://native.neon.example", cookie } });
+    expect(native.status).toBe(303);
   });
 });
 

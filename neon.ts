@@ -18,6 +18,9 @@ export default defineConfig({
       name: "Resultatservice",
       source: "./functions/job.ts",
       bundler: bundleFunction,
+      // Eigene Domain (Entscheid 04.12.2026): CNAME resultatservice → Ziel aus `neon functions domains list`.
+      // Die Neon-Adresse (*.neon.tech) bleibt daneben erreichbar.
+      customDomains: ["resultatservice.flying-penguins.ch"],
       env: {
         RESEND_API_KEY: secret(process.env.RESEND_API_KEY),
         MAIL_FROM: secret(process.env.MAIL_FROM),
@@ -27,6 +30,8 @@ export default defineConfig({
         INSTAGRAM_ACCESS_TOKEN: optional(process.env.INSTAGRAM_ACCESS_TOKEN),
         INSTAGRAM_API_VERSION: optional(process.env.INSTAGRAM_API_VERSION),
         REQUIRE_APPROVAL: optional(process.env.REQUIRE_APPROVAL),
+        // Öffentliche Adresse für Links in Mails, z. B. https://resultatservice.flying-penguins.ch (Default: Neon-Adresse)
+        BASE_URL: optional(process.env.BASE_URL),
         // Sponsoren-Verwaltung /admin: berechtigte Adressen (Default MAIL_TO), Session-Schlüssel (Default aus ADMIN_TOKEN)
         ADMIN_EMAILS: optional(process.env.ADMIN_EMAILS),
         SESSION_SECRET: optional(process.env.SESSION_SECRET),

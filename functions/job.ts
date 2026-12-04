@@ -30,13 +30,18 @@ const SLUG = "job";
 const BUCKET = "slides";
 const env = process.env;
 
-/** Öffentliche URL dieser Function (für den Freigabe-Link). */
-function functionBaseUrl(): string {
-  if (env["BASE_URL"]) return env["BASE_URL"];
+/** Neon-eigene Adresse dieser Function (*.neon.tech), bleibt auch mit eigener Domain erreichbar. */
+function nativeUrl(): string | undefined {
   const branch = env["NEON_BRANCH_ID"];
   const suffix = env["NEON_FUNCTION_HOST_SUFFIX"];
-  if (!branch || !suffix) throw new Error("BASE_URL oder NEON_BRANCH_ID/NEON_FUNCTION_HOST_SUFFIX fehlen");
-  return `https://${branch}-${SLUG}${suffix.startsWith(".") ? suffix : `.${suffix}`}`;
+  return branch && suffix ? `https://${branch}-${SLUG}${suffix.startsWith(".") ? suffix : `.${suffix}`}` : undefined;
+}
+
+/** Öffentliche URL für Links in Mails (Freigabe, Login): BASE_URL (eigene Domain), sonst die Neon-Adresse. */
+function functionBaseUrl(): string {
+  const url = env["BASE_URL"]?.replace(/\/$/, "") || nativeUrl();
+  if (!url) throw new Error("BASE_URL oder NEON_BRANCH_ID/NEON_FUNCTION_HOST_SUFFIX fehlen");
+  return url;
 }
 
 const logoCache = new Map<string, string | null>();
@@ -106,7 +111,14 @@ if (sessionSecret) {
       store: deps.store,
       sponsors: deps.sponsors,
       ...(mailSender ? { mail: mailSender } : {}),
-      config: { baseUrl: deps.config.baseUrl, adminEmails: adminEmailsFromEnv(env), sessionSecret, secureCookie: true },
+      config: {
+        baseUrl: deps.config.baseUrl,
+        // Formulare von beiden Adressen annehmen (eigene Domain und Neon-Adresse)
+        extraOrigins: [nativeUrl(), env["BASE_URL"]].filter((u): u is string => Boolean(u)),
+        adminEmails: adminEmailsFromEnv(env),
+        sessionSecret,
+        secureCookie: true,
+      },
     }),
   );
   // Startseite → Sponsoren-Verwaltung (POST / bleibt der Schedule-Trigger)

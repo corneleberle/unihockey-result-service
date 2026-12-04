@@ -20,8 +20,10 @@ import { activeSponsors, rotationPick } from "./sponsors.js";
  */
 
 export interface AdminConfig {
-  /** Öffentliche Basis-URL, z. B. „https://….neon.tech“ (für Login-Links und die Origin-Prüfung) */
+  /** Öffentliche Basis-URL, z. B. „https://resultatservice.flying-penguins.ch“ (für Login-Links und die Origin-Prüfung) */
   baseUrl: string;
+  /** Weitere Adressen, unter denen die Seite erreichbar ist (z. B. die Neon-Adresse neben der eigenen Domain) */
+  extraOrigins?: string[];
   /** Berechtigte Adressen (kleingeschrieben) */
   adminEmails: string[];
   /** Schlüssel für die Session-Signatur, mindestens 32 Zeichen */
@@ -153,7 +155,7 @@ export function createAdminApp(deps: AdminDeps) {
   const log = deps.log ?? console.log;
   const prepare = deps.prepareLogo ?? prepareLogo;
   const { config } = deps;
-  const origin = new URL(config.baseUrl).origin;
+  const origins = new Set([config.baseUrl, ...(config.extraOrigins ?? [])].map((u) => new URL(u).origin));
 
   const sessionEmail = (c: Context) => {
     const email = verifySession(getCookie(c, COOKIE), config.sessionSecret, now().getTime());
@@ -169,7 +171,7 @@ export function createAdminApp(deps: AdminDeps) {
   app.use("*", async (c, next) => {
     if (c.req.method === "POST") {
       const o = c.req.header("origin");
-      if (o && o !== origin) return c.text("Fremde Herkunft", 403);
+      if (o && !origins.has(o)) return c.text("Fremde Herkunft", 403);
     }
     await next();
   });
