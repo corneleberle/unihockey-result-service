@@ -6,14 +6,18 @@
  * npm run local -- 2026-11-14 --kind=preview → Weekend-Vorschau für das Wochenende ab diesem Datum
  *
  * Danach den ausgegebenen „Veröffentlichen“-Link im Browser öffnen.
+ * Sponsoren-Verwaltung: http://localhost:8787/admin (Login-Link erscheint auf der Konsole bzw. per Mail;
+ * berechtigt sind ADMIN_EMAILS bzw. MAIL_TO, ohne beides admin@localhost). Änderungen nur im Speicher.
  * Mit RESEND_API_KEY/MAIL_FROM/MAIL_TO in .env geht die Vorschau als echte Mail raus.
  */
 import { serve } from "@hono/node-server";
 import { DateTime } from "luxon";
+import { adminEmailsFromEnv, createAdminApp } from "../src/admin.js";
 import { createApp } from "../src/app.js";
 import { POST_MODE, ZONE } from "../src/config.js";
 import { approveUrl, runScheduled, type JobDeps } from "../src/job.js";
 import { ConsoleNotifier, MemoryImageStorage, MemoryStore, type PostKind } from "../src/ports.js";
+import { MemorySponsorRepo } from "../src/sponsor-repo.js";
 import { renderSlide } from "../src/templates/index.js";
 import { SwissUnihockeyClient } from "../src/swissunihockey.js";
 import { toDataUri } from "../src/assets.js";
@@ -28,7 +32,8 @@ const ref = dateArg ? DateTime.fromISO(dateArg, { zone: ZONE }).set({ hour: 20, 
 loadDotEnv();
 const mail = mailEnv();
 // Achtung: Bilder liegen unter localhost → in der Mail nur sichtbar, wenn sie auf diesem Rechner geöffnet wird.
-const notifier = mail ? new MailNotifier(new ResendSender(mail.RESEND_API_KEY, mail.MAIL_FROM), mail.MAIL_TO) : new ConsoleNotifier();
+const mailSender = mail ? new ResendSender(mail.RESEND_API_KEY, mail.MAIL_FROM) : undefined;
+const notifier = mail && mailSender ? new MailNotifier(mailSender, mail.MAIL_TO) : new ConsoleNotifier();
 console.log(mail ? `Vorschau per Mail an ${mail.MAIL_TO.join(", ")}` : "Keine Mail-Konfiguration (.env): Vorschau auf der Konsole");
 
 const store = new MemoryStore();
@@ -38,6 +43,7 @@ const storage = new MemoryImageStorage(`${baseUrl}/images/`);
 const deps: JobDeps = {
   swiss: new SwissUnihockeyClient(),
   store,
+  sponsors: MemorySponsorRepo.seeded(),
   storage,
   notifier,
   render: (slide) => renderSlide(slide),
@@ -63,6 +69,21 @@ const deps: JobDeps = {
 };
 
 const app = createApp(deps);
+const adminEmails = adminEmailsFromEnv(process.env);
+app.route(
+  "/admin",
+  createAdminApp({
+    store,
+    sponsors: deps.sponsors,
+    ...(mailSender ? { mail: mailSender } : {}),
+    config: {
+      baseUrl,
+      adminEmails: adminEmails.length ? adminEmails : ["admin@localhost"],
+      sessionSecret: "lokal-nur-zum-testen-lokal-nur-zum-testen",
+      secureCookie: false,
+    },
+  }),
+);
 // Bilder lokal ausliefern (in Neon übernimmt das der Object Storage)
 app.get("/images/*", (c) => {
   const key = c.req.path.replace(/^\/images\//, "");

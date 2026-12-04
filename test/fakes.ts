@@ -2,6 +2,7 @@ import { DateTime } from "luxon";
 import { ZONE } from "../src/config.js";
 import type { JobDeps } from "../src/job.js";
 import { ConsoleNotifier, MemoryImageStorage, MemoryStore } from "../src/ports.js";
+import { MemorySponsorRepo } from "../src/sponsor-repo.js";
 import { SwissUnihockeyClient } from "../src/swissunihockey.js";
 import { FETCHED_AT, fixture } from "./helpers.js";
 
@@ -40,6 +41,7 @@ export function fakeDeps(overrides: Partial<JobDeps> = {}) {
   const deps: JobDeps = {
     swiss: fixtureClient(),
     store,
+    sponsors: MemorySponsorRepo.seeded(),
     storage,
     notifier,
     render: async (slide) => new TextEncoder().encode(`jpeg:${slide.kind}`),

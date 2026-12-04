@@ -27,6 +27,9 @@ export default defineConfig({
         INSTAGRAM_ACCESS_TOKEN: optional(process.env.INSTAGRAM_ACCESS_TOKEN),
         INSTAGRAM_API_VERSION: optional(process.env.INSTAGRAM_API_VERSION),
         REQUIRE_APPROVAL: optional(process.env.REQUIRE_APPROVAL),
+        // Sponsoren-Verwaltung /admin: berechtigte Adressen (Default MAIL_TO), Session-Schlüssel (Default aus ADMIN_TOKEN)
+        ADMIN_EMAILS: optional(process.env.ADMIN_EMAILS),
+        SESSION_SECRET: optional(process.env.SESSION_SECRET),
       },
     },
   },

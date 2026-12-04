@@ -13,8 +13,24 @@ export type PostMode = "simple" | "detailed";
 export const POST_MODE: PostMode = "simple";
 
 /**
- * Sponsoren: Schlüssel = Dateiname ohne Endung in assets/sponsors/, Wert = Name für die Caption.
- * Neuer Sponsor: `npm run import-logo -- <datei> <id>`, hier eintragen, in eine der Listen unten aufnehmen.
+ * Sponsoren-Listen (Entscheid 04.12.2026), gepflegt über die Admin-Oberfläche /admin (Postgres):
+ * - "main": Haupt-, Textil- und Vereinssponsoren → gemeinsam im Band der Weekend-Vorschau, höchstens 4 aktiv
+ * - "team": Teamsponsoren → Resultat-Slide, pro veröffentlichtem Beitrag der nächste (Rotation)
+ * Ein Sponsor kann in beiden Listen stehen.
+ */
+export type SponsorList = "main" | "team";
+export const SPONSOR_LISTS: readonly SponsorList[] = ["main", "team"];
+export const SPONSOR_LIST_LABEL: Record<SponsorList, string> = {
+  main: "Haupt-, Textil- und Vereinssponsoren",
+  team: "Teamsponsoren",
+};
+/** Höchstzahl aktiver Sponsoren pro Liste (Platz im Band der Story), undefined = unbegrenzt */
+export const SPONSOR_LIST_MAX_ACTIVE: Record<SponsorList, number | undefined> = { main: 4, team: undefined };
+
+/**
+ * Startdaten der Sponsoren (Stand 28.11.2026): werden beim ersten Zugriff in die leere Datenbank übernommen und
+ * dienen lokalen Vorschauen und Tests. Danach gilt, was in /admin gepflegt ist.
+ * Schlüssel = Dateiname ohne Endung in assets/sponsors/, Wert = Name für die Caption.
  */
 export const SPONSORS: Record<string, string> = {
   raiffeisen: "Raiffeisenbank Regio Uzwil",
@@ -31,7 +47,7 @@ export const SPONSORS: Record<string, string> = {
   zueger: "Züger Frischkäse AG",
 };
 
-/** Resultat-Slide: pro veröffentlichtem Beitrag der nächste Sponsor, in dieser Reihenfolge (Entscheid 28.11.2026). */
+/** Startdaten Liste "team": Reihenfolge der Rotation auf der Resultat-Slide (Entscheid 28.11.2026). */
 export const RESULTS_SPONSOR_ROTATION: readonly string[] = [
   "raiffeisen",
   "hilpertshauser",
@@ -46,7 +62,7 @@ export const RESULTS_SPONSOR_ROTATION: readonly string[] = [
   "heinz-kaiser",
 ];
 
-/** Weekend-Vorschau: diese Sponsoren stehen gemeinsam im Band unten. */
+/** Startdaten Liste "main": diese Sponsoren stehen gemeinsam im Band der Weekend-Vorschau. */
 export const PREVIEW_SPONSORS: readonly string[] = ["heinz-kaiser", "hilpertshauser", "raiffeisen", "zueger"];
 
 /** Kategorie bestimmt die Darstellung im Karussell (siehe CLAUDE.md, Karussell-Struktur). */

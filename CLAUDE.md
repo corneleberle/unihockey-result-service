@@ -29,16 +29,26 @@ sind **deaktiviert, nicht gelöscht** (`"detailed"` schaltet sie wieder ein, Cod
   `npm run scale-logo -- <quelle> <ziel> <b> <h>`; resvg verkleinert grosse Bilder treppig); Sponsorenband volle Breite ganz unten. Aufbau „eine Zeile pro Spiel“,
   aber bewusst **ohne Rundungen**: Zeilen als Parallelogramme mit schrägen Kanten, weisses Mittelstück
   (nicht wie das Design von UHCevi Gossau, das als Inspiration diente).
-- **Sponsoren** (`src/config.ts`): `SPONSORS` (ID → Name für die Caption), Logos in `assets/sponsors/<id>.png`,
-  Originale in `docs/sponsor/`. Neuer Sponsor: `npm run import-logo -- <datei> <id> [schwelle]` (schneidet Rand weg,
-  behält Transparenz), Namen eintragen, in eine Liste aufnehmen. Ein Test prüft, dass jede ID Logo und Namen hat.
-  - **Resultat-Slide:** pro veröffentlichtem Beitrag der nächste aus `RESULTS_SPONSOR_ROTATION`, in festgelegter
-    Reihenfolge (Entscheid 28.11.2026): Raiffeisenbank Regio Uzwil, Hilpertshauser AG, Hermann Jost AG, Willi Frehner AG,
-    Industriepark.sg, Fobus Sicherheitstechnik AG, Vettiger Metallbau AG, Scheiwiller AG, Wagner Holzbau, die Mobiliar,
-    Heinz Kaiser AG. Zähler `sponsor` in Postgres-Tabelle `counters`, rückt erst nach dem Publish weiter.
-  - **Weekend-Vorschau:** `PREVIEW_SPONSORS` gemeinsam im Band unten: Heinz Kaiser AG, Hilpertshauser AG,
-    Raiffeisenbank Regio Uzwil, Züger Frischkäse AG.
-  - Fobus-Logo ist eine Visitenkarte im Hochformat → nur der Teil „fobus Sicherheitstechnik AG“ ausgeschnitten.
+- **Sponsoren** werden über die **Admin-Oberfläche `/admin`** gepflegt (Entscheid 04.12.2026), gespeichert in Postgres
+  (`sponsors` mit Logo als `bytea`, `sponsor_entries` = Listenzugehörigkeit mit Reihenfolge und aktiv/inaktiv).
+  Code: `src/admin.ts`, `src/sponsor-repo.ts` (Schnittstelle + In-Memory), `src/pg-sponsors.ts`, `src/logo.ts`.
+  - **Zwei Listen**, ein Sponsor kann in beiden stehen: `main` = Haupt-, Textil- und Vereinssponsoren → gemeinsam im Band
+    der **Weekend-Vorschau**, **höchstens 4 aktiv** (mehr passt nicht ins Band; ein fünfter wird inaktiv aufgenommen und
+    lässt sich erst aktivieren, wenn ein anderer deaktiviert ist). `team` = Teamsponsoren → **Resultat-Slide**, pro
+    veröffentlichtem Beitrag der nächste aktive (Rotation), unbegrenzt. Teamsponsoren sind vorerst keinem Team zugeordnet.
+  - Rotation: Zähler `sponsor` in `counters` modulo Anzahl aktiver Teamsponsoren, rückt erst nach dem Publish weiter.
+    Kein aktiver Teamsponsor → Resultat-Slide ohne Sponsorband + Warnung in der Freigabe; keine aktiven `main` → Story ohne Band.
+  - Upload: PNG/JPEG bis 5 MB, Rand (weiss/transparent) wird automatisch weggeschnitten (`prepareLogo`, resvg-wasm),
+    Schwelle unter „Erweitert“. Sonderfälle (z. B. Fobus-Visitenkarte im Hochformat) vorher von Hand zuschneiden.
+  - **Startdaten**: `SPONSORS`, `PREVIEW_SPONSORS`, `RESULTS_SPONSOR_ROTATION` in `src/config.ts` + `assets/sponsors/`
+    werden übernommen, wenn die Tabelle `sponsors` leer ist (einmalig), und dienen lokalen Vorschauen/Tests.
+    `npm run import-logo` erzeugt Startdaten-Logos mit derselben Aufbereitung.
+  - **Login per Mail-Link** (Entscheid 04.12.2026): Adresse aus `ADMIN_EMAILS` (sonst `MAIL_TO`) → Link per Resend,
+    15 min gültig, einmal einlösbar (nur Hash in `login_tokens`), max. 5 Links pro Stunde und Adresse. Der Link zeigt nur
+    einen Button, angemeldet wird per POST (Mail-Scanner). Session: signiertes Cookie (HttpOnly, Secure, SameSite=Lax,
+    Pfad `/admin`, 30 Tage), Schlüssel `SESSION_SECRET` oder aus `ADMIN_TOKEN` abgeleitet; POSTs mit fremdem `Origin` → 403.
+    Neon Auth (Better Auth) bewusst nicht verwendet: für 1–3 Admins zu viel Aufbau.
+  - Lokal: `npm run local` → http://localhost:8787/admin (Login-Link auf der Konsole, Daten nur im Speicher).
 - Resultat-Zeile: eigene Zahl rechtsbündig, „VS“ in fester Spalte, Gegnerzahl linksbündig → „VS“ exakt untereinander.
 - Freigabe per Mail für **beide** Beiträge. Idempotenz pro Wochenende **und Beitragsart** (`runs.kind`).
   Nur Resultate markieren Spiele als gepostet; die Vorschau „verbraucht“ keine Spiele.
@@ -282,7 +292,8 @@ Umsetzung (Schritt 1 von Phase 4/5, 28.11.2026):
   - Store: `PgStore` (`src/pg-store.ts`, Tabellen `runs`, `posted_games`, `instagram_token`, Schema wird beim ersten
     Zugriff angelegt). Bilder: `S3ImageStorage` (`src/s3-storage.ts`) im Bucket `slides`.
   - Env aus `.env` beim Deploy (`npx neon deploy --env .env --no-env-pull`): `RESEND_API_KEY`, `MAIL_FROM`, `MAIL_TO`,
-    `ADMIN_TOKEN`, optional `INSTAGRAM_USER_ID`, `REQUIRE_APPROVAL` (Freigabe bleibt an, ausser explizit `false`).
+    `ADMIN_TOKEN`, optional `INSTAGRAM_USER_ID`, `REQUIRE_APPROVAL` (Freigabe bleibt an, ausser explizit `false`),
+    `ADMIN_EMAILS` (Sponsoren-Verwaltung, Default `MAIL_TO`), `SESSION_SECRET` (Default aus `ADMIN_TOKEN`).
     Neon setzt selbst `DATABASE_URL`, `AWS_*`, `NEON_BRANCH_ID`, `NEON_FUNCTION_HOST_SUFFIX` (→ eigene URL).
   - Trigger `saturday`: `0 6,7 * * 6` und `sunday`: `0 18,19 * * 0` (UTC); `scheduledPost` wählt die Stunde, die
     Sa 08:00 bzw. So 20:00 in Zürich ist. Aktiv seit 28.11.2026.

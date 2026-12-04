@@ -1,5 +1,5 @@
 import { neon } from "@neondatabase/serverless";
-import type { InstagramToken, PostKind, Run, RunStatus, Store } from "./ports.js";
+import type { InstagramToken, LoginToken, PostKind, Run, RunStatus, Store } from "./ports.js";
 
 /**
  * Store in Neon Postgres (HTTP-Treiber, eine Abfrage pro Request – passt zur Function).
@@ -37,6 +37,14 @@ const SCHEMA = [
      access_token text not null,
      expires_at timestamptz not null,
      updated_at timestamptz not null default now()
+   )`,
+  // seit 04.12.2026: Login-Links für /admin (nur Hash gespeichert, einmal einlösbar)
+  `create table if not exists login_tokens (
+     token_hash text primary key,
+     email text not null,
+     created_at timestamptz not null,
+     expires_at timestamptz not null,
+     used_at timestamptz
    )`,
 ];
 
@@ -169,5 +177,26 @@ export class PgStore implements Store {
        on conflict (id) do update set access_token = excluded.access_token, expires_at = excluded.expires_at, updated_at = now()`,
       [token.accessToken, token.expiresAt],
     );
+  }
+
+  async saveLoginToken(t: LoginToken) {
+    // Alte Tokens bei der Gelegenheit aufräumen
+    await this.q(`delete from login_tokens where expires_at < now() - interval '7 days'`);
+    await this.q(`insert into login_tokens (token_hash, email, created_at, expires_at) values ($1, $2, $3, $4)`, [
+      t.tokenHash, t.email, t.createdAt, t.expiresAt,
+    ]);
+  }
+
+  async consumeLoginToken(tokenHash: string, now: string) {
+    const rows = await this.q(
+      `update login_tokens set used_at = $2 where token_hash = $1 and used_at is null and expires_at > $2 returning email`,
+      [tokenHash, now],
+    );
+    return rows[0] ? String(rows[0]["email"]) : undefined;
+  }
+
+  async countLoginTokens(email: string, since: string) {
+    const rows = await this.q(`select count(*)::int as n from login_tokens where email = $1 and created_at >= $2`, [email, since]);
+    return Number(rows[0]?.["n"] ?? 0);
   }
 }

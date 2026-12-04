@@ -60,6 +60,20 @@ export interface Store {
   setCounter(name: string, value: number): Promise<void>;
   getInstagramToken(): Promise<InstagramToken | undefined>;
   saveInstagramToken(token: InstagramToken): Promise<void>;
+  /** Login-Link für /admin: nur der Hash des Tokens wird gespeichert */
+  saveLoginToken(token: LoginToken): Promise<void>;
+  /** Token einlösen (einmalig, solange nicht abgelaufen) → E-Mail-Adresse, sonst undefined */
+  consumeLoginToken(tokenHash: string, now: string): Promise<string | undefined>;
+  /** Anzahl Login-Links einer Adresse seit `since` (gegen Mail-Fluten) */
+  countLoginTokens(email: string, since: string): Promise<number>;
+}
+
+export interface LoginToken {
+  tokenHash: string;
+  email: string;
+  /** ISO-Zeitpunkte */
+  createdAt: string;
+  expiresAt: string;
 }
 
 export interface ImageStorage {
@@ -121,6 +135,19 @@ export class MemoryStore implements Store {
   }
   async saveInstagramToken(token: InstagramToken) {
     this.token = token;
+  }
+  readonly loginTokens = new Map<string, LoginToken & { usedAt?: string }>();
+  async saveLoginToken(token: LoginToken) {
+    this.loginTokens.set(token.tokenHash, { ...token });
+  }
+  async consumeLoginToken(tokenHash: string, now: string) {
+    const t = this.loginTokens.get(tokenHash);
+    if (!t || t.usedAt || t.expiresAt <= now) return undefined;
+    t.usedAt = now;
+    return t.email;
+  }
+  async countLoginTokens(email: string, since: string) {
+    return [...this.loginTokens.values()].filter((t) => t.email === email && t.createdAt >= since).length;
   }
 }
 

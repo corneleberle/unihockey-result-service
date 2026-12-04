@@ -59,7 +59,8 @@ export interface ResultsSlide {
   rows: ResultRow[];
   page: number;
   pages: number;
-  sponsor: Sponsor;
+  /** Fehlt, wenn kein Teamsponsor aktiv ist → kein Sponsorband */
+  sponsor?: Sponsor;
 }
 
 /** Ein Spiel des Wochenendes mit Detaildaten und eigenem Team. */
@@ -170,7 +171,7 @@ export function resultRows(games: WeekendGame[]): ResultRow[] {
   });
 }
 
-export function resultsSlides(games: WeekendGame[], weekend: Weekend, sponsor: Sponsor): ResultsSlide[] {
+export function resultsSlides(games: WeekendGame[], weekend: Weekend, sponsor: Sponsor | undefined): ResultsSlide[] {
   const pages = paginate(resultRows(games));
   return pages.map((r, i) => ({
     kind: "results",
@@ -178,7 +179,7 @@ export function resultsSlides(games: WeekendGame[], weekend: Weekend, sponsor: S
     rows: r,
     page: i + 1,
     pages: pages.length,
-    sponsor,
+    ...(sponsor ? { sponsor } : {}),
   }));
 }
 

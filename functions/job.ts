@@ -4,11 +4,13 @@
  * POST /                    Schedule-Trigger (Sa 06/07 und So 18/19 Uhr UTC, Code prüft Sa 08:00 / So 20:00 Zürich)
  * GET  /runs/:id?token=…    Freigabe-Seite (siehe src/app.ts), POST …/publish bzw. …/reject
  * POST /admin/run?kind=…&date=…  Beitrag (preview|results|detailed) für das Wochenende von date auslösen (Bearer ADMIN_TOKEN)
+ * GET  /admin               Sponsoren-Verwaltung mit Login per Mail-Link (siehe src/admin.ts)
  * GET  /health              Lebenszeichen
  */
 import { timingSafeEqual } from "node:crypto";
 import { DateTime } from "luxon";
 import type { Context } from "hono";
+import { adminEmailsFromEnv, createAdminApp, sessionSecretFromEnv } from "../src/admin.js";
 import { createApp } from "../src/app.js";
 import { toDataUri } from "../src/assets.js";
 import { POST_MODE, ZONE } from "../src/config.js";
@@ -16,6 +18,7 @@ import { mailEnv } from "../src/env.js";
 import { FACEBOOK_GRAPH_BASE, InstagramClient, refreshToken } from "../src/instagram.js";
 import { runScheduled, type JobDeps } from "../src/job.js";
 import { MailNotifier, ResendSender } from "../src/mail.js";
+import { PgSponsorRepo } from "../src/pg-sponsors.js";
 import { PgStore } from "../src/pg-store.js";
 import { ConsoleNotifier, type PostKind } from "../src/ports.js";
 import { S3ImageStorage } from "../src/s3-storage.js";
@@ -36,16 +39,18 @@ function functionBaseUrl(): string {
 }
 
 const logoCache = new Map<string, string | null>();
+const mail = mailEnv(env);
+const mailSender = mail ? new ResendSender(mail.RESEND_API_KEY, mail.MAIL_FROM) : undefined;
 
 function buildDeps(): JobDeps {
   if (!env["DATABASE_URL"]) throw new Error("DATABASE_URL fehlt (Postgres im Branch aktiv?)");
-  const mail = mailEnv(env);
   const instagramUserId = env["INSTAGRAM_USER_ID"];
   return {
     swiss: new SwissUnihockeyClient(),
     store: new PgStore(env["DATABASE_URL"]),
+    sponsors: new PgSponsorRepo(env["DATABASE_URL"]),
     storage: S3ImageStorage.fromEnv(BUCKET, env),
-    notifier: mail ? new MailNotifier(new ResendSender(mail.RESEND_API_KEY, mail.MAIL_FROM), mail.MAIL_TO) : new ConsoleNotifier(),
+    notifier: mail && mailSender ? new MailNotifier(mailSender, mail.MAIL_TO) : new ConsoleNotifier(),
     render: (slide) => renderSlide(slide),
     loadLogo: async (url) => {
       if (!url) return null;
@@ -90,6 +95,22 @@ function isAdmin(c: Context): boolean {
 }
 
 app.get("/health", (c) => c.json({ ok: true }));
+
+// Sponsoren-Verwaltung (Login per Mail-Link). Ohne Secret für die Session bleibt sie aus.
+const sessionSecret = sessionSecretFromEnv(env);
+if (sessionSecret) {
+  app.route(
+    "/admin",
+    createAdminApp({
+      store: deps.store,
+      sponsors: deps.sponsors,
+      ...(mailSender ? { mail: mailSender } : {}),
+      config: { baseUrl: deps.config.baseUrl, adminEmails: adminEmailsFromEnv(env), sessionSecret, secureCookie: true },
+    }),
+  );
+} else {
+  console.warn("Sponsoren-Verwaltung aus: SESSION_SECRET oder ADMIN_TOKEN fehlt");
+}
 
 // Schedule-Trigger. Ohne Authentifizierung (Neon schickt keine Credentials), aber harmlos:
 // läuft nur zur Publikationsstunde, max. ein Run pro Wochenende, Zustellungen dürfen sich wiederholen.

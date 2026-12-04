@@ -62,7 +62,7 @@ describe("Resultate", () => {
 
   it("nennt den Sponsor in Slide und Caption", async () => {
     const slides = resultsSlides((await collect(true)).games, WEEKEND, sponsorAt(0));
-    expect(slides[0]!.sponsor.id).toBe("raiffeisen");
+    expect(slides[0]!.sponsor!.id).toBe("raiffeisen");
     expect(resultsCaption(slides)).toContain("Präsentiert von Raiffeisenbank Regio Uzwil");
     expect(resultsCaption(slides)).toContain("✅ 7:6 gegen UHC Löwen Bürglen");
   });

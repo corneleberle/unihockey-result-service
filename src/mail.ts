@@ -137,6 +137,24 @@ export function errorMail(message: string, details?: unknown): Omit<MailMessage,
   return { subject, html, text: `${message}\n\n${detailText}`.trim() };
 }
 
+/** Login-Link für die Admin-Oberfläche (Sponsoren). */
+export function loginMail(loginUrl: string, validMinutes: number): Omit<MailMessage, "to"> {
+  const subject = "Anmeldung Resultatservice (Sponsoren)";
+  const button = `<a href="${esc(loginUrl)}" style="display:inline-block;background:${RED};color:#ffffff;text-decoration:none;font-weight:bold;padding:12px 20px;border-radius:6px">Anmelden</a>`;
+  const html = layout(
+    subject,
+    `<p>Mit diesem Link meldest du dich bei der Sponsoren-Verwaltung an. Er ist ${validMinutes} Minuten gültig und funktioniert nur einmal.</p>
+<p style="margin:20px 0">${button}</p>
+<p style="font-size:13px;color:#888">Du hast keine Anmeldung angefordert? Dann kannst du diese Mail ignorieren.</p>`,
+  );
+  const text = `${subject}
+
+Anmelden (${validMinutes} Minuten gültig, nur einmal): ${loginUrl}
+
+Nicht angefordert? Mail ignorieren.`;
+  return { subject, html, text };
+}
+
 export class MailNotifier implements Notifier {
   constructor(
     private readonly sender: MailSender,

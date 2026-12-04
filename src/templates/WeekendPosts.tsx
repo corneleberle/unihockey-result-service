@@ -208,6 +208,7 @@ function ClubLogo() {
 
 /** Weisses Band unten mit allen Sponsoren nebeneinander, jedes Logo in eine gleich grosse Box eingepasst. */
 function SponsorStrip({ sponsors, height }: { sponsors: Sponsor[]; height: number }) {
+  if (sponsors.length === 0) return null;
   const width = W;
   const gap = 36;
   const labelH = 34;
@@ -279,7 +280,8 @@ export function Results({ slide }: { slide: ResultsSlide }) {
   const l = layout(slide.rows.length, "results");
   // Logo in eine Box einpassen: breite Logos füllen die Breite, eher quadratische (z. B. Züger) die Höhe
   const box = l.dense ? { w: 420, h: 95 } : { w: 560, h: 140 };
-  const logoH = Math.min(box.h, box.w / slide.sponsor.ratio);
+  const sponsor = slide.sponsor;
+  const logoH = sponsor ? Math.min(box.h, box.w / sponsor.ratio) : 0;
   const band = l.dense ? 150 : 220;
   return (
     <Frame height={H} stripes={false}>
@@ -292,10 +294,12 @@ export function Results({ slide }: { slide: ResultsSlide }) {
           <Row key={i} left={r.category} center={<ResultCenter row={r} height={l.rowHeight} />} right={r.opponent} height={l.rowHeight} />
         ))}
       </Rows>
-      <div style={{ position: "absolute", left: 0, bottom: 0, width: W, height: band, background: COLORS.white, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: l.dense ? 6 : 10 }}>
-        <div style={{ fontFamily: FONTS.text, fontWeight: 600, fontSize: l.dense ? 20 : 24, letterSpacing: 4, color: COLORS.dark }}>PRÄSENTIERT VON</div>
-        <img src={slide.sponsor.logo} height={logoH} width={logoH * slide.sponsor.ratio} style={{ objectFit: "contain" }} />
-      </div>
+      {sponsor ? (
+        <div style={{ position: "absolute", left: 0, bottom: 0, width: W, height: band, background: COLORS.white, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: l.dense ? 6 : 10 }}>
+          <div style={{ fontFamily: FONTS.text, fontWeight: 600, fontSize: l.dense ? 20 : 24, letterSpacing: 4, color: COLORS.dark }}>PRÄSENTIERT VON</div>
+          <img src={sponsor.logo} height={logoH} width={logoH * sponsor.ratio} style={{ objectFit: "contain" }} />
+        </div>
+      ) : null}
     </Frame>
   );
 }

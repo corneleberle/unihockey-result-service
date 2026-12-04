@@ -6,7 +6,8 @@ import type { PostMode } from "./config.js";
 import { needsRefresh, type InstagramClient } from "./instagram.js";
 import { POST_KIND_LABEL, type ImageStorage, type Notifier, type PostKind, type Run, type Store } from "./ports.js";
 import { formatWeekend } from "./slides.js";
-import { sponsorAt } from "./sponsors.js";
+import type { SponsorRepo } from "./sponsor-repo.js";
+import { activeSponsors, rotationPick, toSponsor } from "./sponsors.js";
 import type { SwissUnihockeyClient } from "./swissunihockey.js";
 import type { AnySlide } from "./templates/index.js";
 import { lastWeekend, scheduledPost, upcomingWeekend, type Weekend } from "./weekend.js";
@@ -24,6 +25,8 @@ export interface JobConfig {
 export interface JobDeps {
   swiss: SwissUnihockeyClient;
   store: Store;
+  /** Sponsoren und ihre Listen (gepflegt in /admin) */
+  sponsors: SponsorRepo;
   storage: ImageStorage;
   notifier: Notifier;
   render: (slide: AnySlide) => Promise<Uint8Array>;
@@ -114,14 +117,16 @@ async function buildPlan(deps: JobDeps, kind: PostKind, now: DateTime, weekend: 
   }
   if (kind === "preview") {
     const c = await collectWeekendGames(deps.swiss, weekend, { onlyFinal: false, fetchedAt });
-    const slides = previewSlides(c.games, weekend);
+    const slides = previewSlides(c.games, weekend, (await activeSponsors(deps.sponsors, "main")).map(toSponsor));
     // Story: keine Caption möglich
     return { slides, gameIds: c.games.map((g) => g.detail.id), warnings: c.warnings, dropped: [], caption: "" };
   }
   const c = await collectWeekendGames(deps.swiss, weekend, { onlyFinal: true, fetchedAt, isPosted });
   const sponsorIndex = await deps.store.getCounter(SPONSOR_COUNTER);
-  const slides = resultsSlides(c.games, weekend, sponsorAt(sponsorIndex));
-  return { slides, gameIds: c.games.map((g) => g.detail.id), warnings: c.warnings, dropped: [], caption: resultsCaption(slides), sponsorIndex };
+  const sponsor = rotationPick(await activeSponsors(deps.sponsors, "team"), sponsorIndex);
+  const warnings = sponsor ? c.warnings : [...c.warnings, "Kein aktiver Teamsponsor: Resultat-Slide ohne Sponsorband (in /admin pflegen)"];
+  const slides = resultsSlides(c.games, weekend, sponsor && toSponsor(sponsor));
+  return { slides, gameIds: c.games.map((g) => g.detail.id), warnings, dropped: [], caption: resultsCaption(slides), sponsorIndex };
 }
 
 /**
