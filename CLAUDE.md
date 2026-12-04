@@ -291,7 +291,9 @@ Umsetzung (Schritt 1 von Phase 4/5, 28.11.2026):
     registriert. DNS bei Hostpoint: `CNAME resultatservice → fn-custom-domains.eu-central-1.aws.neon.tech`
     (Zertifikat stellt Neon via Let's Encrypt aus). Status: `npx neon functions domains list`.
     Die Neon-Adresse bleibt erreichbar; `/admin` nimmt Formulare von beiden an (`extraOrigins`).
-    Links in Mails zeigen auf `BASE_URL` (in `.env`, erst setzen, wenn die Domain per HTTPS antwortet), sonst auf die Neon-Adresse.
+    Links in Mails zeigen auf `BASE_URL` (in `.env`), sonst auf die Neon-Adresse. **Live seit 04.12.2026**: CNAME bei Hostpoint
+    gesetzt, Zertifikat aktiv, `BASE_URL=https://resultatservice.flying-penguins.ch` deployed.
+    Achtung: Nach `neon deploy` ist die neue Version teils erst nach ca. 1 Minute aktiv.
   - `POST /` Schedule-Trigger (nur mit Header `x-neon-trigger-invocation-id`), Freigabe-Seiten aus `src/app.ts`,
     `POST /admin/run?date=yyyy-MM-dd` (Bearer `ADMIN_TOKEN`) löst den Job für ein Wochenende aus, `GET /health`,
     `GET /admin` Sponsoren-Verwaltung, `GET /` leitet auf `/admin` weiter.
